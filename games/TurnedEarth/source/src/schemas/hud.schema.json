@@ -1,0 +1,1345 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "hud",
+  "description": "The texts and buttons on the screen while a battle goes on.",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "description": "The path from this file to its schema. The check command and code editors use it.",
+      "type": "string"
+    },
+    "formatVersion": {
+      "description": "The version of this file format. It changes only when older files stop working.",
+      "const": 6
+    },
+    "font": {
+      "description": "The font.",
+      "type": "string",
+      "x-dataFile": ".json"
+    },
+    "designWidth": {
+      "description": "The width of the picture that all places and sizes are for. It fits itself into every window.",
+      "type": "number",
+      "minimum": 100,
+      "maximum": 10000
+    },
+    "designHeight": {
+      "description": "The height of that picture.",
+      "type": "number",
+      "minimum": 100,
+      "maximum": 10000
+    },
+    "panelColor": {
+      "description": "The color behind the texts and buttons.",
+      "type": "string",
+      "pattern": "^#([0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+      "patternErrorMessage": "a color such as \"#2b2b2b\", or \"#2b2b2b80\" for one that is half see-through",
+      "format": "color-hex"
+    },
+    "panelMargin": {
+      "description": "The space between the edge of a panel and its text.",
+      "type": "number",
+      "minimum": 0,
+      "maximum": 200
+    },
+    "turn": {
+      "description": "The panel that says whose turn it is. {side} is the side, and {round} the round.",
+      "type": "object",
+      "properties": {
+        "x": {
+          "description": "The left edge.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10000
+        },
+        "y": {
+          "description": "The top edge.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10000
+        },
+        "width": {
+          "description": "The width. A longer text goes on in the next line, and the panel becomes higher.",
+          "type": "number",
+          "minimum": 10,
+          "maximum": 10000
+        },
+        "growsUp": {
+          "description": "True when the panel grows up from its place, and not down. Then 'y' is its lower edge.",
+          "type": "boolean"
+        },
+        "text": {
+          "description": "The text.",
+          "type": "string"
+        },
+        "style": {
+          "description": "The size and color of the text.",
+          "type": "object",
+          "properties": {
+            "lineHeight": {
+              "description": "The distance from one line to the next. The letters are a bit smaller.",
+              "type": "number",
+              "minimum": 0.1,
+              "maximum": 1000
+            },
+            "color": {
+              "description": "The color.",
+              "type": "string",
+              "pattern": "^#([0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+              "patternErrorMessage": "a color such as \"#2b2b2b\", or \"#2b2b2b80\" for one that is half see-through",
+              "format": "color-hex"
+            }
+          },
+          "required": [
+            "lineHeight",
+            "color"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "x",
+        "y",
+        "width",
+        "growsUp",
+        "text",
+        "style"
+      ],
+      "additionalProperties": false
+    },
+    "somebody": {
+      "description": "The panel about whoever the player points at. {name}, {hearts}, {mostHearts}, {steps}, {sight}, {strike}, {special} and {states} are replaced. {states} is one line for everything that is wrong with them.",
+      "type": "object",
+      "properties": {
+        "x": {
+          "description": "The left edge.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10000
+        },
+        "y": {
+          "description": "The top edge.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10000
+        },
+        "width": {
+          "description": "The width. A longer text goes on in the next line, and the panel becomes higher.",
+          "type": "number",
+          "minimum": 10,
+          "maximum": 10000
+        },
+        "growsUp": {
+          "description": "True when the panel grows up from its place, and not down. Then 'y' is its lower edge.",
+          "type": "boolean"
+        },
+        "text": {
+          "description": "The text.",
+          "type": "string"
+        },
+        "style": {
+          "description": "The size and color of the text.",
+          "type": "object",
+          "properties": {
+            "lineHeight": {
+              "description": "The distance from one line to the next. The letters are a bit smaller.",
+              "type": "number",
+              "minimum": 0.1,
+              "maximum": 1000
+            },
+            "color": {
+              "description": "The color.",
+              "type": "string",
+              "pattern": "^#([0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+              "patternErrorMessage": "a color such as \"#2b2b2b\", or \"#2b2b2b80\" for one that is half see-through",
+              "format": "color-hex"
+            }
+          },
+          "required": [
+            "lineHeight",
+            "color"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "x",
+        "y",
+        "width",
+        "growsUp",
+        "text",
+        "style"
+      ],
+      "additionalProperties": false
+    },
+    "tile": {
+      "description": "The panel about the tile that the player points at. {ground} is its ground, and {more} one line for everything else.",
+      "type": "object",
+      "properties": {
+        "x": {
+          "description": "The left edge.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10000
+        },
+        "y": {
+          "description": "The top edge.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10000
+        },
+        "width": {
+          "description": "The width. A longer text goes on in the next line, and the panel becomes higher.",
+          "type": "number",
+          "minimum": 10,
+          "maximum": 10000
+        },
+        "growsUp": {
+          "description": "True when the panel grows up from its place, and not down. Then 'y' is its lower edge.",
+          "type": "boolean"
+        },
+        "text": {
+          "description": "The text.",
+          "type": "string"
+        },
+        "style": {
+          "description": "The size and color of the text.",
+          "type": "object",
+          "properties": {
+            "lineHeight": {
+              "description": "The distance from one line to the next. The letters are a bit smaller.",
+              "type": "number",
+              "minimum": 0.1,
+              "maximum": 1000
+            },
+            "color": {
+              "description": "The color.",
+              "type": "string",
+              "pattern": "^#([0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+              "patternErrorMessage": "a color such as \"#2b2b2b\", or \"#2b2b2b80\" for one that is half see-through",
+              "format": "color-hex"
+            }
+          },
+          "required": [
+            "lineHeight",
+            "color"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "x",
+        "y",
+        "width",
+        "growsUp",
+        "text",
+        "style"
+      ],
+      "additionalProperties": false
+    },
+    "offer": {
+      "description": "The panel that says what a press will do. {text} is one of the texts below.",
+      "type": "object",
+      "properties": {
+        "x": {
+          "description": "The left edge.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10000
+        },
+        "y": {
+          "description": "The top edge.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10000
+        },
+        "width": {
+          "description": "The width. A longer text goes on in the next line, and the panel becomes higher.",
+          "type": "number",
+          "minimum": 10,
+          "maximum": 10000
+        },
+        "growsUp": {
+          "description": "True when the panel grows up from its place, and not down. Then 'y' is its lower edge.",
+          "type": "boolean"
+        },
+        "text": {
+          "description": "The text.",
+          "type": "string"
+        },
+        "style": {
+          "description": "The size and color of the text.",
+          "type": "object",
+          "properties": {
+            "lineHeight": {
+              "description": "The distance from one line to the next. The letters are a bit smaller.",
+              "type": "number",
+              "minimum": 0.1,
+              "maximum": 1000
+            },
+            "color": {
+              "description": "The color.",
+              "type": "string",
+              "pattern": "^#([0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+              "patternErrorMessage": "a color such as \"#2b2b2b\", or \"#2b2b2b80\" for one that is half see-through",
+              "format": "color-hex"
+            }
+          },
+          "required": [
+            "lineHeight",
+            "color"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "x",
+        "y",
+        "width",
+        "growsUp",
+        "text",
+        "style"
+      ],
+      "additionalProperties": false
+    },
+    "history": {
+      "description": "The list of what happened in the turn of the computer. {lines} is one line for everything that the player saw.",
+      "type": "object",
+      "properties": {
+        "x": {
+          "description": "The left edge.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10000
+        },
+        "y": {
+          "description": "The top edge.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10000
+        },
+        "width": {
+          "description": "The width. A longer text goes on in the next line, and the panel becomes higher.",
+          "type": "number",
+          "minimum": 10,
+          "maximum": 10000
+        },
+        "growsUp": {
+          "description": "True when the panel grows up from its place, and not down. Then 'y' is its lower edge.",
+          "type": "boolean"
+        },
+        "text": {
+          "description": "The text.",
+          "type": "string"
+        },
+        "style": {
+          "description": "The size and color of the text.",
+          "type": "object",
+          "properties": {
+            "lineHeight": {
+              "description": "The distance from one line to the next. The letters are a bit smaller.",
+              "type": "number",
+              "minimum": 0.1,
+              "maximum": 1000
+            },
+            "color": {
+              "description": "The color.",
+              "type": "string",
+              "pattern": "^#([0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+              "patternErrorMessage": "a color such as \"#2b2b2b\", or \"#2b2b2b80\" for one that is half see-through",
+              "format": "color-hex"
+            }
+          },
+          "required": [
+            "lineHeight",
+            "color"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "x",
+        "y",
+        "width",
+        "growsUp",
+        "text",
+        "style"
+      ],
+      "additionalProperties": false
+    },
+    "plans": {
+      "description": "A panel for whoever makes the game. It shows the best plans of the computer in {plans}. No player ever sees it.",
+      "type": "object",
+      "properties": {
+        "x": {
+          "description": "The left edge.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10000
+        },
+        "y": {
+          "description": "The top edge.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10000
+        },
+        "width": {
+          "description": "The width. A longer text goes on in the next line, and the panel becomes higher.",
+          "type": "number",
+          "minimum": 10,
+          "maximum": 10000
+        },
+        "growsUp": {
+          "description": "True when the panel grows up from its place, and not down. Then 'y' is its lower edge.",
+          "type": "boolean"
+        },
+        "text": {
+          "description": "The text.",
+          "type": "string"
+        },
+        "style": {
+          "description": "The size and color of the text.",
+          "type": "object",
+          "properties": {
+            "lineHeight": {
+              "description": "The distance from one line to the next. The letters are a bit smaller.",
+              "type": "number",
+              "minimum": 0.1,
+              "maximum": 1000
+            },
+            "color": {
+              "description": "The color.",
+              "type": "string",
+              "pattern": "^#([0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+              "patternErrorMessage": "a color such as \"#2b2b2b\", or \"#2b2b2b80\" for one that is half see-through",
+              "format": "color-hex"
+            }
+          },
+          "required": [
+            "lineHeight",
+            "color"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "x",
+        "y",
+        "width",
+        "growsUp",
+        "text",
+        "style"
+      ],
+      "additionalProperties": false
+    },
+    "notice": {
+      "description": "The panel for whoever changes the data files. {text} is what it has to say.",
+      "type": "object",
+      "properties": {
+        "x": {
+          "description": "The left edge.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10000
+        },
+        "y": {
+          "description": "The top edge.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10000
+        },
+        "width": {
+          "description": "The width. A longer text goes on in the next line, and the panel becomes higher.",
+          "type": "number",
+          "minimum": 10,
+          "maximum": 10000
+        },
+        "growsUp": {
+          "description": "True when the panel grows up from its place, and not down. Then 'y' is its lower edge.",
+          "type": "boolean"
+        },
+        "text": {
+          "description": "The text.",
+          "type": "string"
+        },
+        "style": {
+          "description": "The size and color of the text.",
+          "type": "object",
+          "properties": {
+            "lineHeight": {
+              "description": "The distance from one line to the next. The letters are a bit smaller.",
+              "type": "number",
+              "minimum": 0.1,
+              "maximum": 1000
+            },
+            "color": {
+              "description": "The color.",
+              "type": "string",
+              "pattern": "^#([0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+              "patternErrorMessage": "a color such as \"#2b2b2b\", or \"#2b2b2b80\" for one that is half see-through",
+              "format": "color-hex"
+            }
+          },
+          "required": [
+            "lineHeight",
+            "color"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "x",
+        "y",
+        "width",
+        "growsUp",
+        "text",
+        "style"
+      ],
+      "additionalProperties": false
+    },
+    "buttons": {
+      "description": "The buttons.",
+      "type": "object",
+      "properties": {
+        "takeBack": {
+          "description": "Takes back the way of the chosen one.",
+          "type": "object",
+          "properties": {
+            "text": {
+              "description": "What it says.",
+              "type": "string"
+            },
+            "x": {
+              "description": "The left edge.",
+              "type": "number",
+              "minimum": 0,
+              "maximum": 10000
+            },
+            "y": {
+              "description": "The top edge.",
+              "type": "number",
+              "minimum": 0,
+              "maximum": 10000
+            },
+            "width": {
+              "description": "The width.",
+              "type": "number",
+              "minimum": 1,
+              "maximum": 10000
+            },
+            "height": {
+              "description": "The height.",
+              "type": "number",
+              "minimum": 1,
+              "maximum": 10000
+            }
+          },
+          "required": [
+            "text",
+            "x",
+            "y",
+            "width",
+            "height"
+          ],
+          "additionalProperties": false
+        },
+        "finish": {
+          "description": "Lets the chosen one do nothing more in this turn.",
+          "type": "object",
+          "properties": {
+            "text": {
+              "description": "What it says.",
+              "type": "string"
+            },
+            "x": {
+              "description": "The left edge.",
+              "type": "number",
+              "minimum": 0,
+              "maximum": 10000
+            },
+            "y": {
+              "description": "The top edge.",
+              "type": "number",
+              "minimum": 0,
+              "maximum": 10000
+            },
+            "width": {
+              "description": "The width.",
+              "type": "number",
+              "minimum": 1,
+              "maximum": 10000
+            },
+            "height": {
+              "description": "The height.",
+              "type": "number",
+              "minimum": 1,
+              "maximum": 10000
+            }
+          },
+          "required": [
+            "text",
+            "x",
+            "y",
+            "width",
+            "height"
+          ],
+          "additionalProperties": false
+        },
+        "special": {
+          "description": "Begins and stops the special of the chosen one. {special} is its name.",
+          "type": "object",
+          "properties": {
+            "text": {
+              "description": "What it says.",
+              "type": "string"
+            },
+            "x": {
+              "description": "The left edge.",
+              "type": "number",
+              "minimum": 0,
+              "maximum": 10000
+            },
+            "y": {
+              "description": "The top edge.",
+              "type": "number",
+              "minimum": 0,
+              "maximum": 10000
+            },
+            "width": {
+              "description": "The width.",
+              "type": "number",
+              "minimum": 1,
+              "maximum": 10000
+            },
+            "height": {
+              "description": "The height.",
+              "type": "number",
+              "minimum": 1,
+              "maximum": 10000
+            }
+          },
+          "required": [
+            "text",
+            "x",
+            "y",
+            "width",
+            "height"
+          ],
+          "additionalProperties": false
+        },
+        "danger": {
+          "description": "Shows and hides every tile that the others in sight can strike in their next turn.",
+          "type": "object",
+          "properties": {
+            "text": {
+              "description": "What it says.",
+              "type": "string"
+            },
+            "x": {
+              "description": "The left edge.",
+              "type": "number",
+              "minimum": 0,
+              "maximum": 10000
+            },
+            "y": {
+              "description": "The top edge.",
+              "type": "number",
+              "minimum": 0,
+              "maximum": 10000
+            },
+            "width": {
+              "description": "The width.",
+              "type": "number",
+              "minimum": 1,
+              "maximum": 10000
+            },
+            "height": {
+              "description": "The height.",
+              "type": "number",
+              "minimum": 1,
+              "maximum": 10000
+            }
+          },
+          "required": [
+            "text",
+            "x",
+            "y",
+            "width",
+            "height"
+          ],
+          "additionalProperties": false
+        },
+        "endTurn": {
+          "description": "Ends the turn of the whole side. In the turn of the computer it shows at once how that ends, and says 'skip' of the texts.",
+          "type": "object",
+          "properties": {
+            "text": {
+              "description": "What it says.",
+              "type": "string"
+            },
+            "x": {
+              "description": "The left edge.",
+              "type": "number",
+              "minimum": 0,
+              "maximum": 10000
+            },
+            "y": {
+              "description": "The top edge.",
+              "type": "number",
+              "minimum": 0,
+              "maximum": 10000
+            },
+            "width": {
+              "description": "The width.",
+              "type": "number",
+              "minimum": 1,
+              "maximum": 10000
+            },
+            "height": {
+              "description": "The height.",
+              "type": "number",
+              "minimum": 1,
+              "maximum": 10000
+            }
+          },
+          "required": [
+            "text",
+            "x",
+            "y",
+            "width",
+            "height"
+          ],
+          "additionalProperties": false
+        },
+        "history": {
+          "description": "Shows and hides the list of what happened in the turn of the computer.",
+          "type": "object",
+          "properties": {
+            "text": {
+              "description": "What it says.",
+              "type": "string"
+            },
+            "x": {
+              "description": "The left edge.",
+              "type": "number",
+              "minimum": 0,
+              "maximum": 10000
+            },
+            "y": {
+              "description": "The top edge.",
+              "type": "number",
+              "minimum": 0,
+              "maximum": 10000
+            },
+            "width": {
+              "description": "The width.",
+              "type": "number",
+              "minimum": 1,
+              "maximum": 10000
+            },
+            "height": {
+              "description": "The height.",
+              "type": "number",
+              "minimum": 1,
+              "maximum": 10000
+            }
+          },
+          "required": [
+            "text",
+            "x",
+            "y",
+            "width",
+            "height"
+          ],
+          "additionalProperties": false
+        },
+        "style": {
+          "description": "The size and color of their texts.",
+          "type": "object",
+          "properties": {
+            "lineHeight": {
+              "description": "The distance from one line to the next. The letters are a bit smaller.",
+              "type": "number",
+              "minimum": 0.1,
+              "maximum": 1000
+            },
+            "color": {
+              "description": "The color.",
+              "type": "string",
+              "pattern": "^#([0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+              "patternErrorMessage": "a color such as \"#2b2b2b\", or \"#2b2b2b80\" for one that is half see-through",
+              "format": "color-hex"
+            }
+          },
+          "required": [
+            "lineHeight",
+            "color"
+          ],
+          "additionalProperties": false
+        },
+        "color": {
+          "description": "The color of a button.",
+          "type": "string",
+          "pattern": "^#([0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+          "patternErrorMessage": "a color such as \"#2b2b2b\", or \"#2b2b2b80\" for one that is half see-through",
+          "format": "color-hex"
+        },
+        "pointedColor": {
+          "description": "The color of the button below the mouse.",
+          "type": "string",
+          "pattern": "^#([0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+          "patternErrorMessage": "a color such as \"#2b2b2b\", or \"#2b2b2b80\" for one that is half see-through",
+          "format": "color-hex"
+        },
+        "idleShare": {
+          "description": "How much of the colors is left for a button that does nothing now.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      },
+      "required": [
+        "takeBack",
+        "finish",
+        "special",
+        "danger",
+        "endTurn",
+        "history",
+        "style",
+        "color",
+        "pointedColor",
+        "idleShare"
+      ],
+      "additionalProperties": false
+    },
+    "texts": {
+      "description": "What the texts say.",
+      "type": "object",
+      "properties": {
+        "villagers": {
+          "description": "The name of the villagers' side.",
+          "type": "string"
+        },
+        "raiders": {
+          "description": "The name of the raiders' side.",
+          "type": "string"
+        },
+        "goalPanel": {
+          "description": "The panel that says whose turn it is, in a battle with a goal. {title} is the name of the battle, {side} the side, {round} the round, {last} the last round, and {goal} the text of the goal.",
+          "type": "string"
+        },
+        "chooseSomebody": {
+          "description": "Nobody is chosen, and there is nothing to choose at this tile.",
+          "type": "string"
+        },
+        "chooseTile": {
+          "description": "Somebody is chosen, and there is nothing for them to do at this tile. {who} is their name.",
+          "type": "string"
+        },
+        "nothingLeft": {
+          "description": "The chosen one has gone, and nobody is near enough to strike. {who} is their name.",
+          "type": "string"
+        },
+        "choose": {
+          "description": "A press chooses somebody. {who} is their name.",
+          "type": "string"
+        },
+        "watch": {
+          "description": "A press shows what somebody of the others can strike in their next turn. {whom} is their name.",
+          "type": "string"
+        },
+        "stopWatching": {
+          "description": "This is shown for {whom}, and a press hides it again.",
+          "type": "string"
+        },
+        "go": {
+          "description": "A press lets somebody go. {who} is their name, {steps} the steps it takes, and {mostSteps} the steps they have.",
+          "type": "string"
+        },
+        "uncovers": {
+          "description": "The way uncovers something, so that it cannot be taken back.",
+          "type": "string"
+        },
+        "goFirst": {
+          "description": "Somebody goes before they strike. {who} is their name, and {steps} the steps it takes.",
+          "type": "string"
+        },
+        "strike": {
+          "description": "A press strikes. {who} strikes {whom} with a {strike}, which takes {hearts} of {left} hearts.",
+          "type": "string"
+        },
+        "runs": {
+          "description": "A charge begins farther away. {who} runs to {whom} first.",
+          "type": "string"
+        },
+        "stoppedByDitch": {
+          "description": "A ditch stops the charge. {who} is whoever charges, and {whom} whom they do not reach.",
+          "type": "string"
+        },
+        "stoppedByHeap": {
+          "description": "A heap stops the charge, and is flat afterwards.",
+          "type": "string"
+        },
+        "stoppedByWall": {
+          "description": "A wall, water or a tree stops the charge.",
+          "type": "string"
+        },
+        "together": {
+          "description": "Another one of the same kind is beside whoever is struck. {more} of the hearts are for that.",
+          "type": "string"
+        },
+        "wasDazed": {
+          "description": "Whoever is struck is dazed. {whom} is their name, and {more} of the hearts are for that.",
+          "type": "string"
+        },
+        "slowed": {
+          "description": "Whoever is struck has fewer steps in their next turn. {whom} is their name, and {steps} how many fewer.",
+          "type": "string"
+        },
+        "out": {
+          "description": "Whoever is struck is out. {whom} is their name.",
+          "type": "string"
+        },
+        "pushed": {
+          "description": "Whoever is struck is pushed one tile. {whom} is their name.",
+          "type": "string"
+        },
+        "pushedIntoDitch": {
+          "description": "Whoever is struck is pushed into a ditch. {whom} is their name.",
+          "type": "string"
+        },
+        "pushedAgainst": {
+          "description": "Whoever is struck is pushed against something. {whom} is their name, and {more} of the hearts are for that.",
+          "type": "string"
+        },
+        "chooseDig": {
+          "description": "The chosen one can dig, and the player has to choose the tile. {who} is their name.",
+          "type": "string"
+        },
+        "chooseOnto": {
+          "description": "The tile to dig up is chosen, and the player has to choose where the earth goes. {who} is the name of whoever digs.",
+          "type": "string"
+        },
+        "chooseFriend": {
+          "description": "The player has to choose a friend for a special. {who} is the chosen one, and {special} the special.",
+          "type": "string"
+        },
+        "nothingForSpecial": {
+          "description": "There is nothing to use the special on. {who} is the chosen one, and {special} the special.",
+          "type": "string"
+        },
+        "digHere": {
+          "description": "A press chooses the tile to dig up.",
+          "type": "string"
+        },
+        "dig": {
+          "description": "A press digs. {who} digs up a tile that becomes {dug}, and throws the earth on one that becomes {covered}.",
+          "type": "string"
+        },
+        "ditch": {
+          "description": "What digging makes of a tile: a ditch.",
+          "type": "string"
+        },
+        "level": {
+          "description": "What digging makes of a tile: level ground.",
+          "type": "string"
+        },
+        "heap": {
+          "description": "What digging makes of a tile: a heap.",
+          "type": "string"
+        },
+        "closesHole": {
+          "description": "The earth closes a hole.",
+          "type": "string"
+        },
+        "feed": {
+          "description": "A press gives hearts back. {who} gives {whom} {hearts} hearts with the {special}.",
+          "type": "string"
+        },
+        "whistle": {
+          "description": "A press gives another turn. {who} gives it to {whom}.",
+          "type": "string"
+        },
+        "confirm": {
+          "description": "The proposal waits for a second press.",
+          "type": "string"
+        },
+        "confirmEndOfTurn": {
+          "description": "The end of the turn waits for a second press. {count} is how many could still do something.",
+          "type": "string"
+        },
+        "states": {
+          "description": "What the panels say about tiles and about what is wrong with somebody.",
+          "type": "object",
+          "properties": {
+            "grain": {
+              "description": "The panel about the tile says this for sacks of grain.",
+              "type": "string"
+            },
+            "noSpecial": {
+              "description": "What {special} is when somebody has none, or when nobody is chosen.",
+              "type": "string"
+            },
+            "specialWithUses": {
+              "description": "A special that can be used only a few times. {special} is its name, and {uses} how often it can still be used.",
+              "type": "string"
+            },
+            "specialLater": {
+              "description": "A special that needs rest. {special} is its name, and {round} the round in which it can be used again.",
+              "type": "string"
+            },
+            "dazed": {
+              "description": "Somebody is dazed.",
+              "type": "string"
+            },
+            "held": {
+              "description": "A ditch holds somebody.",
+              "type": "string"
+            },
+            "stuck": {
+              "description": "A ditch holds the badger.",
+              "type": "string"
+            },
+            "slowed": {
+              "description": "Somebody has fewer steps. {steps} is how many fewer.",
+              "type": "string"
+            },
+            "cameUnseen": {
+              "description": "Nobody of the others saw them when their turn began, so they cannot strike.",
+              "type": "string"
+            },
+            "hidden": {
+              "description": "Nobody of the side has ever seen the tile.",
+              "type": "string"
+            },
+            "remembered": {
+              "description": "Somebody has seen the tile, but nobody sees it now.",
+              "type": "string"
+            },
+            "inDitch": {
+              "description": "The tile is a ditch.",
+              "type": "string"
+            },
+            "onHeap": {
+              "description": "The tile is a heap. {steps} is how many steps it takes to climb it.",
+              "type": "string"
+            },
+            "openHole": {
+              "description": "The tile has a hole that raiders can come out of.",
+              "type": "string"
+            },
+            "closedHole": {
+              "description": "The tile has a hole that is closed.",
+              "type": "string"
+            },
+            "comesNext": {
+              "description": "Somebody comes out of the hole in the next round. {name} is their name.",
+              "type": "string"
+            },
+            "inDanger": {
+              "description": "The others can strike somebody on this tile in their next turn.",
+              "type": "string"
+            },
+            "badgerCharges": {
+              "description": "The badger has announced to charge over this tile.",
+              "type": "string"
+            },
+            "badgerBurstsUp": {
+              "description": "The badger has announced to burst up on this tile.",
+              "type": "string"
+            },
+            "inCloud": {
+              "description": "The stink cloud is on this tile. {hearts} is how many hearts it takes, and {round} the last round in which it is there.",
+              "type": "string"
+            }
+          },
+          "required": [
+            "grain",
+            "noSpecial",
+            "specialWithUses",
+            "specialLater",
+            "dazed",
+            "held",
+            "stuck",
+            "slowed",
+            "cameUnseen",
+            "hidden",
+            "remembered",
+            "inDitch",
+            "onHeap",
+            "openHole",
+            "closedHole",
+            "comesNext",
+            "inDanger",
+            "badgerCharges",
+            "badgerBurstsUp",
+            "inCloud"
+          ],
+          "additionalProperties": false
+        },
+        "watching": {
+          "description": "What the panels say about the turn of the computer.",
+          "type": "object",
+          "properties": {
+            "thinking": {
+              "description": "The computer thinks, and the player has seen nothing yet.",
+              "type": "string"
+            },
+            "goes": {
+              "description": "Somebody goes, and is still in sight afterwards. {who} is their name.",
+              "type": "string"
+            },
+            "comesIntoSight": {
+              "description": "Somebody comes out of the dark. {who} is their name.",
+              "type": "string"
+            },
+            "goesOutOfSight": {
+              "description": "Somebody goes into the dark. {who} is their name.",
+              "type": "string"
+            },
+            "passesBy": {
+              "description": "Somebody is seen only in the middle of their way. {who} is their name.",
+              "type": "string"
+            },
+            "strikesFromTheDark": {
+              "description": "Somebody whom nobody sees strikes. {whom} is whoever loses {hearts} of {left} hearts.",
+              "type": "string"
+            },
+            "digs": {
+              "description": "Somebody digs. {who} is their name.",
+              "type": "string"
+            },
+            "groundChanges": {
+              "description": "The ground changes, and the player does not see who does it.",
+              "type": "string"
+            },
+            "helps": {
+              "description": "Somebody helps a friend. {who} is their name, {whom} the name of the friend, and {special} how they help.",
+              "type": "string"
+            },
+            "helpsSomebody": {
+              "description": "Somebody helps a friend whom the player does not see. {who} is their name, and {special} how they help.",
+              "type": "string"
+            },
+            "isHelped": {
+              "description": "Somebody whom the player does not see helps {whom}.",
+              "type": "string"
+            },
+            "nothingSeen": {
+              "description": "The player saw nothing of the whole turn.",
+              "type": "string"
+            },
+            "skip": {
+              "description": "The text on the button that shows at once how the turn ends.",
+              "type": "string"
+            },
+            "fasterHint": {
+              "description": "How the player makes everything go faster.",
+              "type": "string"
+            },
+            "grainTaken": {
+              "description": "Raiders took sacks of grain at the end of their turn. {sacks} is how many, and {left} how many are left.",
+              "type": "string"
+            }
+          },
+          "required": [
+            "thinking",
+            "goes",
+            "comesIntoSight",
+            "goesOutOfSight",
+            "passesBy",
+            "strikesFromTheDark",
+            "digs",
+            "groundChanges",
+            "helps",
+            "helpsSomebody",
+            "isHelped",
+            "nothingSeen",
+            "skip",
+            "fasterHint",
+            "grainTaken"
+          ],
+          "additionalProperties": false
+        },
+        "badger": {
+          "description": "What the panels say about the badger.",
+          "type": "object",
+          "properties": {
+            "panel": {
+              "description": "The panel about the badger, instead of the one about everybody else. {name}, {hearts}, {mostHearts}, {sight} and {states} are replaced. {states} is one line for everything about it now.",
+              "type": "string"
+            },
+            "thickSkin": {
+              "description": "The badger is not stuck, so no blow hurts it.",
+              "type": "string"
+            },
+            "willCharge": {
+              "description": "The badger has announced a charge. {steps} is how many tiles far it goes at most.",
+              "type": "string"
+            },
+            "willBurstUp": {
+              "description": "The badger is below the ground, and has announced where it bursts up.",
+              "type": "string"
+            },
+            "watch": {
+              "description": "The player points at the badger. A press shows its danger alone. {whom} is its name.",
+              "type": "string"
+            },
+            "shrugsOff": {
+              "description": "The blow does nothing, because the badger is not stuck. {who} is whoever strikes, and {whom} the badger.",
+              "type": "string"
+            },
+            "goesInItsWay": {
+              "description": "Somebody would end their way where the badger has announced to come. {who} is their name.",
+              "type": "string"
+            },
+            "goesIntoCloud": {
+              "description": "Somebody would end their way in the stink cloud. {who} is their name, and {hearts} what they lose at the end of the turn.",
+              "type": "string"
+            },
+            "announcesCharge": {
+              "description": "The badger announces a charge, or whoever leads both sides can let it do so. {who} is its name, and {steps} how far it goes.",
+              "type": "string"
+            },
+            "digsIn": {
+              "description": "The badger digs itself in, or whoever leads both sides can let it do so. {who} is its name.",
+              "type": "string"
+            },
+            "charges": {
+              "description": "The badger charges as it has announced. {who} is its name.",
+              "type": "string"
+            },
+            "burstsUp": {
+              "description": "The badger bursts up as it has announced. {who} is its name.",
+              "type": "string"
+            },
+            "hits": {
+              "description": "Somebody was in its way. {whom} loses {hearts} of {left} hearts.",
+              "type": "string"
+            },
+            "isStopped": {
+              "description": "Somebody stops its charge, because there is no room to push them aside, or because it has hit somebody before. {who} is its name.",
+              "type": "string"
+            },
+            "getsStuck": {
+              "description": "The badger comes to a ditch and is stuck. {who} is its name.",
+              "type": "string"
+            },
+            "climbsOut": {
+              "description": "The badger climbs out of the ditch. {who} is its name.",
+              "type": "string"
+            },
+            "leavesCloud": {
+              "description": "It leaves a stink cloud when it climbs out.",
+              "type": "string"
+            },
+            "standsInCloud": {
+              "description": "Somebody ends their turn in the stink cloud. {whom} loses {hearts} of {left} hearts.",
+              "type": "string"
+            }
+          },
+          "required": [
+            "panel",
+            "thickSkin",
+            "willCharge",
+            "willBurstUp",
+            "watch",
+            "shrugsOff",
+            "goesInItsWay",
+            "goesIntoCloud",
+            "announcesCharge",
+            "digsIn",
+            "charges",
+            "burstsUp",
+            "hits",
+            "isStopped",
+            "getsStuck",
+            "climbsOut",
+            "leavesCloud",
+            "standsInCloud"
+          ],
+          "additionalProperties": false
+        },
+        "dataWasReadAgain": {
+          "description": "The key that reads the data files again has worked.",
+          "type": "string"
+        },
+        "battleBeganAgain": {
+          "description": "The data files were read again, and the battle began anew, because its map or its people have changed.",
+          "type": "string"
+        },
+        "noticeSeconds": {
+          "description": "How long these two stay on the screen.",
+          "type": "number",
+          "minimum": 0.1,
+          "maximum": 60
+        }
+      },
+      "required": [
+        "villagers",
+        "raiders",
+        "goalPanel",
+        "chooseSomebody",
+        "chooseTile",
+        "nothingLeft",
+        "choose",
+        "watch",
+        "stopWatching",
+        "go",
+        "uncovers",
+        "goFirst",
+        "strike",
+        "runs",
+        "stoppedByDitch",
+        "stoppedByHeap",
+        "stoppedByWall",
+        "together",
+        "wasDazed",
+        "slowed",
+        "out",
+        "pushed",
+        "pushedIntoDitch",
+        "pushedAgainst",
+        "chooseDig",
+        "chooseOnto",
+        "chooseFriend",
+        "nothingForSpecial",
+        "digHere",
+        "dig",
+        "ditch",
+        "level",
+        "heap",
+        "closesHole",
+        "feed",
+        "whistle",
+        "confirm",
+        "confirmEndOfTurn",
+        "states",
+        "watching",
+        "badger",
+        "dataWasReadAgain",
+        "battleBeganAgain",
+        "noticeSeconds"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "formatVersion",
+    "font",
+    "designWidth",
+    "designHeight",
+    "panelColor",
+    "panelMargin",
+    "turn",
+    "somebody",
+    "tile",
+    "offer",
+    "history",
+    "plans",
+    "notice",
+    "buttons",
+    "texts"
+  ],
+  "additionalProperties": false
+}

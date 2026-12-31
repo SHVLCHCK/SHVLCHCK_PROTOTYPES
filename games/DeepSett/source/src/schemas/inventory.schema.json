@@ -1,0 +1,315 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "inventory",
+  "description": "The screen with the inventory and the quest page.",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "description": "The path from this file to its schema. The check command and code editors use it.",
+      "type": "string"
+    },
+    "formatVersion": {
+      "description": "The version of this file format. It changes only when older files stop working.",
+      "const": 1
+    },
+    "font": {
+      "description": "The font.",
+      "type": "string",
+      "x-dataFile": ".json"
+    },
+    "designWidth": {
+      "description": "The width of the picture that all places and sizes here are for. On other screens the box grows or shrinks.",
+      "type": "number",
+      "minimum": 100,
+      "maximum": 10000
+    },
+    "designHeight": {
+      "description": "The height of that picture.",
+      "type": "number",
+      "minimum": 100,
+      "maximum": 10000
+    },
+    "width": {
+      "description": "The width of the box. It is in the middle of the picture.",
+      "type": "number",
+      "minimum": 50,
+      "maximum": 10000
+    },
+    "height": {
+      "description": "The height of the box.",
+      "type": "number",
+      "minimum": 50,
+      "maximum": 10000
+    },
+    "margin": {
+      "description": "The space between the edges of the box and what is in it.",
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1000
+    },
+    "shade": {
+      "description": "The color that covers the game.",
+      "type": "string",
+      "pattern": "^#([0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+      "patternErrorMessage": "a color such as \"#2b2b2b\", or \"#2b2b2b80\" for one that is half see-through",
+      "format": "color-hex"
+    },
+    "panel": {
+      "description": "The color of the box.",
+      "type": "string",
+      "pattern": "^#([0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+      "patternErrorMessage": "a color such as \"#2b2b2b\", or \"#2b2b2b80\" for one that is half see-through",
+      "format": "color-hex"
+    },
+    "heading": {
+      "description": "The names of the two pages at the top. The one that shows has this color.",
+      "type": "object",
+      "properties": {
+        "lineHeight": {
+          "description": "The distance from one line to the next. The letters are a bit smaller.",
+          "type": "number",
+          "minimum": 0.1,
+          "maximum": 1000
+        },
+        "color": {
+          "description": "The color.",
+          "type": "string",
+          "pattern": "^#([0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+          "patternErrorMessage": "a color such as \"#2b2b2b\", or \"#2b2b2b80\" for one that is half see-through",
+          "format": "color-hex"
+        }
+      },
+      "required": [
+        "lineHeight",
+        "color"
+      ],
+      "additionalProperties": false
+    },
+    "otherHeadingColor": {
+      "description": "The color of the name of the other page.",
+      "type": "string",
+      "pattern": "^#([0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+      "patternErrorMessage": "a color such as \"#2b2b2b\", or \"#2b2b2b80\" for one that is half see-through",
+      "format": "color-hex"
+    },
+    "words": {
+      "description": "What is said about the selected item, and what a quest asks for.",
+      "type": "object",
+      "properties": {
+        "lineHeight": {
+          "description": "The distance from one line to the next. The letters are a bit smaller.",
+          "type": "number",
+          "minimum": 0.1,
+          "maximum": 1000
+        },
+        "color": {
+          "description": "The color.",
+          "type": "string",
+          "pattern": "^#([0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+          "patternErrorMessage": "a color such as \"#2b2b2b\", or \"#2b2b2b80\" for one that is half see-through",
+          "format": "color-hex"
+        }
+      },
+      "required": [
+        "lineHeight",
+        "color"
+      ],
+      "additionalProperties": false
+    },
+    "small": {
+      "description": "The names of the quests and the short lines that say which buttons do what.",
+      "type": "object",
+      "properties": {
+        "lineHeight": {
+          "description": "The distance from one line to the next. The letters are a bit smaller.",
+          "type": "number",
+          "minimum": 0.1,
+          "maximum": 1000
+        },
+        "color": {
+          "description": "The color.",
+          "type": "string",
+          "pattern": "^#([0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+          "patternErrorMessage": "a color such as \"#2b2b2b\", or \"#2b2b2b80\" for one that is half see-through",
+          "format": "color-hex"
+        }
+      },
+      "required": [
+        "lineHeight",
+        "color"
+      ],
+      "additionalProperties": false
+    },
+    "list": {
+      "description": "The list of items.",
+      "type": "object",
+      "properties": {
+        "visibleLines": {
+          "description": "How many lines show at once. A longer list scrolls.",
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 50
+        },
+        "rowHeight": {
+          "description": "The distance from one line to the next.",
+          "type": "number",
+          "minimum": 1,
+          "maximum": 1000
+        },
+        "rowMargin": {
+          "description": "The space between the edges of a line and its words.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1000
+        },
+        "text": {
+          "description": "The words of a line.",
+          "type": "object",
+          "properties": {
+            "lineHeight": {
+              "description": "The distance from one line to the next. The letters are a bit smaller.",
+              "type": "number",
+              "minimum": 0.1,
+              "maximum": 1000
+            },
+            "color": {
+              "description": "The color.",
+              "type": "string",
+              "pattern": "^#([0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+              "patternErrorMessage": "a color such as \"#2b2b2b\", or \"#2b2b2b80\" for one that is half see-through",
+              "format": "color-hex"
+            }
+          },
+          "required": [
+            "lineHeight",
+            "color"
+          ],
+          "additionalProperties": false
+        },
+        "selectedColor": {
+          "description": "The color of the words of the selected line.",
+          "type": "string",
+          "pattern": "^#([0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+          "patternErrorMessage": "a color such as \"#2b2b2b\", or \"#2b2b2b80\" for one that is half see-through",
+          "format": "color-hex"
+        },
+        "selectedRowColor": {
+          "description": "The color behind the selected line.",
+          "type": "string",
+          "pattern": "^#([0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+          "patternErrorMessage": "a color such as \"#2b2b2b\", or \"#2b2b2b80\" for one that is half see-through",
+          "format": "color-hex"
+        },
+        "barWidth": {
+          "description": "The width of the bar at the right edge that shows which part of a long list is in view.",
+          "type": "number",
+          "minimum": 1,
+          "maximum": 100
+        },
+        "barColor": {
+          "description": "The color of the whole bar.",
+          "type": "string",
+          "pattern": "^#([0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+          "patternErrorMessage": "a color such as \"#2b2b2b\", or \"#2b2b2b80\" for one that is half see-through",
+          "format": "color-hex"
+        },
+        "barThumbColor": {
+          "description": "The color of the part of the bar for what is in view.",
+          "type": "string",
+          "pattern": "^#([0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+          "patternErrorMessage": "a color such as \"#2b2b2b\", or \"#2b2b2b80\" for one that is half see-through",
+          "format": "color-hex"
+        }
+      },
+      "required": [
+        "visibleLines",
+        "rowHeight",
+        "rowMargin",
+        "text",
+        "selectedColor",
+        "selectedRowColor",
+        "barWidth",
+        "barColor",
+        "barThumbColor"
+      ],
+      "additionalProperties": false
+    },
+    "texts": {
+      "description": "The words.",
+      "type": "object",
+      "properties": {
+        "itemsHeading": {
+          "description": "The name of the page with the items.",
+          "type": "string"
+        },
+        "questsHeading": {
+          "description": "The name of the page with the quests.",
+          "type": "string"
+        },
+        "empty": {
+          "description": "What the list of items says when she has nothing.",
+          "type": "string"
+        },
+        "itemsHelp": {
+          "description": "Which buttons do what on the page with the items.",
+          "type": "string"
+        },
+        "questsHelp": {
+          "description": "Which buttons do what on the page with the quests.",
+          "type": "string"
+        },
+        "mainQuest": {
+          "description": "The words above the main quest.",
+          "type": "string"
+        },
+        "sideQuest": {
+          "description": "The words above the side quest.",
+          "type": "string"
+        },
+        "noQuest": {
+          "description": "What the page says in place of a quest that has not begun yet.",
+          "type": "string"
+        },
+        "ate": {
+          "description": "What it says after she has eaten something.",
+          "type": "string"
+        },
+        "notHungry": {
+          "description": "What it says when she wants to eat but has all her hits.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "itemsHeading",
+        "questsHeading",
+        "empty",
+        "itemsHelp",
+        "questsHelp",
+        "mainQuest",
+        "sideQuest",
+        "noQuest",
+        "ate",
+        "notHungry"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "formatVersion",
+    "font",
+    "designWidth",
+    "designHeight",
+    "width",
+    "height",
+    "margin",
+    "shade",
+    "panel",
+    "heading",
+    "otherHeadingColor",
+    "words",
+    "small",
+    "list",
+    "texts"
+  ],
+  "additionalProperties": false
+}

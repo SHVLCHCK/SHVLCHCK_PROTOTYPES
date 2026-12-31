@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "dragging",
+  "description": "How dragging feels, and where a card is while it is carried.",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "description": "The path from this file to its schema. The check command and code editors use it.",
+      "type": "string"
+    },
+    "formatVersion": {
+      "description": "The version of this file format. It changes only when older files stop working.",
+      "const": 1
+    },
+    "drag": {
+      "description": "What is a click and what is a drag.",
+      "type": "object",
+      "properties": {
+        "clickDistance": {
+          "description": "How far the mouse can move with the button down and still only click, as a share of the height of the picture.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 0.2
+        }
+      },
+      "required": [
+        "clickDistance"
+      ],
+      "additionalProperties": false
+    },
+    "carryHeight": {
+      "description": "How high above the table a card is carried.",
+      "type": "number",
+      "minimum": 0,
+      "maximum": 10
+    },
+    "carryTilt": {
+      "description": "How far a carried card is tilted toward the player, in degrees. 0 is flat.",
+      "type": "number",
+      "minimum": -90,
+      "maximum": 90
+    },
+    "pointedLift": {
+      "description": "How far a card in the hand comes up when the player points at it.",
+      "type": "number",
+      "minimum": 0,
+      "maximum": 5
+    },
+    "chosenLift": {
+      "description": "How far a card in the hand comes up when it was clicked or chosen with a key.",
+      "type": "number",
+      "minimum": 0,
+      "maximum": 5
+    }
+  },
+  "required": [
+    "formatVersion",
+    "drag",
+    "carryHeight",
+    "carryTilt",
+    "pointedLift",
+    "chosenLift"
+  ],
+  "additionalProperties": false
+}

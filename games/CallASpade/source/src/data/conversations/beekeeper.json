@@ -1,0 +1,32 @@
+{
+  "$schema": "../../../../../../schemas/conversation.schema.json",
+  "formatVersion": 1,
+  "beginnings": [
+    { "needs": ["won"], "goTo": "won" },
+    { "needs": ["lost"], "goTo": "lost" },
+    { "goTo": "before" }
+  ],
+  "parts": {
+    "before": {
+      "lines": [
+        { "who": "Beekeeper", "says": "One, two... sorry. I count everything. Tonight I count your cards." },
+        { "who": "Beekeeper", "says": "My bees close a hole to you. Mind what you leave for later." }
+      ],
+      "goTo": "end"
+    },
+    "won": {
+      "lines": [
+        { "who": "Beekeeper", "says": "You kept your head while they buzzed. Not many do." },
+        { "who": "Beekeeper", "says": "I counted." }
+      ],
+      "goTo": "end"
+    },
+    "lost": {
+      "lines": [
+        { "who": "Beekeeper", "says": "Got you. Bees are patient." },
+        { "who": "Beekeeper", "says": "Come back when you have caught your breath." }
+      ],
+      "goTo": "end"
+    }
+  }
+}

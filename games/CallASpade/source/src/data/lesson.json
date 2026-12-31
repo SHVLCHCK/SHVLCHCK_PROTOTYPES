@@ -1,0 +1,21 @@
+{
+  "$schema": "../schemas/lesson.schema.json",
+  "formatVersion": 1,
+  "seed": 11,
+  "yourHand": ["shovel 4", "shovel 3", "heap", "honeyCake"],
+  "theirHand": ["pick 2", "hoe 1", "pick 1", "hoe 2"],
+  "nextCards": ["pick 6", "hoe 4", "shovel 5", "pick 3", "pick 4", "hoe 5"],
+  "treasures": ["a handful of acorns", "an old boot", "a wooden spoon", "a blue bottle", "a brass button", "a clay pipe"],
+  "prepared": "The baker has prepared this first deck, so that you meet every rule.",
+  "sentences": {
+    "turn": "Drag a card into a hole, and it gets that much deeper.",
+    "exact": "Dig exactly as deep as a treasure lies, and it is yours.",
+    "tooDeep": "Dig too deep, and the hole caves in and the other one gets the treasure.",
+    "sameTool": "Play the same tool as the last one in a hole, and you play one more card.",
+    "heap": "A heap throws earth back, so the treasure lies deeper.",
+    "honeyCake": "A honey cake makes a treasure worth more honey.",
+    "drawing": "After your turn you draw again, and you never see the other hand.",
+    "nextTreasure": "Where a treasure is gone, the next one comes, with a new hole.",
+    "lastCards": "When cards or treasures run out, more honey wins, and the beginner wins a tie."
+  }
+}

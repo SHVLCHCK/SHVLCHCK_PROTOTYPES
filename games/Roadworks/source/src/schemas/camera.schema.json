@@ -1,0 +1,155 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "camera",
+  "description": "How the camera follows the car.",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "description": "The path from this file to its schema. The check command and code editors use it.",
+      "type": "string"
+    },
+    "formatVersion": {
+      "description": "The version of this file format. It changes only when older files stop working.",
+      "const": 2
+    },
+    "views": {
+      "description": "The views. The game starts with the first one, and a key changes to the next.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "distance": {
+            "description": "How far the camera is behind.",
+            "type": "number",
+            "minimum": 0.5,
+            "maximum": 1000
+          },
+          "distancePerSpeed": {
+            "description": "How much further behind the camera gets for each meter per second.",
+            "type": "number",
+            "minimum": 0,
+            "maximum": 10
+          },
+          "height": {
+            "description": "How far the camera is above the place that it looks at.",
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1000
+          },
+          "lookAbove": {
+            "description": "How far above the middle of the car the camera looks.",
+            "type": "number",
+            "minimum": -100,
+            "maximum": 100
+          },
+          "degreesOfView": {
+            "description": "The angle between the bottom and the top of the picture. More makes the speed look higher.",
+            "type": "number",
+            "minimum": 10,
+            "maximum": 120
+          },
+          "secondsToTurn": {
+            "description": "How long the camera needs for most of the way when the car turns. More shows more of a slide.",
+            "type": "number",
+            "minimum": 0,
+            "maximum": 10
+          },
+          "secondsToRise": {
+            "description": "How long the camera needs for most of the way when the ground gets higher or lower. More keeps bumps out of the picture.",
+            "type": "number",
+            "minimum": 0,
+            "maximum": 10
+          },
+          "lookAlongWay": {
+            "description": "0 looks where the car points, and 1 looks where it really goes in a slide.",
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          }
+        },
+        "required": [
+          "distance",
+          "distancePerSpeed",
+          "height",
+          "lookAbove",
+          "degreesOfView",
+          "secondsToTurn",
+          "secondsToRise",
+          "lookAlongWay"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "title": {
+      "description": "The view of the car behind the title and the choice of a color.",
+      "type": "object",
+      "properties": {
+        "distance": {
+          "description": "How far the camera is away from the car.",
+          "type": "number",
+          "minimum": 0.5,
+          "maximum": 1000
+        },
+        "height": {
+          "description": "How far the camera is above the middle of the car.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1000
+        },
+        "degrees": {
+          "description": "From where it looks at the car, in degrees. 0 is from the front, and 90 is from the car's right side.",
+          "type": "number",
+          "minimum": -180,
+          "maximum": 180
+        },
+        "swayDegrees": {
+          "description": "How far it goes to each side from there, in degrees.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 180
+        },
+        "swaySeconds": {
+          "description": "How many seconds it takes to both sides and back.",
+          "type": "number",
+          "minimum": 1,
+          "maximum": 600
+        },
+        "degreesOfView": {
+          "description": "The angle between the bottom and the top of the picture.",
+          "type": "number",
+          "minimum": 10,
+          "maximum": 120
+        },
+        "lookBeside": {
+          "description": "How far beside the car it looks, in meters. More moves the car to the right in the picture, away from the lines of the menu.",
+          "type": "number",
+          "minimum": -100,
+          "maximum": 100
+        },
+        "lookAbove": {
+          "description": "How far above the middle of the car it looks, in meters. More moves the car down in the picture.",
+          "type": "number",
+          "minimum": -100,
+          "maximum": 100
+        }
+      },
+      "required": [
+        "distance",
+        "height",
+        "degrees",
+        "swayDegrees",
+        "swaySeconds",
+        "degreesOfView",
+        "lookBeside",
+        "lookAbove"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "formatVersion",
+    "views",
+    "title"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,11 @@
+{
+  "$schema": "../schemas/race.schema.json",
+  "formatVersion": 2,
+  "laps": 3,
+  "countdownSeconds": 3,
+  "startGap": 6,
+  "startSide": 1.9,
+  "playerStartPlace": 4,
+  "putBackGap": 8,
+  "playerName": "You"
+}

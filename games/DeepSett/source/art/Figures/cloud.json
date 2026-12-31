@@ -1,0 +1,38 @@
+{
+  "$schema": "../schemas/figure.schema.json",
+  "formatVersion": 1,
+  "frame": { "width": 128, "height": 120, "feetX": 64, "feetY": 62 },
+  "sides": "four",
+  "slant": 0.9,
+  "lineDepth": 3,
+  "farSideShade": 0,
+  "parts": [
+    { "name": "puff-1", "at": [0, 9, 0], "hasLine": false, "shape": { "layers": [{ "material": "stink", "balls": [{ "at": [0, 0, 0], "size": [24, 12, 25] }] }], "pixels": [] } },
+    { "name": "puff-2", "at": [24, 7, -6], "hasLine": false, "shape": { "layers": [{ "material": "stink", "balls": [{ "at": [0, 0, 0], "size": [15, 9, 17] }] }], "pixels": [] } },
+    { "name": "puff-3", "at": [17, 8, -28], "hasLine": false, "shape": { "layers": [{ "material": "stink", "balls": [{ "at": [0, 0, 0], "size": [15, 9, 15] }] }], "pixels": [] } },
+    { "name": "puff-4", "at": [18, 8, 18], "hasLine": false, "shape": { "layers": [{ "material": "stink", "balls": [{ "at": [0, 0, 0], "size": [17, 10, 18] }] }], "pixels": [] } },
+    { "name": "puff-5", "at": [-4, 8, 32], "hasLine": false, "shape": { "layers": [{ "material": "stink", "balls": [{ "at": [0, 0, 0], "size": [14, 9, 14] }] }], "pixels": [] } },
+    { "name": "puff-6", "at": [-20, 8, 14], "hasLine": false, "shape": { "layers": [{ "material": "stink", "balls": [{ "at": [0, 0, 0], "size": [18, 10, 20] }] }], "pixels": [] } },
+    { "name": "puff-7", "at": [-21, 8, -13], "hasLine": false, "shape": { "layers": [{ "material": "stink", "balls": [{ "at": [0, 0, 0], "size": [17, 10, 18] }] }], "pixels": [] } },
+    { "name": "puff-8", "at": [0, 8, -29], "hasLine": false, "shape": { "layers": [{ "material": "stink", "balls": [{ "at": [0, 0, 0], "size": [15, 9, 16] }] }], "pixels": [] } },
+    { "name": "puff-9", "at": [-2, 18, 4], "hasLine": false, "shape": { "layers": [{ "material": "stink", "balls": [{ "at": [0, 0, 0], "size": [14, 9, 15] }] }], "pixels": [] } },
+    { "name": "puff-10", "at": [8, 17, -13], "hasLine": false, "shape": { "layers": [{ "material": "stink", "balls": [{ "at": [0, 0, 0], "size": [11, 8, 12] }] }], "pixels": [] } }
+  ],
+  "motions": {
+    "drift": {
+      "frames": 20, "framesPerSecond": 9, "repeats": true, "moments": [],
+      "moves": {
+        "puff-1": { "keys": [{ "at": 0, "move": [0, 0, 0], "size": 0.89 }, { "at": 10, "move": [2, 1, -1], "size": 1.04 }] },
+        "puff-2": { "keys": [{ "at": 0, "move": [0, 0, 0], "size": 1.08 }, { "at": 12, "move": [0, 2, 2], "size": 0.92 }] },
+        "puff-3": { "keys": [{ "at": 0, "move": [0, 0, 0], "size": 0.87 }, { "at": 9, "move": [-2, 0, -4], "size": 1.03 }] },
+        "puff-4": { "keys": [{ "at": 0, "move": [0, 0, 0], "size": 1.07 }, { "at": 11, "move": [3, 1, -1], "size": 0.9 }] },
+        "puff-5": { "keys": [{ "at": 0, "move": [0, 0, 0], "size": 0.93 }, { "at": 8, "move": [1, 2, 2], "size": 1.02 }] },
+        "puff-6": { "keys": [{ "at": 0, "move": [0, 0, 0], "size": 1.06 }, { "at": 10, "move": [-1, 0, -4], "size": 0.88 }] },
+        "puff-7": { "keys": [{ "at": 0, "move": [0, 0, 0], "size": 0.91 }, { "at": 12, "move": [-3, 1, -1], "size": 1.01 }] },
+        "puff-8": { "keys": [{ "at": 0, "move": [0, 0, 0], "size": 1.05 }, { "at": 9, "move": [2, 2, 2], "size": 0.86 }] },
+        "puff-9": { "keys": [{ "at": 0, "move": [0, 0, 0], "size": 0.89 }, { "at": 11, "move": [0, 0, -4], "size": 1 }] },
+        "puff-10": { "keys": [{ "at": 0, "move": [0, 0, 0], "size": 1.04 }, { "at": 8, "move": [-2, 1, -1], "size": 0.92 }] }
+      }
+    }
+  }
+}

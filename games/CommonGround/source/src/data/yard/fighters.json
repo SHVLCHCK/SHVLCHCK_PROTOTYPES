@@ -1,0 +1,27 @@
+{
+  "$schema": "../../../../../schemas/fighters.schema.json",
+  "formatVersion": 1,
+  "fighters": {
+    "heroine": { "health": 8, "steps": 4, "actions": ["shovel", "brace"] },
+    "beekeeper": { "health": 6, "steps": 4, "actions": ["bees"] },
+    "baker": { "health": 6, "steps": 3, "actions": ["rolling-pin", "honey-cake"] },
+    "rat": { "health": 2, "steps": 5, "actions": ["bite"] },
+    "boar": { "health": 5, "steps": 3, "actions": ["tusks"] },
+    "toad": { "health": 3, "steps": 3, "actions": ["spit"] }
+  },
+  "actions": {
+    "shovel": { "way": "beside", "damage": 2, "pushTiles": 2, "damageWhenPushedAgainst": 1 },
+    "brace": { "way": "self", "condition": "braced" },
+    "bees": { "way": "throw", "reach": 4, "damage": 1, "condition": "slower" },
+    "honey-cake": { "way": "beside", "for": "friends", "heals": 2, "uses": 3 },
+    "rolling-pin": { "way": "beside", "damage": 1, "pushTiles": 1 },
+    "bite": { "way": "beside", "damage": 1, "moreDamageTogether": 1 },
+    "tusks": { "way": "charge", "reach": 5, "damage": 2, "pushTiles": 1, "damageWhenPushedAgainst": 1, "conditionAtWall": "dazed" },
+    "spit": { "way": "throw", "reach": 3, "damage": 1 }
+  },
+  "conditions": {
+    "dazed": { "turns": 1, "missesTurn": true, "moreDamageTaken": 1 },
+    "slower": { "turns": 1, "moreSteps": -3 },
+    "braced": { "turns": 1, "moreDamageTaken": -1 }
+  }
+}

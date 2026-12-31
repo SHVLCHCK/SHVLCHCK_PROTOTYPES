@@ -1,0 +1,30 @@
+{
+  "$schema": "../schemas/fairness.schema.json",
+  "formatVersion": 1,
+  "battlesForEachShare": 100,
+  "coresLeftFree": 4,
+  "stepsFromStart": 2,
+  "mirror": { "file": "battles/test-mirror.json", "lastRound": 60 },
+  "battles": {
+    "orchard": { "file": "battles/orchard.json", "lastRound": 15 },
+    "mill": { "file": "battles/mill.json", "lastRound": 10 },
+    "burrow": { "file": "battles/burrow.json", "lastRound": 18 }
+  },
+  "tricks": {
+    "run": { "cautionPercent": 400, "stepToGoalPercent": 0, "friendNearPercent": 0 },
+    "hide": { "cautionPercent": 300, "stepToGoalPercent": 0, "friendNearPercent": 300 },
+    "alone": { "cautionPercent": 100, "stepToGoalPercent": 100, "friendNearPercent": 0 }
+  },
+  "targets": {
+    "whoeverBegins": { "least": 45, "most": 55 },
+    "carefulOnNormal": { "least": 75, "most": 90 },
+    "carefulOnHard": { "least": 35 },
+    "beginnerOnEasy": { "least": 75 },
+    "beginnerOnNormal": { "least": 20, "most": 45 },
+    "randomOnNormal": { "most": 2 },
+    "fewerWithoutDigging": { "least": 20 },
+    "trickPercentOfCareful": { "most": 50 },
+    "wonWithGoodLength": { "least": 50 },
+    "roundsOfGoodLength": { "least": 8, "most": 14 }
+  }
+}

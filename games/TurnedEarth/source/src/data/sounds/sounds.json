@@ -1,0 +1,138 @@
+{
+  "$schema": "../../schemas/sounds.schema.json",
+  "formatVersion": 1,
+  "pitchRange": 0.08,
+  "tilesBetweenSteps": 0.6,
+  "secondsBetweenLetters": 0.07,
+  "voicePitches": {
+    "Grandmother": 0.85,
+    "Smith": 0.65,
+    "Beekeeper": 0.95,
+    "Baker": 1.15,
+    "Child": 1.5
+  },
+  "strikes": {
+    "heroine": {
+      "file": "sounds/shovel.wav",
+      "volume": 0.8
+    },
+    "smith": {
+      "file": "sounds/hammer.wav",
+      "volume": 0.85
+    },
+    "beekeeper": {
+      "file": "sounds/bees.wav",
+      "volume": 0.6
+    },
+    "baker": {
+      "file": "sounds/rolling-pin.wav",
+      "volume": 0.75
+    },
+    "grandmother": {
+      "file": "sounds/stick.wav",
+      "volume": 0.7
+    },
+    "rat": {
+      "file": "sounds/bite.wav",
+      "volume": 0.6
+    },
+    "boar": {
+      "file": "sounds/gore.wav",
+      "volume": 0.85
+    },
+    "toad": {
+      "file": "sounds/spit.wav",
+      "volume": 0.65
+    },
+    "badger": {
+      "file": "sounds/claws.wav",
+      "volume": 0.9
+    }
+  },
+  "specials": {
+    "baker": {
+      "file": "sounds/cakes.wav",
+      "volume": 0.75
+    },
+    "grandmother": {
+      "file": "sounds/whistle.wav",
+      "volume": 0.65
+    }
+  },
+  "choose": {
+    "file": "sounds/choose.wav",
+    "volume": 0.6
+  },
+  "step": {
+    "file": "sounds/step.wav",
+    "volume": 0.35
+  },
+  "dig": {
+    "file": "sounds/dig.wav",
+    "volume": 0.8
+  },
+  "throwEarth": {
+    "file": "sounds/throw.wav",
+    "volume": 0.7
+  },
+  "dazed": {
+    "file": "sounds/dazed.wav",
+    "volume": 0.7
+  },
+  "out": {
+    "file": "sounds/out.wav",
+    "volume": 0.75
+  },
+  "announce": {
+    "file": "sounds/announce.wav",
+    "volume": 0.85
+  },
+  "charge": {
+    "file": "sounds/charge.wav",
+    "volume": 0.8
+  },
+  "burst": {
+    "file": "sounds/burst.wav",
+    "volume": 0.95
+  },
+  "stuck": {
+    "file": "sounds/stuck.wav",
+    "volume": 0.85
+  },
+  "digIn": {
+    "file": "sounds/dig-in.wav",
+    "volume": 0.8
+  },
+  "climbOut": {
+    "file": "sounds/climb.wav",
+    "volume": 0.75
+  },
+  "cloud": {
+    "file": "sounds/cloud.wav",
+    "volume": 0.6
+  },
+  "newRound": {
+    "file": "sounds/round.wav",
+    "volume": 0.45
+  },
+  "won": {
+    "file": "sounds/won.wav",
+    "volume": 0.7
+  },
+  "lost": {
+    "file": "sounds/lost.wav",
+    "volume": 0.7
+  },
+  "menuMove": {
+    "file": "sounds/menu-move.wav",
+    "volume": 0.6
+  },
+  "menuSelect": {
+    "file": "sounds/menu-select.wav",
+    "volume": 0.7
+  },
+  "talk": {
+    "file": "sounds/talk.wav",
+    "volume": 0.45
+  }
+}

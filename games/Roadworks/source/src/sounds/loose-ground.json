@@ -1,0 +1,13 @@
+{
+  "$schema": "../../../../../schemas/sound.schema.json",
+  "formatVersion": 1,
+  "seconds": 2,
+  "loudness": 0.7,
+  "repeats": true,
+  "tones": [
+    { "kind": "noise", "volume": 1, "seconds": 2, "pitch": 260 },
+    { "kind": "noise", "volume": 0.7, "seconds": 2, "pitch": 900 },
+    { "kind": "noise", "volume": 0.6, "seconds": 0.05, "notes": "C4 C4 - C4 C4 C4 - C4 C4 - C4 C4 C4 C4 - C4 C4 C4 - C4 - C4 C4 C4 C4", "secondsPerNote": 0.08, "pitch": 1700, "fadeIn": 0.005, "fadeOut": 0.04 },
+    { "kind": "noise", "volume": 0.5, "seconds": 0.07, "notes": "C4 - C4 C4 C4 - C4 - C4 C4 - C4 C4 C4 - C4", "secondsPerNote": 0.125, "pitch": 600, "fadeIn": 0.01, "fadeOut": 0.05 }
+  ]
+}

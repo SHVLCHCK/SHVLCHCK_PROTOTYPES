@@ -1,0 +1,20 @@
+{
+  "$schema": "../../../../../schemas/quests.schema.json",
+  "formatVersion": 1,
+  "quests": [
+    {
+      "id": "village-feast",
+      "name": "The village feast",
+      "steps": [
+        { "doneWith": ["heard-about-the-feast"], "says": "Talk to the baker, by the house." },
+        { "doneWith": ["won-green"], "says": "The three places have to be safe. Go west and win on the green." },
+        { "doneWith": ["won-hillside"], "says": "Go north and win on the hillside." },
+        { "doneWith": ["won-yard"], "says": "Go east and win the battle in the yard." },
+        { "doneWith": ["opened-lane-chest"], "says": "Open the chest by the well." },
+        { "doneWith": ["opened-lane-gate"], "says": "Open the gate of the garden with the key." },
+        { "doneWith": ["shared-the-cake"], "says": "Take the honey cake to the beekeeper in the garden." }
+      ],
+      "finished": "The village is ready, and the feast can begin."
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "$schema": "../../../../../../schemas/conversation.schema.json",
+  "formatVersion": 1,
+  "beginnings": [
+    { "goTo": "hello" }
+  ],
+  "parts": {
+    "hello": {
+      "lines": [
+        { "says": "Snow since noon. Then three knocks, low on the door." },
+        { "who": "Badger", "says": "It is cold, your roof is warm, and I know there is honey in this house." },
+        { "who": "Baker", "says": "Not one spoon! I did not chase you out of my yard to feed you now." },
+        { "who": "Badger", "says": "Then we do it the old way. With claws." },
+        { "who": "Grandmother", "says": "Nobody fights under my roof. Not with claws, not with spoons." },
+        { "who": "Grandmother", "says": "You want the honey? Win it. At my table, with cards." },
+        { "who": "Badger", "says": "Cards! I have never lost at anything." },
+        { "who": "Grandmother", "says": "Then you are in for a long night. Sit." },
+        { "who": "Grandmother", "says": "And you, child. You have never played. Your neighbors will teach you, one after the other." }
+      ],
+      "goTo": "end"
+    }
+  }
+}

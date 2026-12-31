@@ -1,0 +1,25 @@
+{
+  "$schema": "../../../../../schemas/input.schema.json",
+  "formatVersion": 1,
+  "actions": {
+    "go-on": ["keyEnter", "keypadEnter", "keySpace", "gamepadSouth"],
+    "choice-up": ["keyUp", "keyW", "gamepadUp", "gamepadLeftStickUp"],
+    "choice-down": ["keyDown", "keyS", "gamepadDown", "gamepadLeftStickDown"],
+    "go-back": ["keyB", "gamepadLeftShoulder"],
+    "show-said": ["keyH", "gamepadWest"],
+    "skip": ["keyK", "gamepadRightShoulder"],
+    "read-by-self": ["keyR", "gamepadNorth"],
+    "pause": ["keyEscape", "keyP", "gamepadStart"],
+    "menu-up": ["keyUp", "keyW", "gamepadUp", "gamepadLeftStickUp"],
+    "menu-down": ["keyDown", "keyS", "gamepadDown", "gamepadLeftStickDown"],
+    "menu-left": ["keyLeft", "keyA", "gamepadLeft", "gamepadLeftStickLeft"],
+    "menu-right": ["keyRight", "keyD", "gamepadRight", "gamepadLeftStickRight"],
+    "menu-select": ["keyEnter", "keypadEnter", "keySpace", "gamepadSouth", "gamepadStart"],
+    "menu-back": ["mouseRight", "keyEscape", "keyBackspace", "gamepadEast"],
+    "menu-click": ["mouseLeft"],
+    "used-keyboard": ["keyEnter", "keypadEnter", "keySpace", "keyUp", "keyDown", "keyLeft", "keyRight", "keyW", "keyA", "keyS", "keyD", "keyB", "keyH", "keyK", "keyR", "keyEscape", "keyP", "keyBackspace", "mouseLeft", "mouseRight"],
+    "used-gamepad": ["gamepadSouth", "gamepadEast", "gamepadWest", "gamepadNorth", "gamepadStart", "gamepadUp", "gamepadDown", "gamepadLeft", "gamepadRight", "gamepadLeftStickUp", "gamepadLeftStickDown", "gamepadLeftStickLeft", "gamepadLeftStickRight", "gamepadLeftShoulder", "gamepadRightShoulder"],
+    "read-data-again": ["keyF5"],
+    "show-people": ["keyF6"]
+  }
+}

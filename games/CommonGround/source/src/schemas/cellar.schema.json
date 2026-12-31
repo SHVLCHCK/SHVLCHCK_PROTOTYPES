@@ -1,0 +1,366 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "cellar",
+  "description": "The rules of the cellar, and its rooms.",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "description": "The path from this file to its schema. The check command and code editors use it.",
+      "type": "string"
+    },
+    "formatVersion": {
+      "description": "The version of this file format. It changes only when older files stop working.",
+      "const": 1
+    },
+    "walk": {
+      "description": "How somebody walks. The number 'speed' takes the place of 'tilesPerSecond'.",
+      "type": "object",
+      "properties": {
+        "box": {
+          "description": "The box around the feet that walls stop. The picture is higher, so the head can cover what is behind.",
+          "type": "object",
+          "properties": {
+            "tilesWide": {
+              "description": "How wide it is, in tiles.",
+              "type": "number",
+              "minimum": 0.1,
+              "maximum": 20
+            },
+            "tilesHigh": {
+              "description": "How far it goes from the lower to the upper side on the picture, in tiles.",
+              "type": "number",
+              "minimum": 0.1,
+              "maximum": 20
+            }
+          },
+          "required": [
+            "tilesWide",
+            "tilesHigh"
+          ],
+          "additionalProperties": false
+        },
+        "tilesPerSecond": {
+          "description": "The speed, in tiles per second. It is the same in every direction.",
+          "type": "number",
+          "minimum": 0.1,
+          "maximum": 100
+        },
+        "slowShare": {
+          "description": "How much of the speed is left while the player holds the key for walking slowly. 1 is all of it. A stick that is pushed only a little is slow without it.",
+          "type": "number",
+          "minimum": 0.05,
+          "maximum": 1
+        },
+        "secondsToFullSpeed": {
+          "description": "How long it takes to get from standing to the full speed. With 0 it happens at once.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 5
+        },
+        "secondsToStop": {
+          "description": "How long it takes to stop from the full speed. With 0 it happens at once.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 5
+        },
+        "secondsToTurn": {
+          "description": "How long it takes to get rid of the full speed when the player steers to the other side. With 0 it happens at once.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 5
+        },
+        "cornerHelp": {
+          "description": "The help for getting around a corner that is only just in the way.",
+          "type": "object",
+          "properties": {
+            "tilesAside": {
+              "description": "How far somebody goes aside for it by themselves, in tiles. 0 turns the help off.",
+              "type": "number",
+              "minimum": 0,
+              "maximum": 2
+            },
+            "mostLean": {
+              "description": "How far a stick may lean to the side while the player still walks straight, as a part of the way ahead. 0 is not at all, and 1 is a diagonal.",
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            }
+          },
+          "required": [
+            "tilesAside",
+            "mostLean"
+          ],
+          "additionalProperties": false
+        },
+        "leanToTurn": {
+          "description": "How much farther than to the side that is seen now the player must steer to another one before it is seen. 1 is no farther. More keeps the picture from flickering when a stick points diagonally.",
+          "type": "number",
+          "minimum": 1,
+          "maximum": 10
+        }
+      },
+      "required": [
+        "box",
+        "tilesPerSecond",
+        "slowShare",
+        "secondsToFullSpeed",
+        "secondsToStop",
+        "secondsToTurn",
+        "cornerHelp",
+        "leanToTurn"
+      ],
+      "additionalProperties": false
+    },
+    "withinTiles": {
+      "description": "How near something on the ground must be to be picked up, and a way to go through it, in tiles.",
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 5
+    },
+    "opensWithinTiles": {
+      "description": "How near the chest must be to be open, in tiles.",
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 5
+    },
+    "wantedThing": {
+      "description": "The thing that belongs in the chest.",
+      "type": "string"
+    },
+    "wantedCount": {
+      "description": "How many of it belong there.",
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 99
+    },
+    "numbers": {
+      "description": "The numbers that worn things change. There have to be 'speed', in tiles per second, and 'light', which is how many tiles the lamp reaches.",
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "start": {
+            "description": "The number while nothing changes it.",
+            "type": "number"
+          },
+          "least": {
+            "description": "The least that it can become, whatever changes it.",
+            "type": "number"
+          },
+          "most": {
+            "description": "The most that it can become, whatever changes it.",
+            "type": "number"
+          }
+        },
+        "required": [
+          "start",
+          "least",
+          "most"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "worn": {
+      "description": "What each thing changes while somebody wears it. The names are in the file with the things.",
+      "type": "object",
+      "additionalProperties": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "number": {
+              "description": "The name of the number that it changes.",
+              "type": "string"
+            },
+            "add": {
+              "description": "What it adds, such as 1, or -1 to take something away. Leave it out when it only multiplies.",
+              "type": "number"
+            },
+            "times": {
+              "description": "What it multiplies by, such as 1.1 for a tenth more. All that is added counts first. Leave it out when it only adds.",
+              "type": "number",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "number"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    "lying": {
+      "description": "What can lie in each kind of room. Something of which there is only one does not come again. An empty list is for a room with nothing.",
+      "type": "object",
+      "additionalProperties": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      }
+    },
+    "plan": {
+      "description": "How the rooms are put together.",
+      "type": "object",
+      "properties": {
+        "kinds": {
+          "description": "What kinds of places there are. The names are your own, such as fight or treasure, and each room says of which kind it is.",
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "mayRepeat": {
+                "description": "True when it can be next to itself, and several times in a row of places. Without it, there is at most one in a row, and none in the row after it.",
+                "type": "boolean"
+              }
+            },
+            "required": [],
+            "additionalProperties": false
+          }
+        },
+        "ways": {
+          "description": "How many ways lead on from a place, as long as there are so many places to go to.",
+          "type": "object",
+          "properties": {
+            "least": {
+              "description": "At least so many.",
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9
+            },
+            "most": {
+              "description": "At most so many. A room needs as many exits.",
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9
+            }
+          },
+          "required": [
+            "least",
+            "most"
+          ],
+          "additionalProperties": false
+        },
+        "levels": {
+          "description": "The levels, from the first to the last. Every way leads to the next row, and from the last row of a level to the next level. The first row of the first level has one place, because the plan begins there.",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "rows": {
+                "description": "The rows of places, one after another. The player goes to one place of each row.",
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "places": {
+                      "description": "How many places there are.",
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 9
+                    },
+                    "kinds": {
+                      "description": "Which kinds they can have, and how often. A kind with 2 comes twice as often as one with 1, and one with 0 never comes.",
+                      "type": "object",
+                      "additionalProperties": {
+                        "type": "number"
+                      }
+                    }
+                  },
+                  "required": [
+                    "places",
+                    "kinds"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "rows"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "kinds",
+        "ways",
+        "levels"
+      ],
+      "additionalProperties": false
+    },
+    "legend": {
+      "description": "What the characters in 'rows' of the rooms mean. The marks are 'start', 'way', 'thing', 'chest' and 'pillar'.",
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "shape": {
+            "description": "The ground of the tile. A ledge holds only what comes from above. A slope is named after the way that it goes up. A steep one is one tile long. A gentle one is two tiles long, so its low half and its high half stand side by side.",
+            "enum": [
+              "empty",
+              "solid",
+              "ledge",
+              "steepUpRight",
+              "steepUpLeft",
+              "gentleUpRightLow",
+              "gentleUpRightHigh",
+              "gentleUpLeftLow",
+              "gentleUpLeftHigh"
+            ]
+          },
+          "mark": {
+            "description": "A name for what is at the tile. The game decides which names it knows and what they mean. Leave it out for a tile that is only ground or empty.",
+            "type": "string",
+            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+            "patternErrorMessage": "lowercase letters, digits and single hyphens, such as start"
+          }
+        },
+        "required": [
+          "shape"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "rooms": {
+      "description": "The rooms, by names of your own.",
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "description": "Its kind, which is one of 'kinds' in 'plan'.",
+            "type": "string"
+          },
+          "rows": {
+            "description": "The rows of the room, the farthest first. All have the same length.",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "kind",
+          "rows"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "formatVersion",
+    "walk",
+    "withinTiles",
+    "opensWithinTiles",
+    "wantedThing",
+    "wantedCount",
+    "numbers",
+    "worn",
+    "lying",
+    "plan",
+    "legend",
+    "rooms"
+  ],
+  "additionalProperties": false
+}

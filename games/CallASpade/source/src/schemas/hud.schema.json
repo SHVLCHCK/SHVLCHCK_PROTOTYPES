@@ -1,0 +1,1151 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "hud",
+  "description": "The texts and buttons over the table.",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "description": "The path from this file to its schema. The check command and code editors use it.",
+      "type": "string"
+    },
+    "formatVersion": {
+      "description": "The version of this file format. It changes only when older files stop working.",
+      "const": 1
+    },
+    "font": {
+      "description": "The font.",
+      "type": "string",
+      "x-dataFile": ".json"
+    },
+    "designWidth": {
+      "description": "The width of the picture that all places and sizes are for. It fits itself into every window.",
+      "type": "number",
+      "minimum": 100,
+      "maximum": 10000
+    },
+    "designHeight": {
+      "description": "The height of that picture.",
+      "type": "number",
+      "minimum": 100,
+      "maximum": 10000
+    },
+    "panelColor": {
+      "description": "The color behind the texts.",
+      "type": "string",
+      "pattern": "^#([0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+      "patternErrorMessage": "a color such as \"#2b2b2b\", or \"#2b2b2b80\" for one that is half see-through",
+      "format": "color-hex"
+    },
+    "turnColor": {
+      "description": "The color behind the texts about the player whose turn it is.",
+      "type": "string",
+      "pattern": "^#([0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+      "patternErrorMessage": "a color such as \"#2b2b2b\", or \"#2b2b2b80\" for one that is half see-through",
+      "format": "color-hex"
+    },
+    "panelMargin": {
+      "description": "The space between the edge of a panel and its text.",
+      "type": "number",
+      "minimum": 0,
+      "maximum": 200
+    },
+    "near": {
+      "description": "The panel of the player in front. {side} is the name, {honey} the honey, and {turn} one of the texts below or nothing.",
+      "type": "object",
+      "properties": {
+        "x": {
+          "description": "The left edge.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10000
+        },
+        "y": {
+          "description": "The top edge.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10000
+        },
+        "width": {
+          "description": "The width. A longer text goes on in the next line, and the panel becomes higher.",
+          "type": "number",
+          "minimum": 10,
+          "maximum": 10000
+        },
+        "growsUp": {
+          "description": "True when the panel grows up from its place, and not down. Then 'y' is its lower edge.",
+          "type": "boolean"
+        },
+        "text": {
+          "description": "The text.",
+          "type": "string"
+        },
+        "style": {
+          "description": "The size and color of the text.",
+          "type": "object",
+          "properties": {
+            "lineHeight": {
+              "description": "The distance from one line to the next. The letters are a bit smaller.",
+              "type": "number",
+              "minimum": 0.1,
+              "maximum": 1000
+            },
+            "color": {
+              "description": "The color.",
+              "type": "string",
+              "pattern": "^#([0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+              "patternErrorMessage": "a color such as \"#2b2b2b\", or \"#2b2b2b80\" for one that is half see-through",
+              "format": "color-hex"
+            }
+          },
+          "required": [
+            "lineHeight",
+            "color"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "x",
+        "y",
+        "width",
+        "growsUp",
+        "text",
+        "style"
+      ],
+      "additionalProperties": false
+    },
+    "far": {
+      "description": "The panel of the player at the back, with the same names in braces.",
+      "type": "object",
+      "properties": {
+        "x": {
+          "description": "The left edge.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10000
+        },
+        "y": {
+          "description": "The top edge.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10000
+        },
+        "width": {
+          "description": "The width. A longer text goes on in the next line, and the panel becomes higher.",
+          "type": "number",
+          "minimum": 10,
+          "maximum": 10000
+        },
+        "growsUp": {
+          "description": "True when the panel grows up from its place, and not down. Then 'y' is its lower edge.",
+          "type": "boolean"
+        },
+        "text": {
+          "description": "The text.",
+          "type": "string"
+        },
+        "style": {
+          "description": "The size and color of the text.",
+          "type": "object",
+          "properties": {
+            "lineHeight": {
+              "description": "The distance from one line to the next. The letters are a bit smaller.",
+              "type": "number",
+              "minimum": 0.1,
+              "maximum": 1000
+            },
+            "color": {
+              "description": "The color.",
+              "type": "string",
+              "pattern": "^#([0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+              "patternErrorMessage": "a color such as \"#2b2b2b\", or \"#2b2b2b80\" for one that is half see-through",
+              "format": "color-hex"
+            }
+          },
+          "required": [
+            "lineHeight",
+            "color"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "x",
+        "y",
+        "width",
+        "growsUp",
+        "text",
+        "style"
+      ],
+      "additionalProperties": false
+    },
+    "piles": {
+      "description": "The panel about the piles. {cards} is how many cards can still be drawn, and {treasures} how many treasures still come.",
+      "type": "object",
+      "properties": {
+        "x": {
+          "description": "The left edge.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10000
+        },
+        "y": {
+          "description": "The top edge.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10000
+        },
+        "width": {
+          "description": "The width. A longer text goes on in the next line, and the panel becomes higher.",
+          "type": "number",
+          "minimum": 10,
+          "maximum": 10000
+        },
+        "growsUp": {
+          "description": "True when the panel grows up from its place, and not down. Then 'y' is its lower edge.",
+          "type": "boolean"
+        },
+        "text": {
+          "description": "The text.",
+          "type": "string"
+        },
+        "style": {
+          "description": "The size and color of the text.",
+          "type": "object",
+          "properties": {
+            "lineHeight": {
+              "description": "The distance from one line to the next. The letters are a bit smaller.",
+              "type": "number",
+              "minimum": 0.1,
+              "maximum": 1000
+            },
+            "color": {
+              "description": "The color.",
+              "type": "string",
+              "pattern": "^#([0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+              "patternErrorMessage": "a color such as \"#2b2b2b\", or \"#2b2b2b80\" for one that is half see-through",
+              "format": "color-hex"
+            }
+          },
+          "required": [
+            "lineHeight",
+            "color"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "x",
+        "y",
+        "width",
+        "growsUp",
+        "text",
+        "style"
+      ],
+      "additionalProperties": false
+    },
+    "news": {
+      "description": "The panel that explains the card that the player points at, or says what happened last. {text} is one of the texts below.",
+      "type": "object",
+      "properties": {
+        "x": {
+          "description": "The left edge.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10000
+        },
+        "y": {
+          "description": "The top edge.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10000
+        },
+        "width": {
+          "description": "The width. A longer text goes on in the next line, and the panel becomes higher.",
+          "type": "number",
+          "minimum": 10,
+          "maximum": 10000
+        },
+        "growsUp": {
+          "description": "True when the panel grows up from its place, and not down. Then 'y' is its lower edge.",
+          "type": "boolean"
+        },
+        "text": {
+          "description": "The text.",
+          "type": "string"
+        },
+        "style": {
+          "description": "The size and color of the text.",
+          "type": "object",
+          "properties": {
+            "lineHeight": {
+              "description": "The distance from one line to the next. The letters are a bit smaller.",
+              "type": "number",
+              "minimum": 0.1,
+              "maximum": 1000
+            },
+            "color": {
+              "description": "The color.",
+              "type": "string",
+              "pattern": "^#([0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+              "patternErrorMessage": "a color such as \"#2b2b2b\", or \"#2b2b2b80\" for one that is half see-through",
+              "format": "color-hex"
+            }
+          },
+          "required": [
+            "lineHeight",
+            "color"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "x",
+        "y",
+        "width",
+        "growsUp",
+        "text",
+        "style"
+      ],
+      "additionalProperties": false
+    },
+    "plans": {
+      "description": "The panel with the plans of the computer. Only a development key shows it.",
+      "type": "object",
+      "properties": {
+        "panel": {
+          "description": "The panel. {text} is all plans, or that there is none.",
+          "type": "object",
+          "properties": {
+            "x": {
+              "description": "The left edge.",
+              "type": "number",
+              "minimum": 0,
+              "maximum": 10000
+            },
+            "y": {
+              "description": "The top edge.",
+              "type": "number",
+              "minimum": 0,
+              "maximum": 10000
+            },
+            "width": {
+              "description": "The width. A longer text goes on in the next line, and the panel becomes higher.",
+              "type": "number",
+              "minimum": 10,
+              "maximum": 10000
+            },
+            "growsUp": {
+              "description": "True when the panel grows up from its place, and not down. Then 'y' is its lower edge.",
+              "type": "boolean"
+            },
+            "text": {
+              "description": "The text.",
+              "type": "string"
+            },
+            "style": {
+              "description": "The size and color of the text.",
+              "type": "object",
+              "properties": {
+                "lineHeight": {
+                  "description": "The distance from one line to the next. The letters are a bit smaller.",
+                  "type": "number",
+                  "minimum": 0.1,
+                  "maximum": 1000
+                },
+                "color": {
+                  "description": "The color.",
+                  "type": "string",
+                  "pattern": "^#([0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+                  "patternErrorMessage": "a color such as \"#2b2b2b\", or \"#2b2b2b80\" for one that is half see-through",
+                  "format": "color-hex"
+                }
+              },
+              "required": [
+                "lineHeight",
+                "color"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "x",
+            "y",
+            "width",
+            "growsUp",
+            "text",
+            "style"
+          ],
+          "additionalProperties": false
+        },
+        "chosen": {
+          "description": "The plan that the computer plays. {cards} are its cards, {score} is how good it is, and {honey}, {reach} and {end} are how much of it comes from honey, from treasures that one card could reach, and from the end of the game, and {character} from what only this guest cares about.",
+          "type": "string"
+        },
+        "notChosen": {
+          "description": "A plan that it does not play, with the same names in braces.",
+          "type": "string"
+        },
+        "answer": {
+          "description": "The answer that it expects. {cards} is the most frequent one, in {count} of its {guesses} guesses.",
+          "type": "string"
+        },
+        "and": {
+          "description": "What stands between two cards of a turn.",
+          "type": "string"
+        },
+        "none": {
+          "description": "The computer has made no plan yet.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "panel",
+        "chosen",
+        "notChosen",
+        "answer",
+        "and",
+        "none"
+      ],
+      "additionalProperties": false
+    },
+    "notice": {
+      "description": "The panel for whoever changes the data files. {text} is what it has to say.",
+      "type": "object",
+      "properties": {
+        "x": {
+          "description": "The left edge.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10000
+        },
+        "y": {
+          "description": "The top edge.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10000
+        },
+        "width": {
+          "description": "The width. A longer text goes on in the next line, and the panel becomes higher.",
+          "type": "number",
+          "minimum": 10,
+          "maximum": 10000
+        },
+        "growsUp": {
+          "description": "True when the panel grows up from its place, and not down. Then 'y' is its lower edge.",
+          "type": "boolean"
+        },
+        "text": {
+          "description": "The text.",
+          "type": "string"
+        },
+        "style": {
+          "description": "The size and color of the text.",
+          "type": "object",
+          "properties": {
+            "lineHeight": {
+              "description": "The distance from one line to the next. The letters are a bit smaller.",
+              "type": "number",
+              "minimum": 0.1,
+              "maximum": 1000
+            },
+            "color": {
+              "description": "The color.",
+              "type": "string",
+              "pattern": "^#([0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+              "patternErrorMessage": "a color such as \"#2b2b2b\", or \"#2b2b2b80\" for one that is half see-through",
+              "format": "color-hex"
+            }
+          },
+          "required": [
+            "lineHeight",
+            "color"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "x",
+        "y",
+        "width",
+        "growsUp",
+        "text",
+        "style"
+      ],
+      "additionalProperties": false
+    },
+    "lesson": {
+      "description": "The sentence that teaches a rule in the first game. {text} is replaced by it.",
+      "type": "object",
+      "properties": {
+        "spaceBelow": {
+          "description": "How far it is above the news.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1000
+        },
+        "text": {
+          "description": "The text.",
+          "type": "string"
+        },
+        "style": {
+          "description": "How the text looks.",
+          "type": "object",
+          "properties": {
+            "lineHeight": {
+              "description": "The distance from one line to the next. The letters are a bit smaller.",
+              "type": "number",
+              "minimum": 0.1,
+              "maximum": 1000
+            },
+            "color": {
+              "description": "The color.",
+              "type": "string",
+              "pattern": "^#([0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+              "patternErrorMessage": "a color such as \"#2b2b2b\", or \"#2b2b2b80\" for one that is half see-through",
+              "format": "color-hex"
+            }
+          },
+          "required": [
+            "lineHeight",
+            "color"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "spaceBelow",
+        "text",
+        "style"
+      ],
+      "additionalProperties": false
+    },
+    "preview": {
+      "description": "What stands at a hole while a card is above it.",
+      "type": "object",
+      "properties": {
+        "tableZ": {
+          "description": "Where the upper edge of the text is on the table, from the back to the front.",
+          "type": "number",
+          "minimum": -50,
+          "maximum": 50
+        },
+        "width": {
+          "description": "The width. A longer text goes on in the next line.",
+          "type": "number",
+          "minimum": 10,
+          "maximum": 10000
+        },
+        "style": {
+          "description": "The size and color of the text.",
+          "type": "object",
+          "properties": {
+            "lineHeight": {
+              "description": "The distance from one line to the next. The letters are a bit smaller.",
+              "type": "number",
+              "minimum": 0.1,
+              "maximum": 1000
+            },
+            "color": {
+              "description": "The color.",
+              "type": "string",
+              "pattern": "^#([0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+              "patternErrorMessage": "a color such as \"#2b2b2b\", or \"#2b2b2b80\" for one that is half see-through",
+              "format": "color-hex"
+            }
+          },
+          "required": [
+            "lineHeight",
+            "color"
+          ],
+          "additionalProperties": false
+        },
+        "plain": {
+          "description": "The color behind a text about digging and all other changes.",
+          "type": "string",
+          "pattern": "^#([0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+          "patternErrorMessage": "a color such as \"#2b2b2b\", or \"#2b2b2b80\" for one that is half see-through",
+          "format": "color-hex"
+        },
+        "takes": {
+          "description": "The color behind the text when whoever plays gets the treasure.",
+          "type": "string",
+          "pattern": "^#([0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+          "patternErrorMessage": "a color such as \"#2b2b2b\", or \"#2b2b2b80\" for one that is half see-through",
+          "format": "color-hex"
+        },
+        "cavesIn": {
+          "description": "The color behind the text when the hole caves in.",
+          "type": "string",
+          "pattern": "^#([0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+          "patternErrorMessage": "a color such as \"#2b2b2b\", or \"#2b2b2b80\" for one that is half see-through",
+          "format": "color-hex"
+        },
+        "refused": {
+          "description": "The color behind the text when the hole does not accept the card.",
+          "type": "string",
+          "pattern": "^#([0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+          "patternErrorMessage": "a color such as \"#2b2b2b\", or \"#2b2b2b80\" for one that is half see-through",
+          "format": "color-hex"
+        }
+      },
+      "required": [
+        "tableZ",
+        "width",
+        "style",
+        "plain",
+        "takes",
+        "cavesIn",
+        "refused"
+      ],
+      "additionalProperties": false
+    },
+    "depths": {
+      "description": "The row of numbers that asks how deep the claw digs.",
+      "type": "object",
+      "properties": {
+        "centerX": {
+          "description": "The middle of the row.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10000
+        },
+        "y": {
+          "description": "The top edge of the numbers.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10000
+        },
+        "size": {
+          "description": "The width and height of the field around each number.",
+          "type": "number",
+          "minimum": 10,
+          "maximum": 1000
+        },
+        "space": {
+          "description": "The space between two numbers.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1000
+        },
+        "style": {
+          "description": "The size and color of the numbers.",
+          "type": "object",
+          "properties": {
+            "lineHeight": {
+              "description": "The distance from one line to the next. The letters are a bit smaller.",
+              "type": "number",
+              "minimum": 0.1,
+              "maximum": 1000
+            },
+            "color": {
+              "description": "The color.",
+              "type": "string",
+              "pattern": "^#([0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+              "patternErrorMessage": "a color such as \"#2b2b2b\", or \"#2b2b2b80\" for one that is half see-through",
+              "format": "color-hex"
+            }
+          },
+          "required": [
+            "lineHeight",
+            "color"
+          ],
+          "additionalProperties": false
+        },
+        "idleShare": {
+          "description": "How much of the colors is left for the numbers that are not chosen.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      },
+      "required": [
+        "centerX",
+        "y",
+        "size",
+        "space",
+        "style",
+        "idleShare"
+      ],
+      "additionalProperties": false
+    },
+    "buttons": {
+      "description": "The buttons.",
+      "type": "object",
+      "properties": {
+        "hide": {
+          "description": "Hides the hand that waits, or shows it again.",
+          "type": "object",
+          "properties": {
+            "text": {
+              "description": "What it says.",
+              "type": "string"
+            },
+            "x": {
+              "description": "The left edge.",
+              "type": "number",
+              "minimum": 0,
+              "maximum": 10000
+            },
+            "y": {
+              "description": "The top edge.",
+              "type": "number",
+              "minimum": 0,
+              "maximum": 10000
+            },
+            "width": {
+              "description": "The width.",
+              "type": "number",
+              "minimum": 1,
+              "maximum": 10000
+            },
+            "height": {
+              "description": "The height.",
+              "type": "number",
+              "minimum": 1,
+              "maximum": 10000
+            }
+          },
+          "required": [
+            "text",
+            "x",
+            "y",
+            "width",
+            "height"
+          ],
+          "additionalProperties": false
+        },
+        "cards": {
+          "description": "Shows the cards that are still out.",
+          "type": "object",
+          "properties": {
+            "text": {
+              "description": "What it says.",
+              "type": "string"
+            },
+            "x": {
+              "description": "The left edge.",
+              "type": "number",
+              "minimum": 0,
+              "maximum": 10000
+            },
+            "y": {
+              "description": "The top edge.",
+              "type": "number",
+              "minimum": 0,
+              "maximum": 10000
+            },
+            "width": {
+              "description": "The width.",
+              "type": "number",
+              "minimum": 1,
+              "maximum": 10000
+            },
+            "height": {
+              "description": "The height.",
+              "type": "number",
+              "minimum": 1,
+              "maximum": 10000
+            }
+          },
+          "required": [
+            "text",
+            "x",
+            "y",
+            "width",
+            "height"
+          ],
+          "additionalProperties": false
+        },
+        "menu": {
+          "description": "Pauses the game.",
+          "type": "object",
+          "properties": {
+            "text": {
+              "description": "What it says.",
+              "type": "string"
+            },
+            "x": {
+              "description": "The left edge.",
+              "type": "number",
+              "minimum": 0,
+              "maximum": 10000
+            },
+            "y": {
+              "description": "The top edge.",
+              "type": "number",
+              "minimum": 0,
+              "maximum": 10000
+            },
+            "width": {
+              "description": "The width.",
+              "type": "number",
+              "minimum": 1,
+              "maximum": 10000
+            },
+            "height": {
+              "description": "The height.",
+              "type": "number",
+              "minimum": 1,
+              "maximum": 10000
+            }
+          },
+          "required": [
+            "text",
+            "x",
+            "y",
+            "width",
+            "height"
+          ],
+          "additionalProperties": false
+        },
+        "style": {
+          "description": "The size and color of their texts.",
+          "type": "object",
+          "properties": {
+            "lineHeight": {
+              "description": "The distance from one line to the next. The letters are a bit smaller.",
+              "type": "number",
+              "minimum": 0.1,
+              "maximum": 1000
+            },
+            "color": {
+              "description": "The color.",
+              "type": "string",
+              "pattern": "^#([0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+              "patternErrorMessage": "a color such as \"#2b2b2b\", or \"#2b2b2b80\" for one that is half see-through",
+              "format": "color-hex"
+            }
+          },
+          "required": [
+            "lineHeight",
+            "color"
+          ],
+          "additionalProperties": false
+        },
+        "color": {
+          "description": "The color of a button.",
+          "type": "string",
+          "pattern": "^#([0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+          "patternErrorMessage": "a color such as \"#2b2b2b\", or \"#2b2b2b80\" for one that is half see-through",
+          "format": "color-hex"
+        },
+        "pointedColor": {
+          "description": "The color of the button below the mouse.",
+          "type": "string",
+          "pattern": "^#([0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+          "patternErrorMessage": "a color such as \"#2b2b2b\", or \"#2b2b2b80\" for one that is half see-through",
+          "format": "color-hex"
+        }
+      },
+      "required": [
+        "hide",
+        "cards",
+        "menu",
+        "style",
+        "color",
+        "pointedColor"
+      ],
+      "additionalProperties": false
+    },
+    "texts": {
+      "description": "What the texts say.",
+      "type": "object",
+      "properties": {
+        "near": {
+          "description": "The name of the player in front, when one person plays both sides.",
+          "type": "string"
+        },
+        "far": {
+          "description": "The name of the player at the back, when one person plays both sides.",
+          "type": "string"
+        },
+        "you": {
+          "description": "The name of the player, against the computer.",
+          "type": "string"
+        },
+        "computer": {
+          "description": "The name of the computer.",
+          "type": "string"
+        },
+        "showHand": {
+          "description": "The name of the button while the waiting hand is hidden.",
+          "type": "string"
+        },
+        "turn": {
+          "description": "It is somebody's turn.",
+          "type": "string"
+        },
+        "thinks": {
+          "description": "The computer thinks about its turn.",
+          "type": "string"
+        },
+        "plays": {
+          "description": "The computer plays its cards.",
+          "type": "string"
+        },
+        "onceMore": {
+          "description": "Somebody has to play one more card.",
+          "type": "string"
+        },
+        "digging": {
+          "description": "A card that digs. {tool} is the name of its tool, and {number} is how deep.",
+          "type": "string"
+        },
+        "shovel": {
+          "description": "The name of the shovel.",
+          "type": "string"
+        },
+        "pick": {
+          "description": "The name of the pick.",
+          "type": "string"
+        },
+        "hoe": {
+          "description": "The name of the hoe.",
+          "type": "string"
+        },
+        "heap": {
+          "description": "The heap. {number} is how much deeper the treasure is.",
+          "type": "string"
+        },
+        "honeyCake": {
+          "description": "The honey cake. {number} is how much more honey the treasure is worth.",
+          "type": "string"
+        },
+        "bees": {
+          "description": "The bees.",
+          "type": "string"
+        },
+        "hammer": {
+          "description": "The hammer. {number} is how deep it digs in every hole.",
+          "type": "string"
+        },
+        "spectacles": {
+          "description": "The spectacles.",
+          "type": "string"
+        },
+        "claw": {
+          "description": "The claw. It digs from {least} to {most} deep.",
+          "type": "string"
+        },
+        "cardNames": {
+          "description": "The short names of the cards, for telling what was played.",
+          "type": "object",
+          "properties": {
+            "digging": {
+              "description": "A card that digs. {tool} is the name of its tool, and {number} is how deep.",
+              "type": "string"
+            },
+            "heap": {
+              "description": "The heap.",
+              "type": "string"
+            },
+            "honeyCake": {
+              "description": "The honey cake.",
+              "type": "string"
+            },
+            "bees": {
+              "description": "The bees.",
+              "type": "string"
+            },
+            "hammer": {
+              "description": "The hammer.",
+              "type": "string"
+            },
+            "spectacles": {
+              "description": "The spectacles.",
+              "type": "string"
+            },
+            "claw": {
+              "description": "The claw. {number} is how deep somebody has chosen.",
+              "type": "string"
+            }
+          },
+          "required": [
+            "digging",
+            "heap",
+            "honeyCake",
+            "bees",
+            "hammer",
+            "spectacles",
+            "claw"
+          ],
+          "additionalProperties": false
+        },
+        "inHole": {
+          "description": "A card and its hole. {card} is one of the short names, and {hole} the number of the hole, from 1 at the left.",
+          "type": "string"
+        },
+        "digs": {
+          "description": "The hole will be {dug} of {depth} deep.",
+          "type": "string"
+        },
+        "takes": {
+          "description": "Whoever plays gets the treasure with {honey} honey.",
+          "type": "string"
+        },
+        "computerTakes": {
+          "description": "The computer gets the treasure with {honey} honey.",
+          "type": "string"
+        },
+        "cavesIn": {
+          "description": "The hole caves in, and {other} gets the treasure with {honey} honey.",
+          "type": "string"
+        },
+        "throwsBack": {
+          "description": "The treasure will be at {depth}.",
+          "type": "string"
+        },
+        "sweetens": {
+          "description": "The treasure will be worth {honey} honey.",
+          "type": "string"
+        },
+        "closes": {
+          "description": "The hole will be closed for the other one.",
+          "type": "string"
+        },
+        "shows": {
+          "description": "The spectacles show the other hand.",
+          "type": "string"
+        },
+        "computerSees": {
+          "description": "The spectacles show the hand of the player to the computer.",
+          "type": "string"
+        },
+        "asksDepth": {
+          "description": "The claw asks how deep it digs once it is let go.",
+          "type": "string"
+        },
+        "oneMoreCard": {
+          "description": "Another card follows.",
+          "type": "string"
+        },
+        "lastCard": {
+          "description": "The game is over afterwards.",
+          "type": "string"
+        },
+        "closedByBees": {
+          "description": "The hole does not accept a card, because bees close it.",
+          "type": "string"
+        },
+        "noTreasure": {
+          "description": "The hole does not accept a card, because no treasure is left for it.",
+          "type": "string"
+        },
+        "goesOn": {
+          "description": "A game that was interrupted goes on.",
+          "type": "string"
+        },
+        "begin": {
+          "description": "Nothing has happened yet.",
+          "type": "string"
+        },
+        "hasTaken": {
+          "description": "{side} has found {treasure}, worth {honey} honey.",
+          "type": "string"
+        },
+        "hasCavedIn": {
+          "description": "A hole caved in, and {other} has got {treasure}, worth {honey} honey.",
+          "type": "string"
+        },
+        "hasPlayed": {
+          "description": "{side} played a card and got nothing. {card} is its short name with its hole.",
+          "type": "string"
+        },
+        "wasSkipped": {
+          "description": "{side} could play nothing and was skipped.",
+          "type": "string"
+        },
+        "mostNews": {
+          "description": "How many of the last cards of a turn the news tell about, when somebody plays several.",
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 20
+        },
+        "dataWasReadAgain": {
+          "description": "The key that reads the data files again has worked.",
+          "type": "string"
+        },
+        "duelBeganAgain": {
+          "description": "The data files were read again, and a new game began, because its cards or treasures have changed.",
+          "type": "string"
+        },
+        "noticeSeconds": {
+          "description": "How long these two stay on the screen.",
+          "type": "number",
+          "minimum": 0.1,
+          "maximum": 60
+        }
+      },
+      "required": [
+        "near",
+        "far",
+        "you",
+        "computer",
+        "showHand",
+        "turn",
+        "thinks",
+        "plays",
+        "onceMore",
+        "digging",
+        "shovel",
+        "pick",
+        "hoe",
+        "heap",
+        "honeyCake",
+        "bees",
+        "hammer",
+        "spectacles",
+        "claw",
+        "cardNames",
+        "inHole",
+        "digs",
+        "takes",
+        "computerTakes",
+        "cavesIn",
+        "throwsBack",
+        "sweetens",
+        "closes",
+        "shows",
+        "computerSees",
+        "asksDepth",
+        "oneMoreCard",
+        "lastCard",
+        "closedByBees",
+        "noTreasure",
+        "goesOn",
+        "begin",
+        "hasTaken",
+        "hasCavedIn",
+        "hasPlayed",
+        "wasSkipped",
+        "mostNews",
+        "dataWasReadAgain",
+        "duelBeganAgain",
+        "noticeSeconds"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "formatVersion",
+    "font",
+    "designWidth",
+    "designHeight",
+    "panelColor",
+    "turnColor",
+    "panelMargin",
+    "near",
+    "far",
+    "piles",
+    "news",
+    "plans",
+    "notice",
+    "lesson",
+    "preview",
+    "depths",
+    "buttons",
+    "texts"
+  ],
+  "additionalProperties": false
+}

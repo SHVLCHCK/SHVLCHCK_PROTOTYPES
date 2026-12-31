@@ -1,0 +1,22 @@
+{
+  "$schema": "../schemas/treasures.schema.json",
+  "formatVersion": 1,
+  "treasures": [
+    { "name": "a handful of acorns", "depth": 7, "worth": 2 },
+    { "name": "a brass button", "depth": 7, "worth": 2 },
+    { "name": "an old boot", "depth": 8, "worth": 2 },
+    { "name": "a clay pipe", "depth": 8, "worth": 2 },
+    { "name": "a wooden spoon", "depth": 9, "worth": 3 },
+    { "name": "a rusty key", "depth": 9, "worth": 3 },
+    { "name": "a horseshoe", "depth": 9, "worth": 3 },
+    { "name": "a blue bottle", "depth": 10, "worth": 3 },
+    { "name": "a tin soldier", "depth": 10, "worth": 3 },
+    { "name": "a silver thimble", "depth": 11, "worth": 4 },
+    { "name": "a pocket watch", "depth": 11, "worth": 4 },
+    { "name": "a church candlestick", "depth": 11, "worth": 4 },
+    { "name": "a string of pearls", "depth": 12, "worth": 4 },
+    { "name": "a golden ring", "depth": 12, "worth": 5 },
+    { "name": "a sealed honey jar", "depth": 13, "worth": 5 },
+    { "name": "a king's cup", "depth": 13, "worth": 5 }
+  ]
+}

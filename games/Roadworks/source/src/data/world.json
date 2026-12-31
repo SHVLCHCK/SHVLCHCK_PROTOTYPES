@@ -1,0 +1,10 @@
+{
+  "$schema": "../schemas/world.schema.json",
+  "formatVersion": 1,
+  "gravity": 14,
+  "smallSteps": 4,
+  "slowestBounce": 1.5,
+  "carFriction": 0.2,
+  "carBounciness": 0.2,
+  "fallDepth": 20
+}

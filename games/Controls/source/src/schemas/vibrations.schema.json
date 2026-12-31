@@ -1,0 +1,258 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "vibrations",
+  "description": "What each line of the menu asks the gamepad for.",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "description": "The path from this file to its schema. The check command and code editors use it.",
+      "type": "string"
+    },
+    "formatVersion": {
+      "description": "The version of this file format. It changes only when older files stop working.",
+      "const": 1
+    },
+    "lightTap": {
+      "description": "A tap, such as for a step in a list.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "slow": {
+            "description": "How strongly the slow motor runs, from 0 to 1.",
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "quick": {
+            "description": "How strongly the quick motor runs, from 0 to 1.",
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "seconds": {
+            "description": "For how long, in seconds.",
+            "type": "number",
+            "minimum": 0.02,
+            "maximum": 10
+          }
+        },
+        "required": [
+          "slow",
+          "quick",
+          "seconds"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "smallHit": {
+      "description": "A small hit.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "slow": {
+            "description": "How strongly the slow motor runs, from 0 to 1.",
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "quick": {
+            "description": "How strongly the quick motor runs, from 0 to 1.",
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "seconds": {
+            "description": "For how long, in seconds.",
+            "type": "number",
+            "minimum": 0.02,
+            "maximum": 10
+          }
+        },
+        "required": [
+          "slow",
+          "quick",
+          "seconds"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "heavyBlow": {
+      "description": "A heavy blow.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "slow": {
+            "description": "How strongly the slow motor runs, from 0 to 1.",
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "quick": {
+            "description": "How strongly the quick motor runs, from 0 to 1.",
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "seconds": {
+            "description": "For how long, in seconds.",
+            "type": "number",
+            "minimum": 0.02,
+            "maximum": 10
+          }
+        },
+        "required": [
+          "slow",
+          "quick",
+          "seconds"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "slowMotor": {
+      "description": "The slow motor alone.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "slow": {
+            "description": "How strongly the slow motor runs, from 0 to 1.",
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "quick": {
+            "description": "How strongly the quick motor runs, from 0 to 1.",
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "seconds": {
+            "description": "For how long, in seconds.",
+            "type": "number",
+            "minimum": 0.02,
+            "maximum": 10
+          }
+        },
+        "required": [
+          "slow",
+          "quick",
+          "seconds"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "quickMotor": {
+      "description": "The quick motor alone.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "slow": {
+            "description": "How strongly the slow motor runs, from 0 to 1.",
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "quick": {
+            "description": "How strongly the quick motor runs, from 0 to 1.",
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "seconds": {
+            "description": "For how long, in seconds.",
+            "type": "number",
+            "minimum": 0.02,
+            "maximum": 10
+          }
+        },
+        "required": [
+          "slow",
+          "quick",
+          "seconds"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "longShudder": {
+      "description": "Long enough to pause while it goes on.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "slow": {
+            "description": "How strongly the slow motor runs, from 0 to 1.",
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "quick": {
+            "description": "How strongly the quick motor runs, from 0 to 1.",
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "seconds": {
+            "description": "For how long, in seconds.",
+            "type": "number",
+            "minimum": 0.02,
+            "maximum": 10
+          }
+        },
+        "required": [
+          "slow",
+          "quick",
+          "seconds"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "severalAtOnce": {
+      "description": "Several requests at once, which do not add up.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "slow": {
+            "description": "How strongly the slow motor runs, from 0 to 1.",
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "quick": {
+            "description": "How strongly the quick motor runs, from 0 to 1.",
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "seconds": {
+            "description": "For how long, in seconds.",
+            "type": "number",
+            "minimum": 0.02,
+            "maximum": 10
+          }
+        },
+        "required": [
+          "slow",
+          "quick",
+          "seconds"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "formatVersion",
+    "lightTap",
+    "smallHit",
+    "heavyBlow",
+    "slowMotor",
+    "quickMotor",
+    "longShudder",
+    "severalAtOnce"
+  ],
+  "additionalProperties": false
+}

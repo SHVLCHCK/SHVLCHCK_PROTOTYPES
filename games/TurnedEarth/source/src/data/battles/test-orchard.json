@@ -1,0 +1,35 @@
+{
+  "$schema": "../../schemas/battle.schema.json",
+  "formatVersion": 2,
+  "title": "Test map like the orchard",
+  "hidesAreas": false,
+  "legend": {
+    ".": { "ground": "grass" },
+    "=": { "ground": "road" },
+    ",": { "ground": "field" },
+    ":": { "ground": "rough" },
+    "~": { "ground": "water" },
+    "#": { "ground": "wall" },
+    "T": { "ground": "tree" },
+    "H": { "ground": "road", "piece": "heroine", "side": "villagers" },
+    "S": { "ground": "grass", "piece": "smith", "side": "villagers" },
+    "K": { "ground": "grass", "piece": "beekeeper", "side": "villagers" },
+    "b": { "ground": "grass", "piece": "boar", "side": "raiders" }
+  },
+  "rows": [
+    "TTTTTTTTTT..TTTTTTTT",
+    "T..................T",
+    "T..T..T..T..T..T.b.T",
+    "T..................T",
+    "T..T..T..:..T..T.b.T",
+    "T.S.....::.........T",
+    "====H===============",
+    "T.K.....,,,......b.T",
+    "T..T..T.,,,.T..T...T",
+    "T..................T",
+    "T..T..T..T..T..T...T",
+    "T...~~.............T",
+    "T...~~.......::....T",
+    "TTTTTTTTTT..TTTTTTTT"
+  ]
+}

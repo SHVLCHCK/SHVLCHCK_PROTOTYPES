@@ -1,0 +1,326 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "scenery",
+  "description": "The sizes and colors of everything that stands beside the roads. One unit is one meter.",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "description": "The path from this file to its schema. The check command and code editors use it.",
+      "type": "string"
+    },
+    "formatVersion": {
+      "description": "The version of this file format. It changes only when older files stop working.",
+      "const": 1
+    },
+    "leastSolidGap": {
+      "description": "How far from the edge of the road a solid thing must be at least, so that it never stops a race.",
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "kinds": {
+      "description": "The kinds of things, by the names that the tracks use.",
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "shape": {
+            "description": "What it is.",
+            "enum": [
+              "roundTree",
+              "tallTree",
+              "pine",
+              "bush",
+              "rock",
+              "grass",
+              "flowers",
+              "hayBale",
+              "post",
+              "arrowSign",
+              "warningSign",
+              "barrier",
+              "cone",
+              "lamp",
+              "bench",
+              "planter",
+              "stall",
+              "crates",
+              "fountain",
+              "steeple",
+              "windmill",
+              "digger"
+            ]
+          },
+          "height": {
+            "description": "How high it is.",
+            "type": "number",
+            "minimum": 0.05,
+            "maximum": 100
+          },
+          "width": {
+            "description": "How wide it is.",
+            "type": "number",
+            "minimum": 0.05,
+            "maximum": 100
+          },
+          "sizeVariation": {
+            "description": "How much larger or smaller some of them are, as a share of the size. Left out, all have the same size.",
+            "type": "number",
+            "minimum": 0,
+            "maximum": 0.7
+          },
+          "colors": {
+            "description": "Its main color. With more than one, each thing gets one of them.",
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^#([0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+              "patternErrorMessage": "a color such as \"#2b2b2b\", or \"#2b2b2b80\" for one that is half see-through",
+              "format": "color-hex"
+            }
+          },
+          "detailColor": {
+            "description": "The color of its trunk, its posts or its other parts.",
+            "type": "string",
+            "pattern": "^#([0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+            "patternErrorMessage": "a color such as \"#2b2b2b\", or \"#2b2b2b80\" for one that is half see-through",
+            "format": "color-hex"
+          },
+          "markColor": {
+            "description": "The color of stripes, lamps and other marks. Left out, it is the detail color.",
+            "type": "string",
+            "pattern": "^#([0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+            "patternErrorMessage": "a color such as \"#2b2b2b\", or \"#2b2b2b80\" for one that is half see-through",
+            "format": "color-hex"
+          },
+          "solidRadius": {
+            "description": "How far from its middle a car bumps into it. Left out, a car goes through it, so leave it out only for small things.",
+            "type": "number",
+            "minimum": 0.05,
+            "maximum": 50
+          }
+        },
+        "required": [
+          "shape",
+          "height",
+          "width",
+          "colors",
+          "detailColor"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "houses": {
+      "description": "What houses look like, by the names of the surfaces that they are made of. Others are plain blocks.",
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "walls": {
+            "description": "The colors of the walls. Each house gets one of them.",
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^#([0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+              "patternErrorMessage": "a color such as \"#2b2b2b\", or \"#2b2b2b80\" for one that is half see-through",
+              "format": "color-hex"
+            }
+          },
+          "roofs": {
+            "description": "The colors of the roofs.",
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^#([0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+              "patternErrorMessage": "a color such as \"#2b2b2b\", or \"#2b2b2b80\" for one that is half see-through",
+              "format": "color-hex"
+            }
+          },
+          "doors": {
+            "description": "The colors of the doors and the shutters.",
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^#([0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+              "patternErrorMessage": "a color such as \"#2b2b2b\", or \"#2b2b2b80\" for one that is half see-through",
+              "format": "color-hex"
+            }
+          },
+          "base": {
+            "description": "The color of the lowest part of the walls.",
+            "type": "string",
+            "pattern": "^#([0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+            "patternErrorMessage": "a color such as \"#2b2b2b\", or \"#2b2b2b80\" for one that is half see-through",
+            "format": "color-hex"
+          },
+          "frames": {
+            "description": "The color of the frames around windows and doors.",
+            "type": "string",
+            "pattern": "^#([0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+            "patternErrorMessage": "a color such as \"#2b2b2b\", or \"#2b2b2b80\" for one that is half see-through",
+            "format": "color-hex"
+          },
+          "glass": {
+            "description": "The color of the windows.",
+            "type": "string",
+            "pattern": "^#([0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+            "patternErrorMessage": "a color such as \"#2b2b2b\", or \"#2b2b2b80\" for one that is half see-through",
+            "format": "color-hex"
+          },
+          "beams": {
+            "description": "The color of wooden beams in the walls. Left out, there are none.",
+            "type": "string",
+            "pattern": "^#([0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+            "patternErrorMessage": "a color such as \"#2b2b2b\", or \"#2b2b2b80\" for one that is half see-through",
+            "format": "color-hex"
+          },
+          "awnings": {
+            "description": "The colors of the awnings over shop windows. Left out, there are no shops.",
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^#([0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+              "patternErrorMessage": "a color such as \"#2b2b2b\", or \"#2b2b2b80\" for one that is half see-through",
+              "format": "color-hex"
+            }
+          },
+          "floorHeight": {
+            "description": "How high a floor is.",
+            "type": "number",
+            "minimum": 2,
+            "maximum": 10
+          },
+          "windowGap": {
+            "description": "How far apart the middles of two windows are.",
+            "type": "number",
+            "minimum": 1.5,
+            "maximum": 20
+          },
+          "windowWidth": {
+            "description": "How wide a window is.",
+            "type": "number",
+            "minimum": 0.4,
+            "maximum": 5
+          },
+          "windowHeight": {
+            "description": "How high a window is.",
+            "type": "number",
+            "minimum": 0.4,
+            "maximum": 8
+          },
+          "roofSteepness": {
+            "description": "How steep the roof is: how far it rises for each meter.",
+            "type": "number",
+            "minimum": 0.1,
+            "maximum": 4
+          },
+          "mostRoofHeight": {
+            "description": "The most that a roof rises, however wide the house is.",
+            "type": "number",
+            "minimum": 0.5,
+            "maximum": 40
+          },
+          "roofOverhang": {
+            "description": "How far the roof goes over the walls.",
+            "type": "number",
+            "minimum": 0,
+            "maximum": 3
+          }
+        },
+        "required": [
+          "walls",
+          "roofs",
+          "doors",
+          "base",
+          "frames",
+          "glass",
+          "floorHeight",
+          "windowGap",
+          "windowWidth",
+          "windowHeight",
+          "roofSteepness",
+          "mostRoofHeight",
+          "roofOverhang"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "arch": {
+      "description": "The arch over the start line.",
+      "type": "object",
+      "properties": {
+        "clearance": {
+          "description": "How high the lower side of its banner is above the road.",
+          "type": "number",
+          "minimum": 4,
+          "maximum": 30
+        },
+        "bannerHeight": {
+          "description": "How high the banner is.",
+          "type": "number",
+          "minimum": 0.3,
+          "maximum": 10
+        },
+        "distance": {
+          "description": "How far its feet are from the edge of the road.",
+          "type": "number",
+          "minimum": 0.5,
+          "maximum": 30
+        },
+        "towerWidth": {
+          "description": "The width of its two towers.",
+          "type": "number",
+          "minimum": 0.3,
+          "maximum": 5
+        },
+        "towers": {
+          "description": "The color of the towers.",
+          "type": "string",
+          "pattern": "^#([0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+          "patternErrorMessage": "a color such as \"#2b2b2b\", or \"#2b2b2b80\" for one that is half see-through",
+          "format": "color-hex"
+        },
+        "lightSquares": {
+          "description": "The light squares of the banner.",
+          "type": "string",
+          "pattern": "^#([0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+          "patternErrorMessage": "a color such as \"#2b2b2b\", or \"#2b2b2b80\" for one that is half see-through",
+          "format": "color-hex"
+        },
+        "darkSquares": {
+          "description": "The dark squares of the banner.",
+          "type": "string",
+          "pattern": "^#([0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+          "patternErrorMessage": "a color such as \"#2b2b2b\", or \"#2b2b2b80\" for one that is half see-through",
+          "format": "color-hex"
+        },
+        "stripes": {
+          "description": "The stripes above and below the squares.",
+          "type": "string",
+          "pattern": "^#([0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+          "patternErrorMessage": "a color such as \"#2b2b2b\", or \"#2b2b2b80\" for one that is half see-through",
+          "format": "color-hex"
+        }
+      },
+      "required": [
+        "clearance",
+        "bannerHeight",
+        "distance",
+        "towerWidth",
+        "towers",
+        "lightSquares",
+        "darkSquares",
+        "stripes"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "formatVersion",
+    "leastSolidGap",
+    "kinds",
+    "houses",
+    "arch"
+  ],
+  "additionalProperties": false
+}

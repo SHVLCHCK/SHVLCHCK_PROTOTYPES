@@ -1,0 +1,43 @@
+{
+  "$schema": "../../schemas/battle.schema.json",
+  "formatVersion": 2,
+  "title": "Mirrored test map",
+  "hidesAreas": false,
+  "legend": {
+    ".": { "ground": "grass" },
+    "=": { "ground": "road" },
+    ",": { "ground": "field" },
+    ":": { "ground": "rough" },
+    "~": { "ground": "water" },
+    "#": { "ground": "wall" },
+    "T": { "ground": "tree" },
+    "H": { "ground": "grass", "piece": "heroine", "side": "villagers" },
+    "S": { "ground": "grass", "piece": "smith", "side": "villagers" },
+    "K": { "ground": "grass", "piece": "beekeeper", "side": "villagers" },
+    "B": { "ground": "grass", "piece": "baker", "side": "villagers" },
+    "G": { "ground": "grass", "piece": "grandmother", "side": "villagers" },
+    "O": { "ground": "grass", "piece": "boar", "side": "villagers" },
+    "h": { "ground": "grass", "piece": "heroine", "side": "raiders" },
+    "s": { "ground": "grass", "piece": "smith", "side": "raiders" },
+    "k": { "ground": "grass", "piece": "beekeeper", "side": "raiders" },
+    "b": { "ground": "grass", "piece": "baker", "side": "raiders" },
+    "g": { "ground": "grass", "piece": "grandmother", "side": "raiders" },
+    "o": { "ground": "grass", "piece": "boar", "side": "raiders" }
+  },
+  "rows": [
+    "TTTTTTTTT..TTTTTTTTT",
+    "T.......:....T.....T",
+    "T..T.T..:.....T....T",
+    "T.B...T..T.T,......T",
+    "T..H....T..,,......T",
+    "TG...O.....T..T....T",
+    "T..KS..T..~~.......T",
+    "T.......~~..T..sk..T",
+    "T....T..T.....o...gT",
+    "T......,,..T....h..T",
+    "T......,T.T..T...b.T",
+    "T....T.....:..T.T..T",
+    "T.....T....:.......T",
+    "TTTTTTTTT..TTTTTTTTT"
+  ]
+}

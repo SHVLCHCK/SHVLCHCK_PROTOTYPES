@@ -1,0 +1,36 @@
+{
+  "$schema": "../../../../../../schemas/conversation.schema.json",
+  "formatVersion": 1,
+  "beginnings": [
+    {
+      "goTo": "hello"
+    }
+  ],
+  "parts": {
+    "hello": {
+      "lines": [
+        {
+          "who": "Baker",
+          "says": "Three holes in my own yard. It dug them while we slept."
+        },
+        {
+          "who": "Child",
+          "says": "They'll climb out of the holes. Put earth on a hole and it stays shut!"
+        },
+        {
+          "who": "Grandmother",
+          "says": "Fill all three holes, or keep the grain safe until morning."
+        },
+        {
+          "who": "Baker",
+          "says": "I'm coming too. Nobody takes my flour. And there are honey cakes for whoever gets hurt."
+        },
+        {
+          "who": "Smith",
+          "says": "Stay near the lamps. You can't strike what you can't see."
+        }
+      ],
+      "goTo": "end"
+    }
+  }
+}

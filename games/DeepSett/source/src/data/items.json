@@ -1,0 +1,16 @@
+{
+  "$schema": "../schemas/items.schema.json",
+  "formatVersion": 1,
+  "items": {
+    "gate-key": { "kind": "key", "name": "Gate key", "about": "A heavy iron key from the smith. It fits the gate to the forest." },
+    "root-key": { "kind": "key", "name": "Old key", "about": "Cold, and crusted with earth. It was buried among the roots." },
+    "deep-key": { "kind": "key", "name": "Bone key", "about": "Small and yellow. It looks older than the village." },
+    "honey-cake": { "kind": "food", "name": "Honey cake", "about": "Sweet and soft. Eating one gives you three hits back.", "heals": 3 },
+    "golden-comb": { "kind": "comb", "name": "Golden comb", "about": "Grandmother's mother wore it. While you carry it, you can take one more hit." },
+    "amber-comb": { "kind": "comb", "name": "Amber comb", "about": "Warm as a hive. While you carry it, you can take one more hit." }
+  },
+  "gifts": {
+    "smith-gave-the-key": "gate-key",
+    "baker-gave-a-cake": "honey-cake"
+  }
+}

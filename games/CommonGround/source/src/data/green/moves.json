@@ -1,0 +1,69 @@
+{
+  "$schema": "../../../../../schemas/moves.schema.json",
+  "formatVersion": 1,
+  "shots": {
+    "spit": { "tilesPerSecond": 5.5, "tiles": 8, "size": 0.35, "damage": 1, "push": { "tiles": 0.8, "seconds": 0.15 }, "canBeSweptAway": true }
+  },
+  "clouds": {
+    "stink": { "tiles": 1.5, "secondsToGrow": 1, "seconds": 6, "mostAtOnce": 3, "damage": 1, "push": { "tiles": 1.2, "seconds": 0.2 } }
+  },
+  "moves": {
+    "swing": [
+      { "kind": "windUp", "seconds": 0.05, "speedShare": 0.35, "stopsFor": ["roll"] },
+      {
+        "kind": "strike", "seconds": 0.17, "speedShare": 0.35, "damage": 1, "freezeSeconds": 0.05, "stopsFor": ["roll"],
+        "area": { "shape": "slice", "tiles": 1.5, "degrees": 180, "tilesBehind": 0.15 },
+        "push": { "tiles": 1.4, "seconds": 0.2 }
+      },
+      { "kind": "rest", "seconds": 0.1, "speedShare": 0.35, "stopsFor": ["roll"] }
+    ],
+    "roll": [
+      { "kind": "dash", "seconds": 0.38, "tiles": 2.8, "endSpeedShare": 0.6, "safeSeconds": 0.3 },
+      { "kind": "rest", "seconds": 0.12, "speedShare": 1, "stopsFor": ["swing"] }
+    ],
+    "leap": [
+      { "kind": "warn", "seconds": 0.45, "stopsAimingBefore": 0.2 },
+      { "kind": "dash", "seconds": 0.28, "tiles": 2.4, "damage": 1, "tilesAround": 0.05, "push": { "tiles": 1, "seconds": 0.18 } },
+      { "kind": "rest", "seconds": 0.5 }
+    ],
+    "charge": [
+      { "kind": "warn", "seconds": 0.8, "stopsAimingBefore": 0.25 },
+      {
+        "kind": "dash", "seconds": 0.94, "tiles": 8, "damage": 1, "tilesAround": 0.05, "hitsOwnSide": true, "atWall": "against-the-wall",
+        "push": { "tiles": 2.2, "seconds": 0.25 }
+      },
+      { "kind": "rest", "seconds": 0.7 }
+    ],
+    "against-the-wall": [{ "kind": "rest", "seconds": 1.6, "isOpen": true }],
+    "spit": [
+      { "kind": "warn", "seconds": 0.6, "stopsAimingBefore": 0.15 },
+      { "kind": "shoot", "seconds": 0.02, "shot": "spit" },
+      { "kind": "rest", "seconds": 0.4 }
+    ],
+    "roar": [{ "kind": "rest", "seconds": 1.4 }],
+    "badger-charge": [
+      { "kind": "warn", "seconds": 1.1, "stopsAimingBefore": 0.35 },
+      { "kind": "dash", "seconds": 1.44, "tiles": 13, "damage": 1, "tilesAround": 0.05, "push": { "tiles": 2.6, "seconds": 0.28 } },
+      { "kind": "rest", "seconds": 0.9 }
+    ],
+    "dig": [
+      { "kind": "windUp", "seconds": 0.7 },
+      { "kind": "own", "name": "follow-below-ground", "seconds": 1.8, "isHidden": true, "speedShare": 1.6 },
+      { "kind": "warn", "seconds": 0.85 },
+      { "kind": "strike", "seconds": 0.3, "damage": 1, "area": { "shape": "circle", "tiles": 1.6 }, "push": { "tiles": 2.2, "seconds": 0.28 } },
+      { "kind": "rest", "seconds": 1 }
+    ],
+    "dig-and-stink": [
+      { "kind": "windUp", "seconds": 0.7 },
+      { "kind": "own", "name": "follow-below-ground", "seconds": 1.8, "isHidden": true, "speedShare": 1.6 },
+      { "kind": "warn", "seconds": 0.85 },
+      { "kind": "strike", "seconds": 0.3, "damage": 1, "area": { "shape": "circle", "tiles": 1.6 }, "push": { "tiles": 2.2, "seconds": 0.28 } },
+      { "kind": "leave", "seconds": 0.02, "cloud": "stink" },
+      { "kind": "rest", "seconds": 1 }
+    ],
+    "stuck": [
+      { "kind": "rest", "seconds": 3, "isOpen": true },
+      { "kind": "windUp", "seconds": 1.1 }
+    ]
+  }
+}

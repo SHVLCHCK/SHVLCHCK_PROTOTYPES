@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>Shvlchck.Games.Voices</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../../../../src/Shvlchck.Engine/Shvlchck.Engine.csproj" />
+    <ProjectReference Include="../../../../src/Shvlchck.Music/Shvlchck.Music.csproj" />
+    <ProjectReference Include="../../../../src/Shvlchck.Voices/Shvlchck.Voices.csproj" />
+    <InternalsVisibleTo Include="Shvlchck.Samples.Tests" />
+  </ItemGroup>
+
+</Project>

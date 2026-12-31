@@ -1,0 +1,99 @@
+{
+  "$schema": "../schemas/menus.schema.json",
+  "formatVersion": 1,
+  "background": "#1b2233",
+  "style": {
+    "font": "fonts/plain.json",
+    "designWidth": 1280,
+    "designHeight": 720,
+    "shade": "#10141f00",
+    "heading": { "lineHeight": 70, "color": "#ffffff" },
+    "note": { "lineHeight": 28, "color": "#c9d1e6" },
+    "item": { "lineHeight": 34, "color": "#c9d1e6" },
+    "selectedColor": "#ffffff",
+    "selectedRowColor": "#4a5f99cc",
+    "rowWidth": 680,
+    "rowHeight": 42,
+    "rowMargin": 24,
+    "slider": { "width": 240, "height": 16, "rightSpace": 100, "emptyColor": "#ffffff30", "fullColor": "#ffd257" },
+    "volumeStep": 10,
+    "on": "On",
+    "off": "Off"
+  },
+  "main": {
+    "heading": "Vibration and keys",
+    "headingTop": 20,
+    "note": "Pausing ends the vibration",
+    "noteTop": 110,
+    "itemsTop": 160,
+    "items": [
+      { "text": "Light tap", "action": "lightTap" },
+      { "text": "Small hit", "action": "smallHit" },
+      { "text": "Heavy blow", "action": "heavyBlow" },
+      { "text": "Slow motor only", "action": "slowMotor" },
+      { "text": "Quick motor only", "action": "quickMotor" },
+      { "text": "Long shudder", "action": "longShudder" },
+      { "text": "Several at once", "action": "severalAtOnce" },
+      { "text": "Vibration", "setting": "vibrationStrength" },
+      { "text": "Keys and buttons", "action": "chooseKeys" },
+      { "text": "Try the keys", "action": "tryKeys" },
+      { "text": "Full screen", "setting": "fullScreen" },
+      { "text": "Licenses", "action": "licenses" },
+      { "text": "Quit", "action": "quit" }
+    ]
+  },
+  "keys": {
+    "heading": "Keys and buttons",
+    "headingTop": 40,
+    "actions": [
+      { "action": "move-left", "text": "Move left" },
+      { "action": "move-right", "text": "Move right" },
+      { "action": "jump", "text": "Jump" },
+      { "action": "shoot", "text": "Shoot" },
+      { "action": "pause", "text": "Pause" }
+    ],
+    "listTop": 210,
+    "visibleLines": 7,
+    "rowHeight": 50,
+    "rowWidth": 1160,
+    "nameWidth": 230,
+    "resetWidth": 120,
+    "messageTop": 610,
+    "warningColor": "#ffb454",
+    "texts": {
+      "keyboard": "Keyboard",
+      "mouse": "Mouse",
+      "gamepad": "Gamepad",
+      "reset": "Reset",
+      "resetAll": "Reset all",
+      "back": "Back",
+      "press": "Press a key or button for \"{action}\". Escape or waiting {seconds} seconds changes nothing.",
+      "usedTwice": "{control} is also used for \"{action}\".",
+      "usedElsewhere": "{control} also does something else.",
+      "neededInMenus": "{control} is needed in the menus. Press something else."
+    }
+  },
+  "try": {
+    "heading": "Try the keys",
+    "headingTop": 40,
+    "help": "{jump} jumps, and {pause} pauses",
+    "helpTop": 130,
+    "listTop": 230,
+    "nameLeft": 330,
+    "controlLeft": 580,
+    "heldLeft": 880,
+    "held": "Held",
+    "heldColor": "#ffd257"
+  },
+  "paused": {
+    "heading": "Paused",
+    "headingTop": 160,
+    "noteTop": 260,
+    "itemsTop": 320,
+    "items": [
+      { "text": "Continue", "action": "continue" },
+      { "text": "Back to the menu", "action": "leaveKeys" },
+      { "text": "Quit", "action": "quit" }
+    ]
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "$schema": "../../../../../../schemas/conversation.schema.json",
+  "formatVersion": 1,
+  "beginnings": [
+    { "needs": ["badger-driven-off"], "goTo": "after" },
+    { "needs": ["heard-the-story"], "unless": ["baker-gave-a-cake"], "goTo": "cake" },
+    { "needs": ["baker-gave-a-cake"], "goTo": "again" },
+    { "needs": ["met-the-baker"], "goTo": "still" },
+    { "goTo": "hello" }
+  ],
+  "parts": {
+    "hello": {
+      "sets": ["met-the-baker"],
+      "lines": [
+        { "who": "Baker", "says": "No bread today. The well gives mud, and I cannot bake with mud." }
+      ],
+      "goTo": "end"
+    },
+    "still": {
+      "lines": [
+        { "who": "Baker", "says": "Still mud. Grandmother knows more than I do. She is by the fire." }
+      ],
+      "goTo": "end"
+    },
+    "cake": {
+      "sets": ["met-the-baker", "baker-gave-a-cake"],
+      "lines": [
+        { "who": "Baker", "says": "So you are going after it. Take my last honey cake." },
+        { "who": "Baker", "says": "Open your bag with I, and eat it when you are hurt." }
+      ],
+      "goTo": "end"
+    },
+    "again": {
+      "lines": [
+        { "who": "Baker", "says": "A cake in the bag is worth two in the oven. Be careful out there." }
+      ],
+      "goTo": "end"
+    },
+    "after": {
+      "lines": [
+        { "who": "Baker", "says": "The well is full again! Bread tomorrow, and the first loaf is yours." }
+      ],
+      "goTo": "end"
+    }
+  }
+}

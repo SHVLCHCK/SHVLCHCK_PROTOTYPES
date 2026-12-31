@@ -1,0 +1,13 @@
+{
+  "$schema": "../schemas/areas.schema.json",
+  "formatVersion": 1,
+  "areas": [
+    "areas/village.json",
+    "areas/forest-path.json",
+    "areas/old-grove.json",
+    "areas/hollow.json",
+    "areas/burrow.json",
+    "areas/badger-den.json",
+    "areas/test-area.json"
+  ]
+}

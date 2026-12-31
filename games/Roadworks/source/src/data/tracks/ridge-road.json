@@ -1,0 +1,68 @@
+{
+  "$schema": "../../schemas/track.schema.json",
+  "formatVersion": 2,
+  "name": "Ridge Road",
+  "start": { "after": "valley", "meters": 70 },
+  "checkpoints": 10,
+  "road": {
+    "surface": "asphalt",
+    "edgeSurface": "curb",
+    "groundSurface": "grass",
+    "points": [
+      { "name": "valley", "x": 0, "z": 130, "height": 0, "width": 11, "radius": 45 },
+      { "name": "climb", "x": -20, "z": -80, "height": 8, "width": 11, "radius": 60 },
+      { "name": "shelf", "x": 90, "z": -180, "height": 19, "width": 11, "radius": 55 },
+      { "name": "lookout", "x": 50, "z": -320, "height": 27, "width": 12, "radius": 38 },
+      { "name": "ridge", "x": 200, "z": -380, "height": 33, "width": 12, "radius": 50 },
+      { "name": "drop", "x": 310, "z": -280, "height": 25, "width": 11, "radius": 48 },
+      { "name": "saddle", "x": 230, "z": -160, "height": 13, "width": 11, "radius": 50 },
+      { "name": "crest", "x": 330, "z": -50, "height": 19, "width": 11, "radius": 50 },
+      { "name": "quarry", "x": 270, "z": 80, "height": 7, "width": 11, "radius": 45 },
+      { "name": "ford", "x": 130, "z": 60, "height": -2, "width": 11, "radius": 60 }
+    ],
+    "stretches": [
+      { "from": "lookout", "to": "ridge", "leftWall": true },
+      { "from": "ridge", "to": "drop", "leftWall": true },
+      { "from": "quarry", "to": "ford", "surface": "gravel" }
+    ],
+    "hills": [
+      { "x": 170, "z": -270, "radius": 90, "height": 12 },
+      { "x": 130, "z": -60, "radius": 100, "height": 14 },
+      { "x": -90, "z": -230, "radius": 120, "height": 22 },
+      { "x": 410, "z": -150, "radius": 90, "height": 16 }
+    ],
+    "buildings": [
+      {
+        "height": 9,
+        "surface": "slate",
+        "outline": [
+          { "x": 20, "z": -300 }, { "x": 28, "z": -292 }, { "x": 28, "z": -280 }, { "x": 20, "z": -272 }, { "x": 8, "z": -272 },
+          { "x": 0, "z": -280 }, { "x": 0, "z": -292 }, { "x": 8, "z": -300 }
+        ]
+      }
+    ]
+  },
+  "scenery": {
+    "sky": "golden-afternoon",
+    "fence": "hedge",
+    "seed": 12,
+    "cornerSigns": { "kind": "arrow-sign", "mostRadius": 55, "count": 3, "gap": 10, "distance": 4 },
+    "rows": [
+      { "kinds": [ "post" ], "side": "both", "gap": 20, "distance": 0.7 },
+      { "kinds": [ "traffic-cone" ], "side": "both", "from": "quarry", "to": "ford", "gap": 8, "distance": 0.5 },
+      { "kinds": [ "barrier" ], "side": "left", "from": "quarry", "to": "ford", "gap": 13, "distance": 5.5 }
+    ],
+    "groups": [
+      { "kinds": [ "pine", "pine", "autumn-oak" ], "count": 620, "from": 10, "to": 110, "together": 14, "spread": 28 },
+      { "kinds": [ "boulder", "rock", "rock" ], "count": 160, "from": 5, "to": 70, "together": 4, "spread": 9 },
+      { "kinds": [ "bush" ], "count": 120, "from": 5, "to": 50, "together": 3, "spread": 6 },
+      { "kinds": [ "grass" ], "count": 5200, "from": 0.3, "to": 14, "together": 7, "spread": 3 },
+      { "kinds": [ "daisies" ], "count": 500, "from": 0.6, "to": 18, "together": 9, "spread": 4 },
+      { "kinds": [ "pine", "pine", "autumn-oak" ], "count": 1100, "from": 8, "to": 700, "together": 18, "spread": 50, "isOutside": true }
+    ],
+    "things": [
+      { "kind": "digger", "x": 205, "z": 45, "degreesAround": -60 },
+      { "kind": "works-sign", "x": 262, "z": 100, "degreesAround": 100 }
+    ]
+  }
+}

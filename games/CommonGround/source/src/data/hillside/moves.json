@@ -1,0 +1,36 @@
+{
+  "$schema": "../../../../../schemas/moves.schema.json",
+  "formatVersion": 1,
+  "shots": {
+    "clod": { "tilesPerSecond": 13, "tiles": 8, "size": 0.4, "damage": 1, "push": { "tiles": 0.4, "seconds": 0.12 } },
+    "spit": { "tilesPerSecond": 6, "tiles": 9, "size": 0.35, "damage": 1, "push": { "tiles": 1, "seconds": 0.25 } }
+  },
+  "moves": {
+    "throw": [
+      { "kind": "windUp", "seconds": 0.08, "speedShare": 1 },
+      { "kind": "shoot", "seconds": 0.02, "shot": "clod", "tilesUp": 0.6, "speedShare": 1 },
+      { "kind": "rest", "seconds": 0.18, "speedShare": 1 }
+    ],
+    "spit": [
+      { "kind": "warn", "seconds": 0.7, "stopsAimingBefore": 0.25 },
+      { "kind": "shoot", "seconds": 0.02, "shot": "spit" },
+      { "kind": "rest", "seconds": 0.4 }
+    ],
+    "charge": [
+      { "kind": "warn", "seconds": 0.9, "stopsAimingBefore": 0.25 },
+      {
+        "kind": "dash", "seconds": 1.9, "tiles": 16, "damage": 1, "atWall": "against-the-wall", "push": { "tiles": 1.5, "seconds": 0.3 }
+      },
+      { "kind": "rest", "seconds": 0.8 }
+    ],
+    "against-the-wall": [{ "kind": "rest", "seconds": 1.7, "isOpen": true }],
+    "leap": [
+      { "kind": "warn", "seconds": 0.9, "stopsAimingBefore": 0.25 },
+      {
+        "kind": "jump", "seconds": 0.8, "tilesHigh": 1.7, "landsAtTarget": true, "damage": 1, "push": { "tiles": 1.5, "seconds": 0.3 }
+      },
+      { "kind": "rest", "seconds": 1.4, "isOpen": true }
+    ],
+    "snort": [{ "kind": "rest", "seconds": 1 }]
+  }
+}

@@ -1,0 +1,179 @@
+{
+  "$schema": "../schemas/menus.schema.json",
+  "formatVersion": 1,
+  "style": {
+    "font": "fonts/plain.json",
+    "designWidth": 1280,
+    "designHeight": 720,
+    "shade": "#14100eb0",
+    "heading": { "lineHeight": 110, "color": "#ffffff" },
+    "note": { "lineHeight": 36, "color": "#e6dccf" },
+    "item": { "lineHeight": 42, "color": "#e6dccf" },
+    "selectedColor": "#ffffff",
+    "selectedRowColor": "#8a5a34cc",
+    "rowWidth": 680,
+    "rowHeight": 56,
+    "rowMargin": 24,
+    "slider": { "width": 240, "height": 16, "rightSpace": 100, "emptyColor": "#ffffff30", "fullColor": "#ffd257" },
+    "volumeStep": 10,
+    "on": "On",
+    "off": "Off"
+  },
+  "title": {
+    "heading": "Well, Spoken",
+    "headingTop": 40,
+    "note": "A village, a dry well, and voices in jars",
+    "noteTop": 150,
+    "itemsTop": 210,
+    "items": [
+      { "text": "Go on reading", "action": "continueStory" },
+      { "text": "New story", "action": "newStory" },
+      { "text": "Saved stories", "action": "savedStories" },
+      { "text": "Chapters", "action": "chapters" },
+      { "text": "Endings", "action": "endings" },
+      { "text": "Settings", "action": "settings" },
+      { "text": "Licenses", "action": "licenses" },
+      { "text": "Quit", "action": "quit" }
+    ]
+  },
+  "paused": {
+    "heading": "Paused",
+    "headingTop": 90,
+    "noteTop": 210,
+    "itemsTop": 260,
+    "items": [
+      { "text": "Go on", "action": "goOn" },
+      { "text": "Settings", "action": "settings" },
+      { "text": "Title screen", "action": "title" }
+    ]
+  },
+  "settings": {
+    "heading": "Settings",
+    "headingTop": 24,
+    "noteTop": 0,
+    "itemsTop": 140,
+    "items": [
+      { "text": "Kinds of voices", "action": "changeVoices" },
+      { "text": "Voices", "setting": "voicesVolume" },
+      { "text": "Words without a voice", "action": "changeSpeed" },
+      { "text": "Size of the words", "action": "changeSize" },
+      { "text": "Music", "setting": "musicVolume" },
+      { "text": "Sounds", "setting": "effectsVolume" },
+      { "text": "Calm movements", "action": "changeCalm" },
+      { "text": "Full screen", "setting": "fullScreen" },
+      { "text": "Back", "action": "back" }
+    ]
+  },
+  "firstStart": {
+    "heading": "Before you begin",
+    "headingTop": 30,
+    "note": "You can change all of this later in the settings.",
+    "noteTop": 140,
+    "itemsTop": 192,
+    "items": [
+      { "text": "Kinds of voices", "action": "changeVoices" },
+      { "text": "Voices", "setting": "voicesVolume" },
+      { "text": "Words without a voice", "action": "changeSpeed" },
+      { "text": "Size of the words", "action": "changeSize" },
+      { "text": "Hear an example", "action": "hearExample" },
+      { "text": "Done", "action": "done" }
+    ]
+  },
+  "example": { "voice": "well digger", "says": "If you can hear me, the water is gone again.", "echo": "jar", "top": 560 },
+  "stories": {
+    "heading": "Saved stories",
+    "headingTop": 70,
+    "noteTop": 0,
+    "itemsTop": 230,
+    "items": [{ "text": "Back", "action": "back" }]
+  },
+  "giveUp": {
+    "heading": "Which story should make room?",
+    "headingTop": 70,
+    "note": "All three places are used. The new story takes the place of the one you choose.",
+    "noteTop": 190,
+    "itemsTop": 260,
+    "items": [{ "text": "Back", "action": "back" }]
+  },
+  "chapterList": {
+    "heading": "Chapters",
+    "headingTop": 50,
+    "note": "Begin a chapter again, with the story as it was then",
+    "noteTop": 170,
+    "itemsTop": 240,
+    "items": [{ "text": "Back", "action": "back" }]
+  },
+  "endingList": {
+    "heading": "Endings",
+    "headingTop": 70,
+    "noteTop": 0,
+    "itemsTop": 230,
+    "items": [{ "text": "Back", "action": "back" }]
+  },
+  "ended": {
+    "honey-for-water": {
+      "heading": "Honey for water",
+      "headingTop": 110,
+      "note": "The promise is made again, and everybody has heard it.",
+      "noteTop": 240,
+      "itemsTop": 330,
+      "items": [
+        { "text": "Back to the last choice", "action": "goBack" },
+        { "text": "Begin again, and find the jar", "action": "newStory" },
+        { "text": "Title screen", "action": "title" }
+      ]
+    },
+    "a-good-secret": {
+      "heading": "A good secret",
+      "headingTop": 110,
+      "note": "The water is back. Two know why, and one jar.",
+      "noteTop": 240,
+      "itemsTop": 330,
+      "items": [
+        { "text": "Back to the last choice", "action": "goBack" },
+        { "text": "Begin again, and find the jar", "action": "newStory" },
+        { "text": "Title screen", "action": "title" }
+      ]
+    },
+    "deep-water": {
+      "heading": "Deep water",
+      "headingTop": 110,
+      "note": "A little water, a full jar, and an empty burrow.",
+      "noteTop": 240,
+      "itemsTop": 330,
+      "items": [
+        { "text": "Back to the last choice", "action": "goBack" },
+        { "text": "Begin again, and find the jar", "action": "newStory" },
+        { "text": "Title screen", "action": "title" }
+      ]
+    }
+  },
+  "chapters": {
+    "items": [
+      { "scene": "story/first-jar.json", "name": "1. Mud" },
+      { "scene": "story/the-promise.json", "name": "2. The promise" },
+      { "scene": "story/a-childs-secret.json", "name": "3. A child's secret" },
+      { "scene": "story/the-window.json", "name": "4. Something at the window" },
+      { "scene": "story/the-stone.json", "name": "5. The old stone" }
+    ],
+    "empty": "Empty",
+    "notFound": "Not found yet"
+  },
+  "names": {
+    "wordsAndMurmurs": "Words and murmurs",
+    "onlyMurmurs": "Murmurs only",
+    "silent": "None",
+    "slow": "Slow",
+    "normal": "Normal",
+    "fast": "Fast",
+    "atOnce": "At once",
+    "small": "Normal",
+    "large": "Large"
+  },
+  "playerFiles": {
+    "unreadable": "Your saved story or settings are damaged, so new ones were started.",
+    "notSaved": "Your story or settings could not be saved.",
+    "top": 684,
+    "style": { "lineHeight": 30, "color": "#ffb3a3" }
+  }
+}

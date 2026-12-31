@@ -1,0 +1,47 @@
+{
+  "$schema": "../../../../../../schemas/conversation.schema.json",
+  "formatVersion": 1,
+  "beginnings": [
+    { "needs": ["badger-driven-off"], "goTo": "after" },
+    { "needs": ["smith-gave-the-key"], "goTo": "again" },
+    { "needs": ["heard-the-story"], "goTo": "key" },
+    { "needs": ["met-the-smith"], "goTo": "still" },
+    { "goTo": "hello" }
+  ],
+  "parts": {
+    "hello": {
+      "sets": ["met-the-smith"],
+      "lines": [
+        { "who": "Smith", "says": "Morning. Busy, I'm afraid. If grandmother sends you, that's another matter." }
+      ],
+      "goTo": "end"
+    },
+    "still": {
+      "lines": [
+        { "who": "Smith", "says": "Go and see grandmother first. She is by the fire." }
+      ],
+      "goTo": "end"
+    },
+    "key": {
+      "sets": ["met-the-smith", "smith-gave-the-key"],
+      "lines": [
+        { "who": "Smith", "says": "Grandmother sent you, didn't she? Take the key to the forest gate." },
+        { "who": "Smith", "says": "Swing the shovel with X. When something rushes you, roll with Space." },
+        { "who": "Smith", "says": "When you see the yellow sign, step aside. Now open that gate." }
+      ],
+      "goTo": "end"
+    },
+    "again": {
+      "lines": [
+        { "who": "Smith", "says": "Hold the shovel firm. And dig where the ground is soft and orange." }
+      ],
+      "goTo": "end"
+    },
+    "after": {
+      "lines": [
+        { "who": "Smith", "says": "The iron held. I told you it was good iron." }
+      ],
+      "goTo": "end"
+    }
+  }
+}

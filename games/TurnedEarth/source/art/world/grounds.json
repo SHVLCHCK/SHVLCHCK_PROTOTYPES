@@ -1,0 +1,141 @@
+{
+  "$schema": "../schemas/grounds.schema.json",
+  "formatVersion": 1,
+  "seed": 11,
+  "patterns": {
+    "orchard-grass": {
+      "material": "grass", "darkSpots": 0.16, "lightSpots": 0.12, "spotSize": 32,
+      "stamps": [
+        { "material": "grass", "count": 9, "rows": ["l...l.", ".l.l.l", ".lLlL."] },
+        { "material": "grass", "count": 12, "rows": ["l.l", ".l."] },
+        { "material": "petal", "otherMaterial": "pollen", "count": 4, "rows": [".m.", "m3m", ".d."] }
+      ]
+    },
+    "mill-grass": {
+      "material": "millGrass", "darkSpots": 0.16, "lightSpots": 0.12, "spotSize": 32,
+      "stamps": [
+        { "material": "millGrass", "count": 9, "rows": ["l...l.", ".l.l.l", ".lLlL."] },
+        { "material": "millGrass", "count": 12, "rows": ["l.l", ".l."] },
+        { "material": "petal", "otherMaterial": "pollen", "count": 2, "rows": [".m.", "m3m", ".d."] }
+      ]
+    },
+    "burrow-floor": {
+      "material": "burrowFloor", "darkSpots": 0.2, "lightSpots": 0.12, "spotSize": 32,
+      "stamps": [
+        { "material": "burrowFloor", "count": 9, "rows": [".LL.", "LmmL", "dddl", ".ll."] },
+        { "material": "burrowFloor", "count": 12, "rows": ["Ld", "dl"] }
+      ]
+    },
+    "road": {
+      "material": "sand", "darkSpots": 0.14, "lightSpots": 0.18, "spotSize": 16,
+      "stamps": [
+        { "material": "sand", "count": 12, "rows": [".LL.", "LmmL", "dddd"] },
+        { "material": "sand", "count": 14, "rows": ["Ld"] }
+      ],
+      "edge": { "inset": 2, "unevenness": 3, "roundness": 11, "rim": 1, "isRaised": false }
+    },
+    "tile-floor": {
+      "material": "tileFloor", "darkSpots": 0, "lightSpots": 0, "spotSize": 16, "cells": { "material": "tileFloor", "width": 16, "height": 16, "visible": 1, "gap": 0.9, "gapTone": "line", "roundness": 0.2 },
+      "stamps": [
+        { "material": "straw", "count": 5, "rows": ["..mL", "mm.."] }
+      ],
+      "edge": { "inset": 0, "unevenness": 1, "roundness": 3, "rim": 1, "isRaised": true }
+    },
+    "stone-floor": {
+      "material": "burrowFloor", "darkSpots": 0, "lightSpots": 0, "spotSize": 16, "cells": { "material": "slab", "width": 16, "height": 16, "visible": 1, "gap": 1.2, "gapTone": "line", "roundness": 0.35 },
+      "stamps": [],
+      "edge": { "inset": 1, "unevenness": 2, "roundness": 6, "rim": 1, "isRaised": true }
+    },
+    "field": {
+      "material": "fieldEarth", "darkSpots": 0.1, "lightSpots": 0, "spotSize": 16, "cells": { "material": "fieldEarth", "width": 64, "height": 8, "visible": 1, "gap": 1, "gapTone": "dark", "roundness": 0.8 },
+      "stamps": [
+        { "material": "sprout", "count": 70, "rows": ["m.L.m", ".dmd.", "..d.."] }
+      ],
+      "edge": { "inset": 1, "unevenness": 2, "roundness": 8, "rim": 1, "isRaised": false }
+    },
+    "rough": {
+      "material": "roughGround", "darkSpots": 0.25, "lightSpots": 0.15, "spotSize": 16,
+      "stamps": [
+        { "material": "gravel", "count": 16, "rows": [".LL.", "LmmL", "dmmd", ".ll."] },
+        { "material": "gravel", "count": 18, "rows": ["Lm", "dl"] },
+        { "material": "grass", "count": 14, "rows": ["l...l.", ".d.l.d", ".dLdL."] }
+      ],
+      "edge": { "inset": 1, "unevenness": 5, "roundness": 11, "rim": 1, "isRaised": false }
+    },
+    "gravel": {
+      "material": "burrowFloor", "darkSpots": 0.3, "lightSpots": 0.1, "spotSize": 16, "cells": { "material": "gravel", "width": 8, "height": 8, "visible": 0.55, "gap": 1, "gapTone": "dark", "roundness": 0.8 },
+      "stamps": [],
+      "edge": { "inset": 1, "unevenness": 4, "roundness": 11, "rim": 1, "isRaised": false }
+    },
+    "earth": {
+      "material": "denEarth", "darkSpots": 0.18, "lightSpots": 0.12, "spotSize": 16,
+      "stamps": [
+        { "material": "denClod", "count": 16, "rows": [".LL.", "LmmL", "dmmd", ".ll."] },
+        { "material": "denClod", "count": 22, "rows": ["Lm", "dl"] },
+        { "material": "root", "count": 3, "rows": ["m...", "mL..", ".mL.", "..mL", "...d"] }
+      ],
+      "edge": { "inset": 1, "unevenness": 3, "roundness": 12, "rim": 2, "isRaised": true }
+    },
+    "water": {
+      "material": "water", "darkSpots": 0.3, "lightSpots": 0, "spotSize": 32,
+      "stamps": [],
+      "edge": { "inset": 0, "unevenness": 3, "roundness": 13, "rim": 1, "isRaised": false, "bank": { "material": "bank", "height": 7 } },
+      "shimmer": { "pictures": 6, "count": 26, "length": 12 }
+    },
+    "ditch": {
+      "material": "ditchEarth", "darkSpots": 0.2, "lightSpots": 0.12, "spotSize": 8,
+      "stamps": [
+        { "material": "ditchSide", "count": 10, "rows": ["Lm", "dl"] }
+      ],
+      "edge": { "inset": 2, "unevenness": 2, "roundness": 9, "rim": 2, "isRaised": false, "bank": { "material": "ditchSide", "height": 9 } }
+    },
+    "wall-top": {
+      "material": "wallTop", "darkSpots": 0, "lightSpots": 0, "spotSize": 16, "cells": { "material": "wallTop", "width": 16, "height": 16, "visible": 1, "gap": 0.9, "gapTone": "dark", "roundness": 0.3 },
+      "stamps": []
+    },
+    "wall-front": {
+      "material": "wallFront", "darkSpots": 0, "lightSpots": 0, "spotSize": 16, "cells": { "material": "wallFront", "width": 16, "height": 8, "visible": 1, "gap": 1, "gapTone": "line", "roundness": 0.7 },
+      "stamps": []
+    },
+    "mill-top": {
+      "material": "cutWood", "darkSpots": 0, "lightSpots": 0, "spotSize": 16, "cells": { "material": "cutWood", "width": 64, "height": 8, "visible": 1, "gap": 0.9, "gapTone": "dark", "roundness": 0.25 },
+      "stamps": []
+    },
+    "mill-front": {
+      "material": "plaster", "darkSpots": 0.12, "lightSpots": 0.1, "spotSize": 16,
+      "stamps": [
+        { "material": "plaster", "count": 12, "rows": ["dd.", ".dd"] }
+      ]
+    },
+    "earth-top": {
+      "material": "earthTop", "darkSpots": 0.25, "lightSpots": 0, "spotSize": 16,
+      "stamps": [
+        { "material": "earthTop", "count": 16, "rows": [".LL.", "LddL", ".ll."] }
+      ]
+    },
+    "earth-front": {
+      "material": "earthFront", "darkSpots": 0.3, "lightSpots": 0.12, "spotSize": 8,
+      "stamps": [
+        { "material": "stone", "count": 14, "rows": [".LL..", "Lmmmd", "mmddl", ".lll."] },
+        { "material": "root", "count": 7, "rows": ["m...", "mL..", ".mL.", "..m.", "..mL", "...d"] }
+      ]
+    }
+  },
+  "places": {
+    "orchard": {
+      "ground": "orchard-grass",
+      "marks": { "road": "road", "floor": "stone-floor", "field": "field", "rough": "rough", "earth": "earth", "water": "water", "ditch": "ditch" },
+      "wall": { "top": "wall-top", "front": "wall-front", "roundness": 5, "unevenness": 1 }
+    },
+    "mill": {
+      "ground": "mill-grass",
+      "marks": { "road": "road", "floor": "tile-floor", "field": "field", "rough": "rough", "earth": "earth", "water": "water", "ditch": "ditch" },
+      "wall": { "top": "mill-top", "front": "mill-front", "roundness": 2, "unevenness": 0 }
+    },
+    "burrow": {
+      "ground": "burrow-floor",
+      "marks": { "road": "road", "floor": "stone-floor", "field": "field", "rough": "gravel", "earth": "earth", "water": "water", "ditch": "ditch" },
+      "wall": { "top": "earth-top", "front": "earth-front", "roundness": 10, "unevenness": 3 }
+    }
+  }
+}

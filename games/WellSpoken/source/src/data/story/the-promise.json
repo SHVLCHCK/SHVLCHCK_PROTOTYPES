@@ -1,0 +1,625 @@
+{
+  "$schema": "../../schemas/scene.schema.json",
+  "formatVersion": 1,
+  "title": "The promise",
+  "beginnings": [{ "goTo": "supper" }],
+  "parts": {
+    "supper": {
+      "lines": [
+        {
+          "before": [{ "playStinger": "areaEntered" }, { "changePlace": "room" }, { "wait": 0.8 }],
+          "says": "Evening. Grandmother's room, and a pot of soup."
+        },
+        {
+          "before": [{ "enter": "grandmother" }, { "who": "grandmother", "feels": "stern" }, { "enter": "heroine" }, { "wait": 0.4 }],
+          "who": "grandmother",
+          "says": "Boots."
+        },
+        {
+          "before": [{ "who": "heroine", "feels": "amused" }],
+          "who": "heroine",
+          "says": "They are off."
+        },
+        { "who": "grandmother", "says": "Then sit. The well will still be broken when the soup is gone." },
+        {
+          "before": [{ "enter": "smith", "at": "farRight" }, { "wait": 0.3 }],
+          "who": "smith",
+          "says": "It is broken. And it talks."
+        },
+        { "who": "grandmother", "says": "Wells echo." }
+      ],
+      "ways": [
+        { "needs": ["smith-dropped-the-first-jar"], "goTo": "supper-smith" },
+        { "goTo": "supper-heroine" }
+      ]
+    },
+    "supper-smith": {
+      "lines": [
+        { "who": "smith", "says": "This was no echo. I was holding it." },
+        {
+          "before": [{ "who": "heroine", "feels": "amused" }],
+          "who": "heroine",
+          "says": "For a moment."
+        },
+        { "who": "smith", "says": "For a moment." }
+      ],
+      "goTo": "dry-summer"
+    },
+    "supper-heroine": {
+      "lines": [
+        { "who": "smith", "says": "This was a jar. She dropped it, and it gave her advice." },
+        { "who": "heroine", "says": "Good advice." },
+        {
+          "before": [{ "who": "smith", "feels": "amused" }],
+          "who": "smith",
+          "says": "Better than mine. It was shorter."
+        }
+      ],
+      "goTo": "dry-summer"
+    },
+    "dry-summer": {
+      "lines": [
+        { "who": "grandmother", "says": "And what does a jar have to say?" },
+        { "who": "smith", "says": "The water is gone again." },
+        {
+          "before": [{ "who": "grandmother", "feels": "surprised" }],
+          "who": "grandmother",
+          "says": "Again."
+        },
+        {
+          "before": [{ "who": "grandmother", "feels": "sad" }, { "wait": 0.9 }],
+          "says": "She puts the spoon down."
+        },
+        {
+          "before": [{ "who": "grandmother", "feels": "thoughtful" }],
+          "who": "grandmother",
+          "says": "There was one dry summer. I was as small as the child is now. The grown-ups stopped talking whenever I came in."
+        },
+        { "who": "smith", "says": "One of them talked into a jar." },
+        {
+          "before": [{ "who": "grandmother", "feels": "stern" }],
+          "who": "grandmother",
+          "says": "Of course. In this village, people would rather tell a jar than their own children."
+        },
+        { "who": "smith", "says": "And the wall down there hums." },
+        {
+          "before": [{ "who": "grandmother", "feels": "thoughtful" }],
+          "who": "grandmother",
+          "says": "My own grandmother hummed. A song about a honey jar."
+        }
+      ],
+      "choices": [
+        { "text": "What happened that summer?", "goTo": "that-summer" },
+        { "text": "How did the song go?", "goTo": "the-song" }
+      ]
+    },
+    "that-summer": {
+      "sets": ["asked-about-the-summer"],
+      "lines": [
+        { "who": "heroine", "says": "What happened that summer?" },
+        {
+          "who": "grandmother",
+          "feeling": "sad",
+          "says": "The well gave mud, and then it gave dust. We walked to the river, like everybody. The beans died first."
+        },
+        {
+          "who": "grandmother",
+          "feeling": "sad",
+          "says": "One evening we all stood around the well. Nobody had called us. The little ones cried, and I was one of them."
+        },
+        { "who": "smith", "says": "And then?" },
+        {
+          "before": [{ "who": "grandmother", "feels": "thoughtful" }],
+          "who": "grandmother",
+          "says": "And in the morning there was water. My father said that it was the rain."
+        },
+        { "who": "heroine", "says": "Had it rained?" },
+        { "who": "grandmother", "says": "No." }
+      ],
+      "goTo": "more-jars"
+    },
+    "the-song": {
+      "sets": ["asked-about-the-song"],
+      "lines": [
+        { "who": "heroine", "says": "How did the song go?" },
+        {
+          "before": [{ "who": "grandmother", "feels": "thoughtful" }],
+          "who": "grandmother",
+          "says": "Low, and then lower. She only had the one. I asked her for the words, and she said that they belonged to somebody else."
+        },
+        { "who": "smith", "says": "That is what the wall sounds like." },
+        {
+          "before": [{ "who": "grandmother", "feels": "amused" }],
+          "who": "grandmother",
+          "says": "Then the wall has a good ear."
+        },
+        { "who": "heroine", "says": "To whom?" },
+        {
+          "before": [{ "who": "grandmother", "feels": "amused" }],
+          "who": "grandmother",
+          "says": "That is what I asked. She gave me a honey cake, so that I would stop."
+        }
+      ],
+      "goTo": "more-jars"
+    },
+    "more-jars": {
+      "lines": [
+        {
+          "before": [{ "who": "grandmother", "feels": "amused" }],
+          "who": "grandmother",
+          "says": "And now the next one stands there with mud in her hair, and a song in the wall."
+        },
+        { "who": "smith", "says": "There are more jars below. It said so." },
+        { "who": "grandmother", "says": "Then dig them out. After the soup." }
+      ],
+      "goTo": "water-line"
+    },
+    "water-line": {
+      "lines": [
+        {
+          "before": [{ "leave": "smith" }, { "leave": "grandmother" }, { "changePlace": "well" }, { "wait": 0.8 }],
+          "says": "Morning. There is a line at the river path, and everybody in it has a bucket."
+        },
+        {
+          "before": [{ "enter": "baker" }, { "wait": 0.3 }],
+          "who": "baker",
+          "feeling": "tired",
+          "says": "Forty steps down, sixty steps up. With water it is always sixty steps up."
+        },
+        { "who": "heroine", "says": "It is the same path." },
+        {
+          "before": [{ "who": "baker", "feels": "stern" }],
+          "who": "baker",
+          "says": "You do not bake. For you it may be the same path."
+        },
+        {
+          "before": [{ "enter": "child" }, { "wait": 0.3 }],
+          "who": "child",
+          "feeling": "proud",
+          "says": "I carried a whole cup! And I only drank half of it."
+        },
+        {
+          "before": [{ "who": "baker", "feels": "stern" }],
+          "who": "baker",
+          "says": "The bees drink out of my dough bowl. The beans are yellow. And the smith washes his face in what he cooled his iron in."
+        },
+        {
+          "before": [{ "who": "child", "feels": "amused" }],
+          "who": "child",
+          "says": "It's getting better, though. His face."
+        },
+        { "who": "heroine", "feeling": "tired", "says": "I am digging as fast as I can." },
+        {
+          "before": [{ "who": "baker", "feels": "amused" }],
+          "who": "baker",
+          "says": "I know that. I only say it because it helps me up the hill."
+        },
+        {
+          "before": [{ "leave": "baker" }, { "leave": "child" }, { "wait": 0.4 }],
+          "says": "He takes both buckets, and the cup too. She takes the shovel."
+        }
+      ],
+      "goTo": "second-jar"
+    },
+    "second-jar": {
+      "lines": [
+        {
+          "before": [{ "changePlace": "deeper shaft" }, { "playSound": "rope" }, { "wait": 0.8 }],
+          "says": "By noon she is two arms deeper."
+        },
+        {
+          "before": [{ "playSound": "dig" }, { "wait": 0.5 }, { "playSound": "dig" }, { "wait": 0.5 }, { "playSound": "knock" }, { "wait": 0.6 }],
+          "who": "heroine",
+          "feeling": "happy",
+          "says": "There you are."
+        },
+        {
+          "before": [
+            { "who": "heroine", "feels": "thoughtful" },
+            { "changePlace": "deeper shaft found" },
+            { "enter": "first beekeeper" },
+            { "wait": 0.4 },
+            { "who": "heroine", "lookAt": "first beekeeper" }
+          ],
+          "who": "heroine",
+          "says": "Older than the first one. And somebody has drawn a bee into the wax."
+        },
+        {
+          "before": [{ "changePlace": "well" }, { "wait": 0.6 }],
+          "says": "It takes a village about as long to hear of a jar as it takes to climb a ladder."
+        },
+        {
+          "before": [{ "enter": "baker", "at": "farRight" }, { "who": "baker", "feels": "amused" }],
+          "who": "baker",
+          "says": "A talking pot! And next my oven sings, I suppose."
+        },
+        {
+          "before": [{ "who": "heroine", "feels": "stern" }],
+          "who": "heroine",
+          "says": "It talks once. After that it is only a pot."
+        },
+        {
+          "before": [{ "who": "baker", "feels": "amused" }],
+          "who": "baker",
+          "says": "How convenient for the pot."
+        },
+        {
+          "before": [{ "leave": "baker" }],
+          "says": "He goes, but slowly, and with one ear behind him."
+        },
+        {
+          "before": [
+            { "enter": "beekeeper" },
+            { "who": "beekeeper", "feels": "thoughtful" },
+            { "wait": 0.3 },
+            { "who": "beekeeper", "lookAt": "first beekeeper" }
+          ],
+          "who": "beekeeper",
+          "says": "Four wings. Whoever drew that has looked at a bee. Most people draw two and a smile."
+        },
+        {
+          "before": [{ "enter": "grandmother", "at": "farRight" }],
+          "who": "grandmother",
+          "says": "So open it."
+        },
+        {
+          "before": [{ "who": "heroine", "feels": "thoughtful" }],
+          "who": "heroine",
+          "says": "The voice was very soft. The smith breathed, and I missed half a word. One pair of ears beside mine, and no more."
+        },
+        { "who": "grandmother", "says": "Then think about whose." }
+      ],
+      "choices": [
+        { "text": "Beekeeper, it is your bee.", "goTo": "with-beekeeper" },
+        { "text": "Grandmother, you know the song.", "goTo": "with-grandmother" },
+        { "text": "I will hear it alone first.", "goTo": "without-anybody" }
+      ]
+    },
+    "with-beekeeper": {
+      "sets": ["beekeeper-heard-the-promise"],
+      "lines": [
+        {
+          "before": [{ "who": "beekeeper", "feels": "surprised" }],
+          "who": "heroine",
+          "says": "Beekeeper, it is your bee."
+        },
+        { "who": "grandmother", "says": "Good. My knees did not want to stand here anyway." },
+        {
+          "before": [{ "leave": "grandmother" }, { "wait": 0.3 }],
+          "who": "beekeeper",
+          "feeling": "whisper",
+          "says": "I will count in my head. You will not hear a thing."
+        }
+      ],
+      "goTo": "promise"
+    },
+    "with-grandmother": {
+      "sets": ["grandmother-heard-the-promise"],
+      "lines": [
+        { "who": "heroine", "says": "Grandmother, you know the song." },
+        {
+          "before": [{ "who": "grandmother", "feels": "thoughtful" }],
+          "who": "grandmother",
+          "says": "I know the hum. That is not the same."
+        },
+        {
+          "before": [{ "leave": "beekeeper" }, { "wait": 0.3 }],
+          "says": "The beekeeper nods, looks at the bee once more, and goes back to the hives."
+        }
+      ],
+      "goTo": "promise"
+    },
+    "without-anybody": {
+      "lines": [
+        { "who": "heroine", "says": "I will hear it alone first." },
+        { "who": "beekeeper", "feeling": "sad", "says": "Oh. Yes. There will be a reason." },
+        {
+          "before": [{ "who": "grandmother", "feels": "stern" }],
+          "who": "grandmother",
+          "says": "There always is."
+        },
+        {
+          "before": [{ "who": "heroine", "feels": "thoughtful" }, { "leave": "beekeeper" }, { "leave": "grandmother" }, { "wait": 0.6 }],
+          "says": "They go. It gets very quiet at the well."
+        }
+      ],
+      "goTo": "promise"
+    },
+    "promise": {
+      "lines": [
+        {
+          "before": [
+            { "open": "first beekeeper" },
+            { "playStinger": "discovery" },
+            { "who": "heroine", "feels": "surprised" },
+            { "wait": 3.2 }
+          ],
+          "says": "The wax breaks like thin ice."
+        },
+        {
+          "before": [
+            { "who": "heroine", "feels": "surprised" },
+            { "who": "beekeeper", "feels": "surprised" },
+            { "who": "grandmother", "feels": "touched" }
+          ],
+          "who": "first beekeeper",
+          "says": "Honey for water. That is the promise."
+        },
+        {
+          "before": [{ "who": "beekeeper", "feels": "surprised" }],
+          "who": "first beekeeper",
+          "says": "One full jar, every winter. We leave it at the burrow, and the badgers let the water run."
+        },
+        {
+          "before": [{ "who": "heroine", "feels": "surprised" }, { "who": "grandmother", "feels": "thoughtful" }],
+          "who": "first beekeeper",
+          "says": "They dug this well. We only drink from it."
+        },
+        { "who": "first beekeeper", "says": "I gave my word to a badger, and the badger gave me a river." },
+        { "who": "first beekeeper", "says": "If the winter is hard, pay first, and eat after. Do not send the thin honey. They can tell." },
+        {
+          "before": [
+            { "who": "heroine", "feels": "amused" },
+            { "who": "grandmother", "feels": "touched" },
+            { "who": "beekeeper", "feels": "amused" }
+          ],
+          "who": "first beekeeper",
+          "says": "My girl says that the old one likes to be scratched. I did not try it."
+        },
+        {
+          "before": [{ "who": "beekeeper", "feels": "proud" }],
+          "who": "first beekeeper",
+          "says": "I am sealing this with my best wax. Keep it for whoever forgets."
+        },
+        {
+          "before": [
+            { "who": "heroine", "feels": "touched" },
+            { "wait": 0.6 },
+            { "playSound": "jar-breaks" },
+            { "leave": "first beekeeper" },
+            { "wait": 0.8 }
+          ],
+          "says": "Two halves, and for a moment it smells of honey."
+        }
+      ],
+      "ways": [
+        { "needs": ["beekeeper-heard-the-promise"], "goTo": "beekeeper-after" },
+        { "needs": ["grandmother-heard-the-promise"], "goTo": "grandmother-after" },
+        { "goTo": "alone-after" }
+      ]
+    },
+    "beekeeper-after": {
+      "lines": [
+        {
+          "before": [{ "who": "beekeeper", "feels": "surprised" }],
+          "who": "beekeeper",
+          "says": "One jar. For all that water. That is cheap. That is very cheap."
+        },
+        { "who": "heroine", "says": "When did we last pay?" },
+        { "who": "beekeeper", "feeling": "sad", "says": "I never did. My father never did, and he wrote down every spoon." },
+        {
+          "before": [{ "who": "beekeeper", "feels": "thoughtful" }],
+          "who": "beekeeper",
+          "says": "Sixty winters, at least. So sixty jars."
+        },
+        { "who": "heroine", "says": "Last year it took five swarms." },
+        { "who": "beekeeper", "feeling": "sad", "says": "And I called it a thief. It was still fifty-five behind." },
+        {
+          "before": [{ "leave": "beekeeper" }, { "wait": 0.4 }],
+          "says": "The beekeeper goes to look at the shelf with the full jars, and walks faster than usual."
+        }
+      ],
+      "goTo": "the-square-asks"
+    },
+    "grandmother-after": {
+      "lines": [
+        {
+          "before": [{ "who": "grandmother", "feels": "touched" }],
+          "who": "grandmother",
+          "says": "That was the song. Honey for water. It had words all the time."
+        },
+        {
+          "before": [{ "who": "grandmother", "feels": "thoughtful" }],
+          "who": "grandmother",
+          "says": "My grandmother hummed. Always on the first night of snow, by the door, with her coat on."
+        },
+        { "who": "heroine", "says": "With her coat on?" },
+        { "who": "grandmother", "feeling": "sad", "says": "I thought she was cold." },
+        {
+          "before": [{ "who": "grandmother", "feels": "amused" }, { "wait": 0.6 }],
+          "who": "grandmother",
+          "says": "And I told you that the badger wanted the Heartroot. I was guessing. I guess very firmly."
+        },
+        {
+          "before": [{ "leave": "grandmother" }, { "wait": 0.4 }],
+          "says": "Grandmother walks home. Halfway there, she begins to hum."
+        }
+      ],
+      "goTo": "the-square-asks"
+    },
+    "alone-after": {
+      "lines": [
+        {
+          "before": [{ "who": "heroine", "feels": "thoughtful" }],
+          "who": "heroine",
+          "says": "One jar. Every winter."
+        },
+        {
+          "before": [{ "wait": 0.6 }],
+          "who": "heroine",
+          "says": "I have lived here all my life, and I have never seen anybody carry a jar to that burrow."
+        },
+        { "who": "heroine", "feeling": "sad", "says": "But I have seen somebody go there with a shovel. That was me." }
+      ],
+      "goTo": "the-square-asks"
+    },
+    "the-square-asks": {
+      "lines": [
+        {
+          "before": [{ "enter": "child" }, { "enter": "smith" }, { "wait": 0.3 }],
+          "who": "child",
+          "feeling": "happy",
+          "says": "Did it talk? Was it a ghost? Can I have the lid?"
+        },
+        {
+          "before": [{ "enter": "baker", "at": "farRight" }, { "who": "baker", "feels": "stern" }],
+          "who": "baker",
+          "says": "What does it want? Things that talk always want something."
+        },
+        { "who": "smith", "says": "What did it say?" }
+      ],
+      "choices": [
+        { "text": "A promise. We owe them honey.", "goTo": "tell" },
+        { "text": "Only old wax and old air.", "goTo": "keep-it" }
+      ]
+    },
+    "tell": {
+      "sets": ["told-the-village"],
+      "lines": [
+        { "who": "heroine", "says": "It was a promise. The badgers dug the well. We owe them a jar of honey every winter." },
+        { "who": "baker", "feeling": "angry", "says": "The badgers. The ones that dug three holes into my yard." },
+        { "who": "smith", "says": "The first jar said that we did not make the well. I was there." }
+      ],
+      "ways": [
+        { "needs": ["beekeeper-heard-the-promise"], "goTo": "beekeeper-agrees" },
+        { "needs": ["grandmother-heard-the-promise"], "goTo": "grandmother-agrees" },
+        { "goTo": "nobody-agrees" }
+      ]
+    },
+    "beekeeper-agrees": {
+      "lines": [
+        {
+          "before": [{ "enter": "beekeeper", "at": "middle" }, { "wait": 0.3 }],
+          "who": "beekeeper",
+          "feeling": "proud",
+          "says": "I heard it too. Every word. I counted them."
+        },
+        { "who": "baker", "says": "You counted them." },
+        { "who": "beekeeper", "says": "Twice." },
+        {
+          "before": [{ "who": "baker", "feels": "thoughtful" }],
+          "who": "baker",
+          "says": "Hm. I will think about it while the dough rests. It rests all day now."
+        }
+      ],
+      "goTo": "evening"
+    },
+    "grandmother-agrees": {
+      "lines": [
+        {
+          "before": [{ "enter": "grandmother", "at": "middle" }, { "wait": 0.3 }],
+          "who": "grandmother",
+          "says": "I heard it too."
+        },
+        { "who": "baker", "says": "Yes, but at your age..." },
+        {
+          "before": [{ "who": "grandmother", "feels": "stern" }],
+          "who": "grandmother",
+          "says": "At my age, what?"
+        },
+        {
+          "before": [{ "who": "heroine", "feels": "amused" }],
+          "who": "baker",
+          "feeling": "afraid",
+          "says": "At your age one hears very well."
+        }
+      ],
+      "goTo": "evening"
+    },
+    "nobody-agrees": {
+      "lines": [
+        { "who": "baker", "says": "And who heard that, besides you?" },
+        { "who": "heroine", "feeling": "sad", "says": "Nobody." },
+        { "who": "baker", "says": "I believe what I can knead." },
+        { "who": "child", "feeling": "proud", "says": "I believe her!" },
+        { "who": "baker", "says": "You believe in the moon cow." }
+      ],
+      "goTo": "evening"
+    },
+    "keep-it": {
+      "lines": [
+        {
+          "before": [{ "who": "heroine", "feels": "thoughtful" }],
+          "who": "heroine",
+          "says": "Only old wax and old air."
+        },
+        { "who": "baker", "feeling": "proud", "says": "Ha! What did I say?" }
+      ],
+      "ways": [
+        { "needs": ["beekeeper-heard-the-promise"], "goTo": "beekeeper-is-silent" },
+        { "needs": ["grandmother-heard-the-promise"], "goTo": "grandmother-is-silent" },
+        { "goTo": "smith-wonders" }
+      ]
+    },
+    "beekeeper-is-silent": {
+      "lines": [
+        {
+          "before": [
+            { "enter": "beekeeper", "at": "middle" },
+            { "who": "beekeeper", "feels": "surprised" },
+            { "wait": 0.3 },
+            { "who": "beekeeper", "lookAt": "heroine" }
+          ],
+          "who": "beekeeper",
+          "says": "Air? But it was... One. Two. Yes. Air."
+        },
+        { "who": "child", "says": "What are you counting?" },
+        { "who": "smith", "says": "Everything. Always." }
+      ],
+      "goTo": "evening"
+    },
+    "grandmother-is-silent": {
+      "lines": [
+        {
+          "before": [
+            { "enter": "grandmother", "at": "middle" },
+            { "who": "grandmother", "feels": "stern" },
+            { "wait": 0.3 },
+            { "who": "grandmother", "lookAt": "heroine" }
+          ],
+          "who": "grandmother",
+          "says": "Old air. I have breathed better."
+        },
+        { "who": "child", "says": "You were humming, though." },
+        {
+          "before": [{ "who": "grandmother", "feels": "stern" }],
+          "who": "grandmother",
+          "says": "Old people hum. Eat your bun."
+        }
+      ],
+      "goTo": "evening"
+    },
+    "smith-wonders": {
+      "lines": [
+        {
+          "before": [{ "who": "smith", "feels": "thoughtful" }],
+          "who": "smith",
+          "says": "You were down there a long time, for air."
+        },
+        {
+          "before": [{ "who": "heroine", "feels": "thoughtful" }],
+          "who": "heroine",
+          "says": "It was a lot of air."
+        },
+        { "who": "smith", "says": "Hm." }
+      ],
+      "goTo": "evening"
+    },
+    "evening": {
+      "lines": [
+        {
+          "before": [{ "changePlace": "well in the evening" }],
+          "who": "smith",
+          "feeling": "tired",
+          "says": "The light is going. Everybody go home. I will put the lid on, before somebody falls into the well and asks for a jar."
+        },
+        {
+          "before": [{ "changePlace": "well at night" }],
+          "says": "Later, when the lamps are out, the well hums. A little lower than yesterday."
+        }
+      ],
+      "goTo": "end"
+    }
+  },
+  "next": [{ "scene": "story/a-childs-secret.json" }]
+}

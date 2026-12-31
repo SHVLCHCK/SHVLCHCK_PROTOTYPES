@@ -1,0 +1,24 @@
+{
+  "$schema": "../../../../../../schemas/conversation.schema.json",
+  "formatVersion": 1,
+  "beginnings": [
+    { "needs": ["badger-driven-off"], "goTo": "glad" },
+    { "goTo": "trick" }
+  ],
+  "parts": {
+    "glad": {
+      "lines": [
+        { "says": "The badger is gone. The bird sings, and far below something warm and green stirs." },
+        { "says": "The Heartroot is safe." }
+      ],
+      "goTo": "end"
+    },
+    "trick": {
+      "lines": [
+        { "says": "The bird scratches a little hole in the soft ground, hops behind it, and looks at the great badger." },
+        { "says": "Dig a hole. Stand behind it. Let the badger charge in, then swing." }
+      ],
+      "goTo": "end"
+    }
+  }
+}

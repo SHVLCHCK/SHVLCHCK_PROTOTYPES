@@ -1,0 +1,83 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "deck",
+  "description": "The cards that are in every game, and what each kind of card does.",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "description": "The path from this file to its schema. The check command and code editors use it.",
+      "type": "string"
+    },
+    "formatVersion": {
+      "description": "The version of this file format. It changes only when older files stop working.",
+      "const": 1
+    },
+    "handSize": {
+      "description": "How many cards both hold.",
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 8
+    },
+    "highestNumber": {
+      "description": "The highest number of a digging card. For each tool there are cards from 1 to this number.",
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 6
+    },
+    "copies": {
+      "description": "How often each digging card is in the deck.",
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 10
+    },
+    "heaps": {
+      "description": "How many heaps are in the deck.",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 20
+    },
+    "heapDepth": {
+      "description": "How much deeper a treasure is after a heap.",
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 20
+    },
+    "cakeHoney": {
+      "description": "How much more honey a treasure is worth after a honey cake.",
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 20
+    },
+    "hammerDepth": {
+      "description": "How deep the hammer digs in every hole.",
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 20
+    },
+    "clawLeast": {
+      "description": "The least that the claw can dig.",
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9
+    },
+    "clawMost": {
+      "description": "The most that the claw can dig.",
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9
+    }
+  },
+  "required": [
+    "formatVersion",
+    "handSize",
+    "highestNumber",
+    "copies",
+    "heaps",
+    "heapDepth",
+    "cakeHoney",
+    "hammerDepth",
+    "clawLeast",
+    "clawMost"
+  ],
+  "additionalProperties": false
+}

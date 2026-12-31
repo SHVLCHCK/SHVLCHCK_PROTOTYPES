@@ -1,0 +1,411 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "fairness",
+  "description": "How fair the battles should be, and how that is measured.",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "description": "The path from this file to its schema. The check command and code editors use it.",
+      "type": "string"
+    },
+    "formatVersion": {
+      "description": "The version of this file format. It changes only when older files stop working.",
+      "const": 1
+    },
+    "battlesForEachShare": {
+      "description": "How many battles are played for each share in the report. With 1000 a share is right to about 3 of 100, and with 250 to about 6.",
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1000000
+    },
+    "coresLeftFree": {
+      "description": "How many processor cores stay free, so that somebody can still use the computer.",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000
+    },
+    "stepsFromStart": {
+      "description": "How many steps away from their tile on the map somebody can begin. 0 always begins with the same battle.",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 20
+    },
+    "mirror": {
+      "description": "The battle with the same people on both sides, on a map that looks the same after half a turn.",
+      "type": "object",
+      "properties": {
+        "file": {
+          "description": "The file of the battle in the data of the game, such as battles/test-orchard.json.",
+          "type": "string"
+        },
+        "lastRound": {
+          "description": "The last round. When nobody has won after it, the villagers have lost, and in the mirrored battle nobody has won.",
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000
+        }
+      },
+      "required": [
+        "file",
+        "lastRound"
+      ],
+      "additionalProperties": false
+    },
+    "battles": {
+      "description": "The battles that the player should be able to win, by a short name for the commands and the report.",
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "file": {
+            "description": "The file of the battle in the data of the game, such as battles/test-orchard.json.",
+            "type": "string"
+          },
+          "lastRound": {
+            "description": "The last round. When nobody has won after it, the villagers have lost, and in the mirrored battle nobody has won.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000
+          }
+        },
+        "required": [
+          "file",
+          "lastRound"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "tricks": {
+      "description": "How the test players that try to beat the game with one trick differ from a careful one.",
+      "type": "object",
+      "properties": {
+        "run": {
+          "description": "Runs away and never strikes.",
+          "type": "object",
+          "properties": {
+            "cautionPercent": {
+              "description": "How careful they are, in percent of 'cautionPercent' in planning.json.",
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 10000
+            },
+            "stepToGoalPercent": {
+              "description": "How much they want to get to somebody to strike, in percent of 'stepToGoal' in planning.json.",
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 10000
+            },
+            "friendNearPercent": {
+              "description": "How much they want to stay together, in percent of 'friendNear' in planning.json.",
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 10000
+            }
+          },
+          "required": [
+            "cautionPercent",
+            "stepToGoalPercent",
+            "friendNearPercent"
+          ],
+          "additionalProperties": false
+        },
+        "hide": {
+          "description": "Stays together behind heaps, goes to nobody and strikes whoever comes.",
+          "type": "object",
+          "properties": {
+            "cautionPercent": {
+              "description": "How careful they are, in percent of 'cautionPercent' in planning.json.",
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 10000
+            },
+            "stepToGoalPercent": {
+              "description": "How much they want to get to somebody to strike, in percent of 'stepToGoal' in planning.json.",
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 10000
+            },
+            "friendNearPercent": {
+              "description": "How much they want to stay together, in percent of 'friendNear' in planning.json.",
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 10000
+            }
+          },
+          "required": [
+            "cautionPercent",
+            "stepToGoalPercent",
+            "friendNearPercent"
+          ],
+          "additionalProperties": false
+        },
+        "alone": {
+          "description": "Sends only the heroine. The others stay on their tile and defend themselves there.",
+          "type": "object",
+          "properties": {
+            "cautionPercent": {
+              "description": "How careful they are, in percent of 'cautionPercent' in planning.json.",
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 10000
+            },
+            "stepToGoalPercent": {
+              "description": "How much they want to get to somebody to strike, in percent of 'stepToGoal' in planning.json.",
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 10000
+            },
+            "friendNearPercent": {
+              "description": "How much they want to stay together, in percent of 'friendNear' in planning.json.",
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 10000
+            }
+          },
+          "required": [
+            "cautionPercent",
+            "stepToGoalPercent",
+            "friendNearPercent"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "run",
+        "hide",
+        "alone"
+      ],
+      "additionalProperties": false
+    },
+    "targets": {
+      "description": "What the results should be. Change them only when the game should be something else, and never to meet them.",
+      "type": "object",
+      "properties": {
+        "whoeverBegins": {
+          "description": "Of 100 mirrored battles that somebody wins, how many whoever begins should win.",
+          "type": "object",
+          "properties": {
+            "least": {
+              "description": "The smallest number that is good. Leave it out when there is none.",
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1000
+            },
+            "most": {
+              "description": "The largest number that is good. Leave it out when there is none.",
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1000
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        },
+        "carefulOnNormal": {
+          "description": "Of 100 battles, how many a careful player should win on normal.",
+          "type": "object",
+          "properties": {
+            "least": {
+              "description": "The smallest number that is good. Leave it out when there is none.",
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1000
+            },
+            "most": {
+              "description": "The largest number that is good. Leave it out when there is none.",
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1000
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        },
+        "carefulOnHard": {
+          "description": "Of 100 battles, how many a careful player should win on hard.",
+          "type": "object",
+          "properties": {
+            "least": {
+              "description": "The smallest number that is good. Leave it out when there is none.",
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1000
+            },
+            "most": {
+              "description": "The largest number that is good. Leave it out when there is none.",
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1000
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        },
+        "beginnerOnEasy": {
+          "description": "Of 100 battles, how many a beginner should win on easy.",
+          "type": "object",
+          "properties": {
+            "least": {
+              "description": "The smallest number that is good. Leave it out when there is none.",
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1000
+            },
+            "most": {
+              "description": "The largest number that is good. Leave it out when there is none.",
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1000
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        },
+        "beginnerOnNormal": {
+          "description": "Of 100 battles, how many a beginner should win on normal.",
+          "type": "object",
+          "properties": {
+            "least": {
+              "description": "The smallest number that is good. Leave it out when there is none.",
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1000
+            },
+            "most": {
+              "description": "The largest number that is good. Leave it out when there is none.",
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1000
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        },
+        "randomOnNormal": {
+          "description": "Of 100 battles, how many somebody should win on normal who does anything that is allowed.",
+          "type": "object",
+          "properties": {
+            "least": {
+              "description": "The smallest number that is good. Leave it out when there is none.",
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1000
+            },
+            "most": {
+              "description": "The largest number that is good. Leave it out when there is none.",
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1000
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        },
+        "fewerWithoutDigging": {
+          "description": "How many fewer of 100 battles a careful player should win without digging.",
+          "type": "object",
+          "properties": {
+            "least": {
+              "description": "The smallest number that is good. Leave it out when there is none.",
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1000
+            },
+            "most": {
+              "description": "The largest number that is good. Leave it out when there is none.",
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1000
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        },
+        "trickPercentOfCareful": {
+          "description": "How often a trick should win, in percent of how often a careful player does.",
+          "type": "object",
+          "properties": {
+            "least": {
+              "description": "The smallest number that is good. Leave it out when there is none.",
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1000
+            },
+            "most": {
+              "description": "The largest number that is good. Leave it out when there is none.",
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1000
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        },
+        "wonWithGoodLength": {
+          "description": "Of 100 battles that a careful player wins on normal, how many should have a good length.",
+          "type": "object",
+          "properties": {
+            "least": {
+              "description": "The smallest number that is good. Leave it out when there is none.",
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1000
+            },
+            "most": {
+              "description": "The largest number that is good. Leave it out when there is none.",
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1000
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        },
+        "roundsOfGoodLength": {
+          "description": "The rounds of a good length.",
+          "type": "object",
+          "properties": {
+            "least": {
+              "description": "The smallest number that is good. Leave it out when there is none.",
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1000
+            },
+            "most": {
+              "description": "The largest number that is good. Leave it out when there is none.",
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1000
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "whoeverBegins",
+        "carefulOnNormal",
+        "carefulOnHard",
+        "beginnerOnEasy",
+        "beginnerOnNormal",
+        "randomOnNormal",
+        "fewerWithoutDigging",
+        "trickPercentOfCareful",
+        "wonWithGoodLength",
+        "roundsOfGoodLength"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "formatVersion",
+    "battlesForEachShare",
+    "coresLeftFree",
+    "stepsFromStart",
+    "mirror",
+    "battles",
+    "tricks",
+    "targets"
+  ],
+  "additionalProperties": false
+}

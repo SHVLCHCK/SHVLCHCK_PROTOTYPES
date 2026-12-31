@@ -1,0 +1,248 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "sounds",
+  "description": "The sounds and the echoes, and how quiet the music gets for a voice.",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "description": "The path from this file to its schema. The check command and code editors use it.",
+      "type": "string"
+    },
+    "formatVersion": {
+      "description": "The version of this file format. It changes only when older files stop working.",
+      "const": 1
+    },
+    "sounds": {
+      "description": "The sounds that a scene can play, by names of your own.",
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "file": {
+            "description": "The sound file.",
+            "type": "string",
+            "x-dataFile": ".wav"
+          },
+          "volume": {
+            "description": "The volume, from 0 for silent to 1 for as loud as in the file.",
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          }
+        },
+        "required": [
+          "file",
+          "volume"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "echoes": {
+      "description": "The echoes of places and jars, by names of your own.",
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "size": {
+            "description": "How large the place is, in meters. A jar has 0.3, a room 5 and a hall 30.",
+            "type": "number",
+            "minimum": 0.2,
+            "maximum": 50
+          },
+          "strength": {
+            "description": "How loud the echo is, from 0 for none to 1 for about as loud as the sound.",
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "seconds": {
+            "description": "How long the echo goes on after the sound, in seconds.",
+            "type": "number",
+            "minimum": 0.05,
+            "maximum": 10
+          }
+        },
+        "required": [
+          "size",
+          "strength",
+          "seconds"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "cues": {
+      "description": "Which sounds play on their own, and who the badger is.",
+      "type": "object",
+      "properties": {
+        "jarArrives": {
+          "description": "Somebody comes in who is a jar.",
+          "type": "string"
+        },
+        "waxLoose": {
+          "description": "The wax of a jar gets loose.",
+          "type": "string"
+        },
+        "waxOff": {
+          "description": "The wax comes off.",
+          "type": "string"
+        },
+        "menuMove": {
+          "description": "A line of a menu is selected.",
+          "type": "string"
+        },
+        "menuSelect": {
+          "description": "A line of a menu is chosen.",
+          "type": "string"
+        },
+        "badger": {
+          "description": "The person who counts as the badger for the music, by the name in cast.json.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "jarArrives",
+        "waxLoose",
+        "waxOff",
+        "menuMove",
+        "menuSelect",
+        "badger"
+      ],
+      "additionalProperties": false
+    },
+    "wordsDip": {
+      "description": "How the music gets quieter while somebody says real words.",
+      "type": "object",
+      "properties": {
+        "volume": {
+          "description": "How loud the music is while somebody speaks, from 0 for silent to 1 for as loud as before.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "secondsDown": {
+          "description": "How long the music takes to get quieter, in seconds.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10
+        },
+        "secondsHeld": {
+          "description": "How long the music stays quiet after the voice, in seconds. It then does not rise between two lines.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10
+        },
+        "secondsUp": {
+          "description": "How long the music takes to come back, in seconds.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10
+        }
+      },
+      "required": [
+        "volume",
+        "secondsDown",
+        "secondsHeld",
+        "secondsUp"
+      ],
+      "additionalProperties": false
+    },
+    "jarDip": {
+      "description": "How the music gets quieter while a jar speaks. It almost stops.",
+      "type": "object",
+      "properties": {
+        "volume": {
+          "description": "How loud the music is while somebody speaks, from 0 for silent to 1 for as loud as before.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "secondsDown": {
+          "description": "How long the music takes to get quieter, in seconds.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10
+        },
+        "secondsHeld": {
+          "description": "How long the music stays quiet after the voice, in seconds. It then does not rise between two lines.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10
+        },
+        "secondsUp": {
+          "description": "How long the music takes to come back, in seconds.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10
+        }
+      },
+      "required": [
+        "volume",
+        "secondsDown",
+        "secondsHeld",
+        "secondsUp"
+      ],
+      "additionalProperties": false
+    },
+    "murmurDip": {
+      "description": "How the music gets quieter while somebody murmurs.",
+      "type": "object",
+      "properties": {
+        "volume": {
+          "description": "How loud the music is while somebody speaks, from 0 for silent to 1 for as loud as before.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "secondsDown": {
+          "description": "How long the music takes to get quieter, in seconds.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10
+        },
+        "secondsHeld": {
+          "description": "How long the music stays quiet after the voice, in seconds. It then does not rise between two lines.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10
+        },
+        "secondsUp": {
+          "description": "How long the music takes to come back, in seconds.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10
+        }
+      },
+      "required": [
+        "volume",
+        "secondsDown",
+        "secondsHeld",
+        "secondsUp"
+      ],
+      "additionalProperties": false
+    },
+    "ambientWhileSpeaking": {
+      "description": "Which part of the volume of the sound that goes on is left while somebody speaks.",
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "secondsOfVoiceFade": {
+      "description": "How long a voice takes to fade out when the player does not wait for its end, in seconds.",
+      "type": "number",
+      "minimum": 0,
+      "maximum": 5
+    }
+  },
+  "required": [
+    "formatVersion",
+    "sounds",
+    "echoes",
+    "cues",
+    "wordsDip",
+    "jarDip",
+    "murmurDip",
+    "ambientWhileSpeaking",
+    "secondsOfVoiceFade"
+  ],
+  "additionalProperties": false
+}

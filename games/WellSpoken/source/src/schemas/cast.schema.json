@@ -1,0 +1,106 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "cast",
+  "description": "Everybody who can be on the stage.",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "description": "The path from this file to its schema. The check command and code editors use it.",
+      "type": "string"
+    },
+    "formatVersion": {
+      "description": "The version of this file format. It changes only when older files stop working.",
+      "const": 1
+    },
+    "people": {
+      "description": "The people, badgers and jars. Each has the name of their usual voice in voices/voices.json.",
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "description": "The name that the player reads above the words.",
+            "type": "string"
+          },
+          "nameColor": {
+            "description": "The color of the name.",
+            "type": "string",
+            "pattern": "^#([0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+            "patternErrorMessage": "a color such as \"#2b2b2b\", or \"#2b2b2b80\" for one that is half see-through",
+            "format": "color-hex"
+          },
+          "echo": {
+            "description": "The echo that goes wherever they go, such as that of a jar, by its name in sounds.json. Without it, it is that of the place.",
+            "type": "string"
+          },
+          "stands": {
+            "description": "Where they stand when a scene does not say it.",
+            "enum": [
+              "farLeft",
+              "left",
+              "middle",
+              "right",
+              "farRight"
+            ]
+          },
+          "person": {
+            "description": "The person who shows. Everybody has either this or 'jar'.",
+            "type": "object",
+            "properties": {
+              "figure": {
+                "description": "The file with their pictures, such as figures/heroine.json.",
+                "type": "string",
+                "x-dataFile": ".json"
+              },
+              "room": {
+                "description": "How much room they take from side to side, in the unit of stage.json. Others step aside for it.",
+                "type": "number",
+                "minimum": 0,
+                "maximum": 2000
+              },
+              "depth": {
+                "description": "Who is in front of whom. A higher number is nearer to the player. Jars are in front of everybody.",
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 100
+              }
+            },
+            "required": [
+              "figure",
+              "room",
+              "depth"
+            ],
+            "additionalProperties": false
+          },
+          "jar": {
+            "description": "The jar that shows. Its pictures have the same name in scenery.json. Everybody has either this or 'person'.",
+            "type": "object",
+            "properties": {
+              "opensByItself": {
+                "description": "Whether it opens without the player, such as one that falls. Without it, the player opens it by hand.",
+                "type": "boolean"
+              },
+              "closing": {
+                "description": "What the player pulls off to open it, for the words that say how. Without it, it is that of jars.json.",
+                "type": "string"
+              }
+            },
+            "required": [],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "name",
+          "nameColor",
+          "stands"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "formatVersion",
+    "people"
+  ],
+  "additionalProperties": false
+}

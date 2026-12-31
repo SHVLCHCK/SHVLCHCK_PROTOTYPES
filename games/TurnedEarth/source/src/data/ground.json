@@ -1,0 +1,17 @@
+{
+  "$schema": "../schemas/ground.schema.json",
+  "formatVersion": 2,
+  "heapSteps": 3,
+  "grounds": {
+    "road": { "name": "road", "steps": 1, "hides": false, "isSoft": false },
+    "floor": { "name": "floor", "steps": 1, "hides": false, "isSoft": false },
+    "grass": { "name": "grass", "steps": 1, "hides": false, "isSoft": true },
+    "field": { "name": "field", "steps": 2, "hides": false, "isSoft": true },
+    "rough": { "name": "rough ground", "steps": 2, "hides": false, "isSoft": true },
+    "earth": { "name": "earth", "steps": 1, "hides": false, "isSoft": true },
+    "water": { "name": "water", "hides": false, "isSoft": false },
+    "wall": { "name": "wall", "hides": true, "isSoft": false },
+    "tree": { "name": "tree", "hides": true, "isSoft": false },
+    "grain": { "name": "sacks of grain", "hides": false, "isSoft": false, "isGrain": true }
+  }
+}

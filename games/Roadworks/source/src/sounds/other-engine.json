@@ -1,0 +1,24 @@
+{
+  "$schema": "../../../../../schemas/sound.schema.json",
+  "formatVersion": 1,
+  "seconds": 2,
+  "loudness": 0.8,
+  "repeats": true,
+  "tones": [
+    { "kind": "sine", "volume": 0.3, "seconds": 2, "pitch": 39 },
+    { "kind": "sine", "volume": 0.8, "seconds": 2, "pitch": 78 },
+    { "kind": "sine", "volume": 0.4, "seconds": 2, "pitch": 117 },
+    { "kind": "sine", "volume": 0.9, "seconds": 2, "pitch": 156 },
+    { "kind": "sine", "volume": 0.25, "seconds": 2, "pitch": 157.5 },
+    { "kind": "sine", "volume": 0.4, "seconds": 2, "pitch": 195 },
+    { "kind": "sine", "volume": 0.8, "seconds": 2, "pitch": 234 },
+    { "kind": "sine", "volume": 0.6, "seconds": 2, "pitch": 312 },
+    { "kind": "sine", "volume": 0.2, "seconds": 2, "pitch": 310.5 },
+    { "kind": "sine", "volume": 0.45, "seconds": 2, "pitch": 390 },
+    { "kind": "sine", "volume": 0.35, "seconds": 2, "pitch": 468 },
+    { "kind": "sine", "volume": 0.25, "seconds": 2, "pitch": 624 },
+    { "kind": "sine", "volume": 0.15, "seconds": 2, "pitch": 780 },
+    { "kind": "sine", "volume": 0.08, "seconds": 2, "pitch": 936 },
+    { "kind": "noise", "volume": 0.25, "seconds": 2, "pitch": 300 }
+  ]
+}

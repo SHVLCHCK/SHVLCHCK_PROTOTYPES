@@ -1,0 +1,12 @@
+{
+  "$schema": "../schemas/car-colors.schema.json",
+  "formatVersion": 1,
+  "colors": [
+    { "id": "yellow", "name": "Yellow", "color": "#e8b93c" },
+    { "id": "green", "name": "Green", "color": "#4d9a5c" },
+    { "id": "blue", "name": "Blue", "color": "#3f74b8" },
+    { "id": "red", "name": "Red", "color": "#c8453b" },
+    { "id": "white", "name": "White", "color": "#e9e6dd" },
+    { "id": "purple", "name": "Purple", "color": "#7d5a9e" }
+  ]
+}

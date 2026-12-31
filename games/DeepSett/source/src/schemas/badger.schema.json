@@ -1,0 +1,419 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "badger",
+  "description": "How the giant honey badger fights. Its den is in an area, around the mark 'badger'. Distances are in tiles, and times in seconds.",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "description": "The path from this file to its schema. The check command and code editors use it.",
+      "type": "string"
+    },
+    "formatVersion": {
+      "description": "The version of this file format. It changes only when older files stop working.",
+      "const": 1
+    },
+    "box": {
+      "description": "The box on the ground that it covers. The shovel must touch it, and it hurts her while it charges.",
+      "type": "object",
+      "properties": {
+        "tilesWide": {
+          "description": "How wide it is, in tiles.",
+          "type": "number",
+          "minimum": 0.1,
+          "maximum": 20
+        },
+        "tilesHigh": {
+          "description": "How far it goes from the lower to the upper side on the picture, in tiles.",
+          "type": "number",
+          "minimum": 0.1,
+          "maximum": 20
+        }
+      },
+      "required": [
+        "tilesWide",
+        "tilesHigh"
+      ],
+      "additionalProperties": false
+    },
+    "noticesWithinTiles": {
+      "description": "How near she must come until the fight begins.",
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "secondsOfRoar": {
+      "description": "How long it roars at the start and before each new stage. It does nothing else meanwhile.",
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 10
+    },
+    "waitsAtTiles": {
+      "description": "How far from her it waits between two attacks.",
+      "type": "number",
+      "minimum": 0,
+      "maximum": 50
+    },
+    "charge": {
+      "description": "The charge. It runs straight ahead and cannot turn.",
+      "type": "object",
+      "properties": {
+        "secondsWithoutAiming": {
+          "description": "How long before a charge it stops aiming. From then on it runs to where she was, so she can step aside. Less is harder.",
+          "type": "number",
+          "minimum": 0.2,
+          "maximum": 5
+        },
+        "tiles": {
+          "description": "How far it runs when nothing stops it.",
+          "type": "number",
+          "minimum": 1,
+          "maximum": 100
+        },
+        "tilesOfReach": {
+          "description": "How far beyond its box it hurts her.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 5
+        },
+        "secondsAfter": {
+          "description": "How long it stands still after a charge that did not end in a hole or in soft ground.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 20
+        },
+        "knockBack": {
+          "description": "How a charge pushes her away.",
+          "type": "object",
+          "properties": {
+            "tiles": {
+              "description": "How far, when nothing is in the way. Walls stop it.",
+              "type": "number",
+              "minimum": 0,
+              "maximum": 20
+            },
+            "seconds": {
+              "description": "How long it takes.",
+              "type": "number",
+              "minimum": 0.02,
+              "maximum": 5
+            }
+          },
+          "required": [
+            "tiles",
+            "seconds"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "secondsWithoutAiming",
+        "tiles",
+        "tilesOfReach",
+        "secondsAfter",
+        "knockBack"
+      ],
+      "additionalProperties": false
+    },
+    "tunnel": {
+      "description": "The way below the ground. A mound shows where it is, and nothing can hit it there.",
+      "type": "object",
+      "properties": {
+        "secondsToDigIn": {
+          "description": "How long it takes to dig in.",
+          "type": "number",
+          "minimum": 0.1,
+          "maximum": 10
+        },
+        "leastSeconds": {
+          "description": "How long the mound moves at least.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 20
+        },
+        "mostSeconds": {
+          "description": "How long the mound follows her at most. Then it stops wherever it is.",
+          "type": "number",
+          "minimum": 0.1,
+          "maximum": 20
+        },
+        "stopsWithinTiles": {
+          "description": "How near to her the mound stops.",
+          "type": "number",
+          "minimum": 0.05,
+          "maximum": 10
+        }
+      },
+      "required": [
+        "secondsToDigIn",
+        "leastSeconds",
+        "mostSeconds",
+        "stopsWithinTiles"
+      ],
+      "additionalProperties": false
+    },
+    "burst": {
+      "description": "How it bursts up, out of the ground or out of a hole in which it was stuck.",
+      "type": "object",
+      "properties": {
+        "tiles": {
+          "description": "How far from its middle it hurts her.",
+          "type": "number",
+          "minimum": 0.1,
+          "maximum": 5
+        },
+        "seconds": {
+          "description": "How long that takes.",
+          "type": "number",
+          "minimum": 0.05,
+          "maximum": 5
+        },
+        "secondsAfter": {
+          "description": "How long it stands still afterward.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 20
+        },
+        "knockBack": {
+          "description": "How it pushes her away.",
+          "type": "object",
+          "properties": {
+            "tiles": {
+              "description": "How far, when nothing is in the way. Walls stop it.",
+              "type": "number",
+              "minimum": 0,
+              "maximum": 20
+            },
+            "seconds": {
+              "description": "How long it takes.",
+              "type": "number",
+              "minimum": 0.02,
+              "maximum": 5
+            }
+          },
+          "required": [
+            "tiles",
+            "seconds"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "tiles",
+        "seconds",
+        "secondsAfter",
+        "knockBack"
+      ],
+      "additionalProperties": false
+    },
+    "stuck": {
+      "description": "How it gets stuck while it charges. Only then can the shovel hurt it.",
+      "type": "object",
+      "properties": {
+        "holeCatchesWithinTiles": {
+          "description": "How near to the middle of a hole its own middle must come to fall in. More is easier.",
+          "type": "number",
+          "minimum": 0.3,
+          "maximum": 5
+        },
+        "tilesBefore": {
+          "description": "How far it must have run before anything catches it. Without this, it could get stuck again right where it came free.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10
+        },
+        "secondsInSoftGround": {
+          "description": "How long soft ground without a hole holds it. A hole holds it as long as the stage says.",
+          "type": "number",
+          "minimum": 0.8,
+          "maximum": 20
+        },
+        "secondsToBreakFree": {
+          "description": "How long it heaves itself out before it bursts up. She stands right beside it then, so this is longer than other warnings. Less is harder.",
+          "type": "number",
+          "minimum": 0.6,
+          "maximum": 10
+        }
+      },
+      "required": [
+        "holeCatchesWithinTiles",
+        "tilesBefore",
+        "secondsInSoftGround",
+        "secondsToBreakFree"
+      ],
+      "additionalProperties": false
+    },
+    "cloud": {
+      "description": "The stink clouds that it leaves where it digs in, in the stages with 'leavesClouds'.",
+      "type": "object",
+      "properties": {
+        "tiles": {
+          "description": "How far a cloud goes from its middle.",
+          "type": "number",
+          "minimum": 0.2,
+          "maximum": 5
+        },
+        "secondsToGrow": {
+          "description": "How long it grows before it can hurt her.",
+          "type": "number",
+          "minimum": 0.5,
+          "maximum": 10
+        },
+        "seconds": {
+          "description": "How long it then stays.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 30
+        },
+        "mostAtOnce": {
+          "description": "How many there are at most. The oldest one goes first.",
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10
+        },
+        "knockBack": {
+          "description": "How it pushes her away, so that she does not stay in it.",
+          "type": "object",
+          "properties": {
+            "tiles": {
+              "description": "How far, when nothing is in the way. Walls stop it.",
+              "type": "number",
+              "minimum": 0,
+              "maximum": 20
+            },
+            "seconds": {
+              "description": "How long it takes.",
+              "type": "number",
+              "minimum": 0.02,
+              "maximum": 5
+            }
+          },
+          "required": [
+            "tiles",
+            "seconds"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "tiles",
+        "secondsToGrow",
+        "seconds",
+        "mostAtOnce",
+        "knockBack"
+      ],
+      "additionalProperties": false
+    },
+    "secondsOfDefeat": {
+      "description": "How long it lies there at the end before it digs in and flees.",
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 10
+    },
+    "tilesPerSecondOfFlight": {
+      "description": "How fast it flees below the ground at the end, in tiles per second.",
+      "type": "number",
+      "minimum": 0.5,
+      "maximum": 50
+    },
+    "stages": {
+      "description": "The stages of the fight, one after the other. After the last one it is driven off.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "hits": {
+            "description": "How many blows end this stage.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          },
+          "attacks": {
+            "description": "Its attacks, one after the other and then from the first one again. One of them must be 'charge'.",
+            "type": "array",
+            "items": {
+              "enum": [
+                "charge",
+                "dig"
+              ]
+            }
+          },
+          "secondsBetweenAttacks": {
+            "description": "How long it walks around her between two attacks. She can dig meanwhile.",
+            "type": "number",
+            "minimum": 0.1,
+            "maximum": 20
+          },
+          "tilesPerSecondOfWalk": {
+            "description": "How fast it walks.",
+            "type": "number",
+            "minimum": 0.1,
+            "maximum": 20
+          },
+          "secondsOfChargeWarning": {
+            "description": "How long it warns before it charges. Less is harder.",
+            "type": "number",
+            "minimum": 0.6,
+            "maximum": 10
+          },
+          "tilesPerSecondOfCharge": {
+            "description": "How fast it charges. She runs 5 tiles in a second.",
+            "type": "number",
+            "minimum": 0.5,
+            "maximum": 30
+          },
+          "tilesPerSecondOfTunnel": {
+            "description": "How fast the mound follows her. Keep it below her own speed, so that she can get away.",
+            "type": "number",
+            "minimum": 0.5,
+            "maximum": 30
+          },
+          "secondsOfBurstWarning": {
+            "description": "How long the ground shakes before it bursts up. Less is harder.",
+            "type": "number",
+            "minimum": 0.5,
+            "maximum": 10
+          },
+          "secondsStuckInHole": {
+            "description": "How long a hole holds it. Less is harder.",
+            "type": "number",
+            "minimum": 0.8,
+            "maximum": 20
+          },
+          "leavesClouds": {
+            "description": "Whether it leaves a stink cloud where it digs in.",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "hits",
+          "attacks",
+          "secondsBetweenAttacks",
+          "tilesPerSecondOfWalk",
+          "secondsOfChargeWarning",
+          "tilesPerSecondOfCharge",
+          "tilesPerSecondOfTunnel",
+          "secondsOfBurstWarning",
+          "secondsStuckInHole",
+          "leavesClouds"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "formatVersion",
+    "box",
+    "noticesWithinTiles",
+    "secondsOfRoar",
+    "waitsAtTiles",
+    "charge",
+    "tunnel",
+    "burst",
+    "stuck",
+    "cloud",
+    "secondsOfDefeat",
+    "tilesPerSecondOfFlight",
+    "stages"
+  ],
+  "additionalProperties": false
+}

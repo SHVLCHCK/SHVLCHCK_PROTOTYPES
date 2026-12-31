@@ -1,0 +1,109 @@
+{
+  "$schema": "../schemas/look.schema.json",
+  "formatVersion": 2,
+  "skies": {
+    "fresh-morning": {
+      "top": "#3f86cc",
+      "horizon": "#d3e6ec",
+      "below": "#a9bf9c",
+      "horizonDegrees": 11,
+      "haze": { "start": 60, "half": 420, "most": 0.93 },
+      "light": {
+        "right": -0.75, "up": 1, "near": 0.5,
+        "color": "#fff3dc", "strength": 0.92,
+        "ambientColor": "#d3e2f3", "ambientStrength": 0.4,
+        "shadowDistance": 75
+      },
+      "clouds": { "count": 26, "height": 420, "distance": 2600, "width": 300, "top": "#ffffff", "bottom": "#cfdde6" }
+    },
+    "golden-afternoon": {
+      "top": "#5b8fc0",
+      "horizon": "#f3dcb8",
+      "below": "#b3a77f",
+      "horizonDegrees": 13,
+      "haze": { "start": 50, "half": 380, "most": 0.92 },
+      "light": {
+        "right": 1.1, "up": 0.85, "near": 0.35,
+        "color": "#ffdfa8", "strength": 0.98,
+        "ambientColor": "#d2d6e6", "ambientStrength": 0.4,
+        "shadowDistance": 75
+      },
+      "clouds": { "count": 22, "height": 460, "distance": 2800, "width": 360, "top": "#fff4e0", "bottom": "#e3c6a8" }
+    },
+    "market-day": {
+      "top": "#5a9bd6",
+      "horizon": "#e8e6dc",
+      "below": "#b9b39c",
+      "horizonDegrees": 12,
+      "haze": { "start": 50, "half": 340, "most": 0.92 },
+      "light": {
+        "right": 0.6, "up": 1, "near": 0.75,
+        "color": "#fff0d2", "strength": 0.92,
+        "ambientColor": "#dbe2ee", "ambientStrength": 0.46,
+        "shadowDistance": 70
+      },
+      "clouds": { "count": 30, "height": 430, "distance": 2600, "width": 280, "top": "#ffffff", "bottom": "#d6dde2" }
+    },
+    "plain": {
+      "top": "#8fa6bf",
+      "horizon": "#cbd3db",
+      "below": "#b9c3cf",
+      "horizonDegrees": 14,
+      "haze": { "start": 100, "half": 500, "most": 0.9 },
+      "light": {
+        "right": -0.5, "up": 1, "near": 0.35,
+        "color": "#fff8ec", "strength": 0.85,
+        "ambientColor": "#dde6f5", "ambientStrength": 0.32,
+        "shadowDistance": 60
+      },
+      "clouds": { "count": 0, "height": 400, "distance": 2000, "width": 200, "top": "#ffffff", "bottom": "#d0d8e0" }
+    }
+  },
+  "areaSky": "plain",
+  "backdrop": {
+    "distance": 3200,
+    "hillHeight": 34,
+    "hillSize": 210,
+    "mountainHeight": 420,
+    "mountainSize": 620,
+    "mountainDistance": 900,
+    "fields": [ "#86a85c", "#96b064", "#7a9c55", "#b5b26a", "#a8b86c", "#6f9150" ],
+    "mountains": "#6d8468"
+  },
+  "markings": {
+    "lines": "#ecebe4",
+    "lineWidth": 0.16,
+    "lineDistance": 0.28,
+    "dashPieces": 2,
+    "gapPieces": 3,
+    "wear": 0.1,
+    "repairs": 0.1,
+    "repairShade": 0.09,
+    "startLineLight": "#f4f4f2",
+    "startLineDark": "#26282c"
+  },
+  "fences": {
+    "hedge": { "bottom": "#4b6b39", "top": "#6c8f4c", "bumps": 0.9 },
+    "town-wall": { "bottom": "#a3977f", "top": "#c4b79c", "bumps": 0 }
+  },
+  "dust": {
+    "most": 700,
+    "perSecond": 45,
+    "smoke": "#e4e5e6",
+    "smokeSlip": 0.22,
+    "fullSpeed": 18,
+    "seconds": 0.9,
+    "size": 0.35,
+    "endSize": 2.4,
+    "rising": 0.7,
+    "speedShare": 0.25,
+    "strength": 0.75
+  },
+  "area": {
+    "lightGround": "#a3a6aa",
+    "darkGround": "#94979c",
+    "lightRoughGround": "#77736e",
+    "darkRoughGround": "#6a6661",
+    "walls": "#d3d5d8"
+  }
+}

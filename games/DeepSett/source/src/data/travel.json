@@ -1,0 +1,6 @@
+{
+  "$schema": "../schemas/travel.schema.json",
+  "formatVersion": 1,
+  "fade": { "color": "#0c0f12", "secondsToCover": 0.2, "secondsCovered": 0.1, "secondsToUncover": 0.25 },
+  "restsWithinTiles": 0.6
+}

@@ -1,0 +1,356 @@
+{
+  "version": 1,
+  "sampleRate": 22050,
+  "volume": 0.8,
+  "voices": [
+    {
+      "name": "heroine",
+      "engine": "babble",
+      "seed": 11,
+      "pitch": {
+        "hertz": 330,
+        "variance": 0.2,
+        "glide": 0.2
+      },
+      "timing": {
+        "syllable": 0.06,
+        "wordGap": 0.06,
+        "sentenceGap": 0.22
+      },
+      "tone": {
+        "waveform": "triangle",
+        "vowelStrength": 0.5,
+        "breath": 0.04,
+        "formantScale": 1,
+        "jitter": 0.008,
+        "volume": 0.3,
+        "consonantHiss": 1
+      },
+      "prosody": {
+        "declination": 0.2,
+        "accent": 0.12
+      },
+      "preview": "Mud again."
+    },
+    {
+      "name": "grandmother",
+      "engine": "babble",
+      "seed": 12,
+      "pitch": {
+        "hertz": 235,
+        "variance": 0.16,
+        "glide": 0.35
+      },
+      "timing": {
+        "syllable": 0.08,
+        "wordGap": 0.09,
+        "sentenceGap": 0.32
+      },
+      "tone": {
+        "waveform": "triangle",
+        "vowelStrength": 0.5,
+        "breath": 0.14,
+        "formantScale": 1,
+        "jitter": 0.008,
+        "volume": 0.3,
+        "consonantHiss": 1
+      },
+      "prosody": {
+        "declination": 0.2,
+        "accent": 0.12
+      },
+      "preview": "Sit down, child."
+    },
+    {
+      "name": "smith",
+      "engine": "babble",
+      "seed": 13,
+      "pitch": {
+        "hertz": 135,
+        "variance": 0.12,
+        "glide": 0.1
+      },
+      "timing": {
+        "syllable": 0.075,
+        "wordGap": 0.08,
+        "sentenceGap": 0.3
+      },
+      "tone": {
+        "waveform": "triangle",
+        "vowelStrength": 0.5,
+        "breath": 0.05,
+        "formantScale": 1,
+        "jitter": 0.008,
+        "volume": 0.38,
+        "consonantHiss": 1
+      },
+      "prosody": {
+        "declination": 0.2,
+        "accent": 0.12
+      },
+      "preview": "The ladder will hold."
+    },
+    {
+      "name": "beekeeper",
+      "engine": "babble",
+      "seed": 14,
+      "pitch": {
+        "hertz": 205,
+        "variance": 0.1,
+        "glide": 0.15
+      },
+      "timing": {
+        "syllable": 0.055,
+        "wordGap": 0.06,
+        "sentenceGap": 0.3
+      },
+      "tone": {
+        "waveform": "sine",
+        "vowelStrength": 0.5,
+        "breath": 0.06,
+        "formantScale": 1,
+        "jitter": 0.008,
+        "volume": 0.36,
+        "consonantHiss": 1
+      },
+      "prosody": {
+        "declination": 0.2,
+        "accent": 0.12
+      },
+      "preview": "One, two, three."
+    },
+    {
+      "name": "baker",
+      "engine": "babble",
+      "seed": 15,
+      "pitch": {
+        "hertz": 265,
+        "variance": 0.3,
+        "glide": 0.25
+      },
+      "timing": {
+        "syllable": 0.062,
+        "wordGap": 0.07,
+        "sentenceGap": 0.24
+      },
+      "tone": {
+        "waveform": "triangle",
+        "vowelStrength": 0.5,
+        "breath": 0.08,
+        "formantScale": 1,
+        "jitter": 0.008,
+        "volume": 0.32,
+        "consonantHiss": 1
+      },
+      "prosody": {
+        "declination": 0.2,
+        "accent": 0.12
+      },
+      "preview": "A talking pot!"
+    },
+    {
+      "name": "child",
+      "engine": "babble",
+      "seed": 16,
+      "pitch": {
+        "hertz": 470,
+        "variance": 0.32,
+        "glide": 0.3
+      },
+      "timing": {
+        "syllable": 0.05,
+        "wordGap": 0.05,
+        "sentenceGap": 0.18
+      },
+      "tone": {
+        "waveform": "triangle",
+        "vowelStrength": 0.5,
+        "breath": 0.05,
+        "formantScale": 1,
+        "jitter": 0.008,
+        "volume": 0.28,
+        "consonantHiss": 1
+      },
+      "prosody": {
+        "declination": 0.2,
+        "accent": 0.12
+      },
+      "preview": "Can I hold the jar?"
+    },
+    {
+      "name": "badger",
+      "engine": "formant",
+      "seed": 21,
+      "pitch": {
+        "hertz": 72,
+        "variance": 0.12,
+        "glide": 0.08
+      },
+      "timing": {
+        "syllable": 0.092,
+        "wordGap": 0.1,
+        "sentenceGap": 0.36
+      },
+      "tone": {
+        "waveform": "sawtooth",
+        "vowelStrength": 0.85,
+        "breath": 0.1,
+        "formantScale": 0.8,
+        "jitter": 0.014,
+        "volume": 0.8,
+        "consonantHiss": 1
+      },
+      "prosody": {
+        "declination": 0.22,
+        "accent": 0.18
+      },
+      "preview": "My mother dug it."
+    },
+    {
+      "name": "well digger",
+      "engine": "formant",
+      "seed": 22,
+      "pitch": {
+        "hertz": 104,
+        "variance": 0.1,
+        "glide": 0.05
+      },
+      "timing": {
+        "syllable": 0.086,
+        "wordGap": 0.1,
+        "sentenceGap": 0.35
+      },
+      "tone": {
+        "waveform": "sawtooth",
+        "vowelStrength": 0.85,
+        "breath": 0.12,
+        "formantScale": 0.96,
+        "jitter": 0.01,
+        "volume": 0.9,
+        "consonantHiss": 1
+      },
+      "prosody": {
+        "declination": 0.2,
+        "accent": 0.14
+      },
+      "preview": "If you can hear me, the water is gone again."
+    },
+    {
+      "name": "first beekeeper",
+      "engine": "formant",
+      "seed": 23,
+      "pitch": {
+        "hertz": 176,
+        "variance": 0.12,
+        "glide": 0.06
+      },
+      "timing": {
+        "syllable": 0.084,
+        "wordGap": 0.09,
+        "sentenceGap": 0.32
+      },
+      "tone": {
+        "waveform": "sawtooth",
+        "vowelStrength": 0.85,
+        "breath": 0.08,
+        "formantScale": 1.1,
+        "jitter": 0.008,
+        "volume": 1,
+        "consonantHiss": 1
+      },
+      "prosody": {
+        "declination": 0.18,
+        "accent": 0.15
+      },
+      "preview": "Honey for water."
+    },
+    {
+      "name": "child of long ago",
+      "engine": "formant",
+      "seed": 24,
+      "pitch": {
+        "hertz": 262,
+        "variance": 0.16,
+        "glide": 0.08
+      },
+      "timing": {
+        "syllable": 0.078,
+        "wordGap": 0.08,
+        "sentenceGap": 0.28
+      },
+      "tone": {
+        "waveform": "sawtooth",
+        "vowelStrength": 0.85,
+        "breath": 0.08,
+        "formantScale": 1.25,
+        "jitter": 0.008,
+        "volume": 1,
+        "consonantHiss": 1
+      },
+      "prosody": {
+        "declination": 0.12,
+        "accent": 0.18
+      },
+      "preview": "We went down where the water sings."
+    },
+    {
+      "name": "badger of long ago",
+      "engine": "formant",
+      "seed": 25,
+      "pitch": {
+        "hertz": 56,
+        "variance": 0.1,
+        "glide": 0.1
+      },
+      "timing": {
+        "syllable": 0.11,
+        "wordGap": 0.14,
+        "sentenceGap": 0.45
+      },
+      "tone": {
+        "waveform": "sawtooth",
+        "vowelStrength": 0.85,
+        "breath": 0.18,
+        "formantScale": 0.72,
+        "jitter": 0.022,
+        "volume": 0.85,
+        "consonantHiss": 1
+      },
+      "prosody": {
+        "declination": 0.24,
+        "accent": 0.14
+      },
+      "preview": "Small ones."
+    },
+    {
+      "name": "heroine in a jar",
+      "engine": "formant",
+      "seed": 26,
+      "pitch": {
+        "hertz": 196,
+        "variance": 0.14,
+        "glide": 0.05
+      },
+      "timing": {
+        "syllable": 0.082,
+        "wordGap": 0.085,
+        "sentenceGap": 0.3
+      },
+      "tone": {
+        "waveform": "sawtooth",
+        "vowelStrength": 0.85,
+        "breath": 0.06,
+        "formantScale": 1.12,
+        "jitter": 0.007,
+        "volume": 1,
+        "consonantHiss": 1
+      },
+      "prosody": {
+        "declination": 0.18,
+        "accent": 0.16
+      },
+      "preview": "Whoever digs here next, hello."
+    }
+  ],
+  "pronunciations": {}
+}

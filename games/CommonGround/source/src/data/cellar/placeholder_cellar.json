@@ -1,0 +1,78 @@
+{
+  "$schema": "../../schemas/cellar.schema.json",
+  "formatVersion": 1,
+  "walk": {
+    "box": { "tilesWide": 0.6, "tilesHigh": 0.4 },
+    "tilesPerSecond": 4,
+    "slowShare": 0.4,
+    "secondsToFullSpeed": 0.1,
+    "secondsToStop": 0.07,
+    "secondsToTurn": 0.05,
+    "cornerHelp": { "tilesAside": 0.35, "mostLean": 0.3 },
+    "leanToTurn": 1.2
+  },
+  "withinTiles": 0.6,
+  "opensWithinTiles": 1.6,
+  "wantedThing": "yellow-block",
+  "wantedCount": 3,
+  "numbers": {
+    "speed": { "start": 4, "least": 2, "most": 8 },
+    "light": { "start": 3, "least": 2, "most": 10 }
+  },
+  "worn": {
+    "small-lamp": [{ "number": "light", "add": 1.5 }],
+    "lamp": [{ "number": "light", "add": 5 }],
+    "boots": [{ "number": "speed", "times": 1.4 }]
+  },
+  "lying": { "store": ["yellow-block"], "find": ["boots", "lamp"], "end": [] },
+  "plan": {
+    "kinds": { "store": { "mayRepeat": true }, "find": { "mayRepeat": true }, "end": {} },
+    "ways": { "least": 1, "most": 2 },
+    "levels": [
+      {
+        "rows": [
+          { "places": 1, "kinds": { "store": 1 } },
+          { "places": 2, "kinds": { "find": 1 } },
+          { "places": 2, "kinds": { "store": 1 } },
+          { "places": 1, "kinds": { "store": 1 } },
+          { "places": 1, "kinds": { "end": 1 } }
+        ]
+      }
+    ]
+  },
+  "legend": {
+    "#": { "shape": "solid" },
+    ".": { "shape": "empty" },
+    "P": { "shape": "solid", "mark": "pillar" },
+    "=": { "shape": "solid", "mark": "way" },
+    "S": { "shape": "empty", "mark": "start" },
+    "t": { "shape": "empty", "mark": "thing" },
+    "C": { "shape": "solid", "mark": "chest" }
+  },
+  "rooms": {
+    "pillars": {
+      "kind": "store",
+      "rows": ["###=#####=###", "#...........#", "#..P..t..P..#", "#...........#", "#..P.....P..#", "#.....S.....#", "#############"]
+    },
+    "corner": {
+      "kind": "store",
+      "rows": ["##=####=#####", "#.......#####", "#.........t.#", "#...........#", "####........#", "####..S.....#", "#############"]
+    },
+    "narrow": {
+      "kind": "store",
+      "rows": ["####=###=####", "###.......###", "#...........#", "#t..#####...#", "#...........#", "###...S...###", "#############"]
+    },
+    "round-the-wall": {
+      "kind": "find",
+      "rows": ["###=#####=###", "#...........#", "#..#######..#", "#.....t.....#", "#..#######..#", "#.....S.....#", "#############"]
+    },
+    "hall": {
+      "kind": "find",
+      "rows": ["##=#######=##", "#...........#", "#.P.P...P.P.#", "#.....t.....#", "#.P.P...P.P.#", "#.....S.....#", "#############"]
+    },
+    "chest-room": {
+      "kind": "end",
+      "rows": ["#########=###", "#...........#", "#....C......#", "#...........#", "#..P.....P..#", "#.....S.....#", "#############"]
+    }
+  }
+}

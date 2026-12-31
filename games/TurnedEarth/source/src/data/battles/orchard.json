@@ -1,0 +1,41 @@
+{
+  "$schema": "../../schemas/battle.schema.json",
+  "formatVersion": 2,
+  "title": "The orchard",
+  "hidesAreas": false,
+  "goal": { "kind": "driveOffRaiders", "lastRound": 15, "protects": "heroine", "text": "Drive off all raiders. The Heroine must stay in. Danger shows what raiders can reach.", "wonText": "Under the grass, a huge mound moves away." },
+  "moundLeaves": { "fromLine": 9, "fromCharacter": 12, "toLine": 2, "toCharacter": 19, "seconds": 3 },
+  "legend": {
+    ".": { "ground": "grass" },
+    "=": { "ground": "road" },
+    ",": { "ground": "field" },
+    ":": { "ground": "rough" },
+    "~": { "ground": "water" },
+    "T": { "ground": "tree" },
+    "#": { "ground": "wall" },
+    "H": { "ground": "road", "piece": "heroine", "side": "villagers" },
+    "S": { "ground": "grass", "piece": "smith", "side": "villagers" },
+    "K": { "ground": "grass", "piece": "beekeeper", "side": "villagers" },
+    "r": { "ground": "grass", "piece": "rat", "side": "raiders" },
+    "a": { "ground": "grass", "piece": "rat", "side": "raiders", "levels": ["hard"] },
+    "t": { "ground": "grass", "piece": "toad", "side": "raiders", "levels": ["normal", "hard"] },
+    "b": { "ground": "grass", "piece": "boar", "side": "raiders" },
+    "p": { "ground": "road", "piece": "rat", "side": "raiders" }
+  },
+  "rows": [
+    "TTTTTTTTT..TTTTTTTTT",
+    "T..................T",
+    "T.T..T..T..T..T..b.T",
+    "T..........::......T",
+    "T.T..T..T..T..T....T",
+    "T..S...........#...T",
+    "===H====p===.....=t=",
+    "T..K....,,,,.......T",
+    "T.T..T..,,,,T..T...T",
+    "T................a.T",
+    "T.T..T..T..T..T..r.T",
+    "T...~~.......::....T",
+    "T...~~.............T",
+    "TTTTTTTTT..TTTTTTTTT"
+  ]
+}

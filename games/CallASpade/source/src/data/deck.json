@@ -1,0 +1,13 @@
+{
+  "$schema": "../schemas/deck.schema.json",
+  "formatVersion": 1,
+  "handSize": 4,
+  "highestNumber": 6,
+  "copies": 2,
+  "heaps": 3,
+  "heapDepth": 4,
+  "cakeHoney": 3,
+  "hammerDepth": 2,
+  "clawLeast": 1,
+  "clawMost": 6
+}

@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- The shapes of Roadworks, built by code from the sizes and colors in the game's data files. It is a part of the game. -->
+  <PropertyGroup>
+    <OutputType>Library</OutputType>
+    <RootNamespace>Shvlchck.Games.Roadworks.Art</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../../../../src/Shvlchck.Graphics/Shvlchck.Graphics.csproj" />
+    <InternalsVisibleTo Include="Roadworks" />
+    <InternalsVisibleTo Include="Shvlchck.Roadworks.Tests" />
+  </ItemGroup>
+
+</Project>

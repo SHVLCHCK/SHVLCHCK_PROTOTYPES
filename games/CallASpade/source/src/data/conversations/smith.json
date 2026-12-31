@@ -1,0 +1,32 @@
+{
+  "$schema": "../../../../../../schemas/conversation.schema.json",
+  "formatVersion": 1,
+  "beginnings": [
+    { "needs": ["won"], "goTo": "won" },
+    { "needs": ["lost"], "goTo": "lost" },
+    { "goTo": "before" }
+  ],
+  "parts": {
+    "before": {
+      "lines": [
+        { "who": "Smith", "says": "No talking while I hit." },
+        { "who": "Smith", "says": "Four holes, one blow. Watch every hole, not only the one you like." }
+      ],
+      "goTo": "end"
+    },
+    "won": {
+      "lines": [
+        { "who": "Smith", "says": "Hm. Good arm. Good head." },
+        { "who": "Smith", "says": "That is more than most." }
+      ],
+      "goTo": "end"
+    },
+    "lost": {
+      "lines": [
+        { "who": "Smith", "says": "Too deep, too early." },
+        { "who": "Smith", "says": "Again." }
+      ],
+      "goTo": "end"
+    }
+  }
+}

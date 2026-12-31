@@ -1,0 +1,210 @@
+{
+  "$schema": "../schemas/scenery.schema.json",
+  "formatVersion": 1,
+  "thingsPicture": "art/things.png",
+  "jarsPicture": "art/jars.png",
+  "pictures": {
+    "village": {
+      "layers": [
+        { "picture": "art/places/village-sky.png", "speed": 0.05, "isInFront": false },
+        { "picture": "art/places/village-hills.png", "speed": 0.25, "isInFront": false },
+        { "picture": "art/places/village-houses.png", "speed": 0.6, "isInFront": false },
+        { "picture": "art/places/village-square.png", "speed": 0.9, "isInFront": false },
+        { "picture": "art/places/village-branch.png", "speed": 1, "isInFront": true }
+      ]
+    },
+    "well": {
+      "layers": [
+        { "picture": "art/places/well-wall.png", "speed": 0.92, "isInFront": false },
+        { "picture": "art/places/well-earth.png", "speed": 1, "isInFront": true }
+      ]
+    },
+    "room": {
+      "layers": [
+        { "picture": "art/places/room-outside.png", "speed": 0.45, "isInFront": false },
+        { "picture": "art/places/room-wall.png", "speed": 0.92, "isInFront": false }
+      ]
+    },
+    "den": {
+      "layers": [
+        { "picture": "art/places/den-outside.png", "speed": 0.45, "isInFront": false },
+        { "picture": "art/places/den-wall.png", "speed": 0.92, "isInFront": false },
+        { "picture": "art/places/den-roots.png", "speed": 1, "isInFront": true }
+      ]
+    }
+  },
+  "things": {
+    "moon": {
+      "picture": "village", "layer": 0, "x": -112, "y": 276,
+      "width": 36, "height": 36, "secondsPerFrame": 0.2,
+      "frames": [{ "x": 725, "y": 1069 }]
+    },
+    "stars": {
+      "picture": "village", "layer": 0, "x": 0, "y": 215,
+      "width": 640, "height": 320, "secondsPerFrame": 0.2,
+      "frames": [{ "x": 0, "y": 0 }]
+    },
+    "lit window left": {
+      "picture": "village", "layer": 2, "x": -276, "y": 207,
+      "width": 12, "height": 17, "secondsPerFrame": 0.2,
+      "frames": [{ "x": 786, "y": 1126 }]
+    },
+    "lit window right": {
+      "picture": "village", "layer": 2, "x": 233, "y": 201,
+      "width": 12, "height": 17, "secondsPerFrame": 0.2,
+      "frames": [{ "x": 799, "y": 1126 }]
+    },
+    "lit window far": {
+      "picture": "village", "layer": 2, "x": 77, "y": 195,
+      "width": 12, "height": 17, "secondsPerFrame": 0.2,
+      "frames": [{ "x": 812, "y": 1126 }]
+    },
+    "a little water": {
+      "picture": "village", "layer": 3, "x": 0, "y": 155,
+      "width": 128, "height": 36, "secondsPerFrame": 0.45,
+      "frames": [{ "x": 762, "y": 1069 }, { "x": 891, "y": 1069 }, { "x": 0, "y": 1126 }]
+    },
+    "much water": {
+      "picture": "village", "layer": 3, "x": 0, "y": 155,
+      "width": 128, "height": 36, "secondsPerFrame": 0.35,
+      "frames": [{ "x": 129, "y": 1126 }, { "x": 258, "y": 1126 }, { "x": 387, "y": 1126 }]
+    },
+    "well digger in the wall": {
+      "picture": "well", "layer": 0, "x": 34, "y": 1286,
+      "width": 64, "height": 56, "secondsPerFrame": 0.2,
+      "frames": [{ "x": 948, "y": 910 }]
+    },
+    "first beekeeper in the wall": {
+      "picture": "well", "layer": 0, "x": 34, "y": 1046,
+      "width": 64, "height": 56, "secondsPerFrame": 0.2,
+      "frames": [{ "x": 0, "y": 1069 }]
+    },
+    "child of long ago in the wall": {
+      "picture": "well", "layer": 0, "x": 34, "y": 806,
+      "width": 64, "height": 56, "secondsPerFrame": 0.2,
+      "frames": [{ "x": 65, "y": 1069 }]
+    },
+    "badger of long ago in the wall": {
+      "picture": "well", "layer": 0, "x": 34, "y": 546,
+      "width": 64, "height": 56, "secondsPerFrame": 0.2,
+      "frames": [{ "x": 130, "y": 1069 }]
+    },
+    "heroine in a jar in the wall": {
+      "picture": "well", "layer": 0, "x": 34, "y": 1486,
+      "width": 64, "height": 56, "secondsPerFrame": 0.2,
+      "frames": [{ "x": 195, "y": 1069 }]
+    },
+    "hole in the wall": {
+      "picture": "well", "layer": 0, "x": 34, "y": 1282,
+      "width": 68, "height": 60, "secondsPerFrame": 0.2,
+      "frames": [{ "x": 879, "y": 910 }]
+    },
+    "lantern": {
+      "picture": "well", "layer": 0, "x": -238, "y": 0,
+      "width": 26, "height": 46, "secondsPerFrame": 0.2,
+      "frames": [{ "x": 698, "y": 1069 }]
+    },
+    "gap beside the stone": {
+      "picture": "well", "layer": 0, "x": -80, "y": 196,
+      "width": 40, "height": 84, "secondsPerFrame": 0.2,
+      "frames": [{ "x": 721, "y": 910 }]
+    },
+    "great stone": {
+      "picture": "well", "layer": 0, "x": 0, "y": 96,
+      "width": 280, "height": 170, "secondsPerFrame": 0.2,
+      "frames": [{ "x": 321, "y": 321 }]
+    },
+    "water in the shaft": {
+      "picture": "well", "layer": 0, "x": 0, "y": 0,
+      "width": 720, "height": 158, "secondsPerFrame": 0.4,
+      "frames": [{ "x": 0, "y": 592 }, { "x": 0, "y": 751 }, { "x": 0, "y": 910 }]
+    },
+    "moon in the window": {
+      "picture": "room", "layer": 0, "x": 4, "y": 272,
+      "width": 24, "height": 24, "secondsPerFrame": 0.2,
+      "frames": [{ "x": 761, "y": 1126 }]
+    },
+    "snow on the hills": {
+      "picture": "room", "layer": 0, "x": 0, "y": 0,
+      "width": 320, "height": 270, "secondsPerFrame": 0.2,
+      "frames": [{ "x": 641, "y": 0 }]
+    },
+    "fire": {
+      "picture": "room", "layer": 1, "x": -248, "y": 124,
+      "width": 72, "height": 54, "secondsPerFrame": 0.13,
+      "frames": [{ "x": 260, "y": 1069 }, { "x": 333, "y": 1069 }, { "x": 406, "y": 1069 }, { "x": 479, "y": 1069 }, { "x": 552, "y": 1069 }, { "x": 625, "y": 1069 }]
+    },
+    "candle flame": {
+      "picture": "room", "layer": 1, "x": -184, "y": 243,
+      "width": 8, "height": 13, "secondsPerFrame": 0.21,
+      "frames": [{ "x": 825, "y": 1126 }, { "x": 834, "y": 1126 }, { "x": 843, "y": 1126 }]
+    },
+    "honey on the sill": {
+      "picture": "room", "layer": 1, "x": -82, "y": 208,
+      "width": 26, "height": 34, "secondsPerFrame": 0.2,
+      "frames": [{ "x": 516, "y": 1126 }]
+    },
+    "snow on the sill": {
+      "picture": "room", "layer": 1, "x": -20, "y": 208,
+      "width": 116, "height": 72, "secondsPerFrame": 0.2,
+      "frames": [{ "x": 762, "y": 910 }]
+    },
+    "snow behind the door": {
+      "picture": "den", "layer": 0, "x": 0, "y": 0,
+      "width": 320, "height": 270, "secondsPerFrame": 0.2,
+      "frames": [{ "x": 0, "y": 321 }]
+    },
+    "snow at the door": {
+      "picture": "den", "layer": 1, "x": 4, "y": 174,
+      "width": 92, "height": 26, "secondsPerFrame": 0.2,
+      "frames": [{ "x": 668, "y": 1126 }]
+    },
+    "den candle flame": {
+      "picture": "den", "layer": 1, "x": 88, "y": 308,
+      "width": 8, "height": 13, "secondsPerFrame": 0.23,
+      "frames": [{ "x": 852, "y": 1126 }, { "x": 861, "y": 1126 }, { "x": 870, "y": 1126 }]
+    },
+    "mushrooms": {
+      "picture": "den", "layer": 1, "x": 292, "y": 262,
+      "width": 44, "height": 34, "secondsPerFrame": 0.2,
+      "frames": [{ "x": 543, "y": 1126 }]
+    },
+    "two halves on the shelf": {
+      "picture": "den", "layer": 1, "x": -76, "y": 285,
+      "width": 52, "height": 30, "secondsPerFrame": 0.2,
+      "frames": [{ "x": 615, "y": 1126 }]
+    },
+    "full jar on the shelf": {
+      "picture": "den", "layer": 1, "x": -76, "y": 285,
+      "width": 26, "height": 34, "secondsPerFrame": 0.2,
+      "frames": [{ "x": 588, "y": 1126 }]
+    }
+  },
+  "jars": {
+    "well digger": {
+      "width": 168, "height": 244, "openingY": 204,
+      "body": { "x": 0, "y": 514 }, "seal": { "x": 169, "y": 514 }, "glow": { "x": 338, "y": 514 },
+      "leftHalf": { "x": 507, "y": 514 }, "rightHalf": { "x": 676, "y": 514 }
+    },
+    "first beekeeper": {
+      "width": 184, "height": 260, "openingY": 220,
+      "body": { "x": 0, "y": 0 }, "seal": { "x": 185, "y": 0 }, "glow": { "x": 370, "y": 0 },
+      "leftHalf": { "x": 555, "y": 0 }, "rightHalf": { "x": 740, "y": 0 }
+    },
+    "child of long ago": {
+      "width": 128, "height": 204, "openingY": 164,
+      "body": { "x": 596, "y": 759 }, "seal": { "x": 725, "y": 759 }, "glow": { "x": 854, "y": 759 },
+      "leftHalf": { "x": 0, "y": 982 }, "rightHalf": { "x": 129, "y": 982 }
+    },
+    "badger of long ago": {
+      "width": 200, "height": 252, "openingY": 212,
+      "body": { "x": 0, "y": 261 }, "seal": { "x": 201, "y": 261 }, "glow": { "x": 402, "y": 261 },
+      "leftHalf": { "x": 603, "y": 261 }, "rightHalf": { "x": 804, "y": 261 }
+    },
+    "heroine in a jar": {
+      "width": 148, "height": 222, "openingY": 182,
+      "body": { "x": 845, "y": 514 }, "seal": { "x": 0, "y": 759 }, "glow": { "x": 149, "y": 759 },
+      "leftHalf": { "x": 298, "y": 759 }, "rightHalf": { "x": 447, "y": 759 }
+    }
+  }
+}

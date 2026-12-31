@@ -1,0 +1,215 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "drivers",
+  "description": "The computer drivers. This file makes a race easier or harder.",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "description": "The path from this file to its schema. The check command and code editors use it.",
+      "type": "string"
+    },
+    "formatVersion": {
+      "description": "The version of this file format. It changes only when older files stop working.",
+      "const": 2
+    },
+    "drivers": {
+      "description": "The drivers of a race besides the player, from the front of the start to the back.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "description": "The name in the result list.",
+            "type": "string"
+          },
+          "color": {
+            "description": "The color of the car, as the 'id' of a color in car-colors.json. When the player takes it, the driver gets another one.",
+            "type": "string"
+          },
+          "cornering": {
+            "description": "How fast it dares to drive through corners: the push to the side in meters per second and second, on a road with the friction 1. More is faster. The tires of the car hold up to about 14.",
+            "type": "number",
+            "minimum": 0.5,
+            "maximum": 20
+          },
+          "braking": {
+            "description": "How strongly it plans to brake before a corner, in meters per second and second. With more, it brakes later. The car can do about 12.",
+            "type": "number",
+            "minimum": 0.5,
+            "maximum": 20
+          },
+          "topSpeed": {
+            "description": "Its highest speed on a straight road, in meters per second.",
+            "type": "number",
+            "minimum": 3,
+            "maximum": 100
+          },
+          "side": {
+            "description": "How far beside the middle of the road it likes to drive, in meters. Below 0, it is on the left.",
+            "type": "number",
+            "minimum": -10,
+            "maximum": 10
+          },
+          "variation": {
+            "description": "How much its speed changes from lap to lap, as a part of the speed. With 0.02, a lap is up to 2 percent faster or slower.",
+            "type": "number",
+            "minimum": 0,
+            "maximum": 0.5
+          },
+          "startDelay": {
+            "description": "How many seconds it needs at the start before it drives off.",
+            "type": "number",
+            "minimum": 0,
+            "maximum": 10
+          }
+        },
+        "required": [
+          "name",
+          "color",
+          "cornering",
+          "braking",
+          "topSpeed",
+          "side",
+          "variation",
+          "startDelay"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "habits": {
+      "description": "What all of them do in the same way.",
+      "type": "object",
+      "properties": {
+        "lookAhead": {
+          "description": "How far ahead on the road the place is that it steers toward, in meters, when the car stands still. With less, it follows the road more exactly but wobbles.",
+          "type": "number",
+          "minimum": 1,
+          "maximum": 50
+        },
+        "lookAheadSeconds": {
+          "description": "How many seconds of driving are added to that distance.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 5
+        },
+        "steeringStrength": {
+          "description": "How far it turns the steering wheel toward that place. More turns faster.",
+          "type": "number",
+          "minimum": 0.1,
+          "maximum": 20
+        },
+        "roadMargin": {
+          "description": "How far it stays away from the edge of the road, in meters from the middle of the car.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10
+        },
+        "sideGap": {
+          "description": "How far beside another car it drives past, in meters from middle to middle.",
+          "type": "number",
+          "minimum": 1,
+          "maximum": 10
+        },
+        "followGap": {
+          "description": "How far behind another car it stays when there is no room to pass, in meters from middle to middle.",
+          "type": "number",
+          "minimum": 3,
+          "maximum": 50
+        },
+        "avoidSeconds": {
+          "description": "How many seconds before it would reach a slower car it begins to look for a way around.",
+          "type": "number",
+          "minimum": 0.1,
+          "maximum": 20
+        },
+        "sideSpeed": {
+          "description": "How fast it changes from one side of the road to the other, in meters per second.",
+          "type": "number",
+          "minimum": 0.1,
+          "maximum": 20
+        },
+        "stuckSeconds": {
+          "description": "After this many seconds of standing at an obstacle it drives backward.",
+          "type": "number",
+          "minimum": 0.1,
+          "maximum": 20
+        },
+        "backSeconds": {
+          "description": "How many seconds it then drives backward.",
+          "type": "number",
+          "minimum": 0.1,
+          "maximum": 20
+        },
+        "giveUpSeconds": {
+          "description": "After this many seconds without getting ahead on the road, its car is put back, as the player can do it.",
+          "type": "number",
+          "minimum": 1,
+          "maximum": 120
+        },
+        "speedAfterFinish": {
+          "description": "How fast the cars drive on after the finish, as a part of their speed.",
+          "type": "number",
+          "minimum": 0.1,
+          "maximum": 1
+        }
+      },
+      "required": [
+        "lookAhead",
+        "lookAheadSeconds",
+        "steeringStrength",
+        "roadMargin",
+        "sideGap",
+        "followGap",
+        "avoidSeconds",
+        "sideSpeed",
+        "stuckSeconds",
+        "backSeconds",
+        "giveUpSeconds",
+        "speedAfterFinish"
+      ],
+      "additionalProperties": false
+    },
+    "catchUp": {
+      "description": "Lets them wait for a player who is behind, and try harder when the player is ahead.",
+      "type": "object",
+      "properties": {
+        "isOn": {
+          "description": "Whether it is on.",
+          "type": "boolean"
+        },
+        "fullDistance": {
+          "description": "At this distance to the player, in meters, it works fully. Closer, it works less.",
+          "type": "number",
+          "minimum": 1,
+          "maximum": 10000
+        },
+        "slower": {
+          "description": "How much slower the drivers ahead of the player get at most, as a part of their speed.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 0.5
+        },
+        "faster": {
+          "description": "How much faster the drivers behind the player get at most, as a part of their speed.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 0.5
+        }
+      },
+      "required": [
+        "isOn",
+        "fullDistance",
+        "slower",
+        "faster"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "formatVersion",
+    "drivers",
+    "habits",
+    "catchUp"
+  ],
+  "additionalProperties": false
+}

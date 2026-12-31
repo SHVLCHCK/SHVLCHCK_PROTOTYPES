@@ -1,0 +1,37 @@
+{
+  "$schema": "../../schemas/battle.schema.json",
+  "formatVersion": 2,
+  "title": "Test map",
+  "hidesAreas": false,
+  "legend": {
+    ".": { "ground": "grass" },
+    "=": { "ground": "road" },
+    ",": { "ground": "field" },
+    ":": { "ground": "rough" },
+    "_": { "ground": "floor" },
+    "~": { "ground": "water" },
+    "#": { "ground": "wall" },
+    "T": { "ground": "tree" },
+    "H": { "ground": "road", "piece": "heroine", "side": "villagers" },
+    "S": { "ground": "grass", "piece": "smith", "side": "villagers" },
+    "r": { "ground": "grass", "piece": "rat", "side": "raiders" },
+    "b": { "ground": "road", "piece": "boar", "side": "raiders" }
+  },
+  "rows": [
+    "TTTTTTTT....TT....TTTTTT",
+    "T......T............::.T",
+    "T.####......,,,,.....::T",
+    "T.#__#..T...,,,,......:T",
+    "T.#__#......,,,,...T...T",
+    "T.##_#...=========......",
+    "T...=....=..r...=..::..T",
+    "====H======.....==b=====",
+    "T..S.......,,,......::.T",
+    "T..........,,,..~~.....T",
+    "T..T.......,,,.~~~~....T",
+    "T.....::.......~~~~..T.T",
+    "T....::::...T...~~.....T",
+    "T.....::...............T",
+    "TTTTT....TTTTTT....TTTTT"
+  ]
+}

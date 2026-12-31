@@ -1,0 +1,21 @@
+{
+  "$schema": "../schemas/placeholders.schema.json",
+  "formatVersion": 1,
+  "colors": {
+    "x": "#20242c", "g": "#5a6478", "G": "#636e84", "w": "#6c7890", "W": "#76839c", "t": "#454e60",
+    "y": "#ffd257", "Y": "#ffe9a8", "b": "#7a5c44", "r": "#c4504a", "R": "#dc7a72", "i": "#8c97ab"
+  },
+  "pictures": {
+    "placeholder_ground.png": { "pixelsPerCell": 8, "rows": [
+      "xxxxxxxxxxxxxxxx", "xgggggggxGGGGGGG", "xgggggggxGGGGGGG", "xgggggggxGGGGGGG", "xgggggggxGGGGGGG", "xgggggggxGGGGGGG", "xgggggggxGGGGGGG", "xgggggggxGGGGGGG",
+      "xxxxxxxxxxxxxxxx", "xGGGGGGGxggggggg", "xGGGGGGGxggggggg", "xGGGGGGGxggggggg", "xGGGGGGGxggggggg", "xGGGGGGGxggggggg", "xGGGGGGGxggggggg", "xGGGGGGGxggggggg"] },
+    "placeholder_wall.png": { "pixelsPerCell": 8, "rows": [
+      "xxxxxxxxxxxxxxxx", "xwwwwwwwxWWWWWWW", "xwwwwwwwxWWWWWWW", "xwwwwwwwxWWWWWWW", "xxxxxxxxxxxxxxxx", "WWWWxwwwwwwwxWWW", "WWWWxwwwwwwwxWWW", "WWWWxwwwwwwwxWWW",
+      "xxxxxxxxxxxxxxxx", "xWWWWWWWxwwwwwww", "xWWWWWWWxwwwwwww", "xWWWWWWWxwwwwwww", "xxxxxxxxxxxxxxxx", "wwwwxWWWWWWWxwww", "wwwwxWWWWWWWxwww", "wwwwxWWWWWWWxwww"] },
+    "placeholder_wall-top.png": { "pixelsPerCell": 32, "rows": ["tt", "tt"] },
+    "placeholder_yellow-block.png": { "pixelsPerCell": 8, "rows": ["xxxxxxxx", "xYYYYYYx", "xYYYYYYx", "xyyyyyyx", "xyyyyyyx", "xyyyyyyx", "xyyyyyyx", "xxxxxxxx"] },
+    "placeholder_small-lamp.png": { "pixelsPerCell": 8, "rows": ["........", "...xx...", "..xiix..", "..xYYx..", "..xYYx..", "..xYYx..", "..xiix..", "..xxxx.."] },
+    "placeholder_lamp.png": { "pixelsPerCell": 8, "rows": ["..xxxx..", ".xiiiix.", ".xYYYYx.", ".xYYYYx.", ".xYYYYx.", ".xYYYYx.", ".xiiiix.", ".xxxxxx."] },
+    "placeholder_boots.png": { "pixelsPerCell": 8, "rows": ["........", ".xxx.xxx", ".xRx.xRx", ".xrx.xrx", ".xrx.xrx", "xxrxxxrx", "xrrxxrrx", "xxxxxxxx"] }
+  }
+}

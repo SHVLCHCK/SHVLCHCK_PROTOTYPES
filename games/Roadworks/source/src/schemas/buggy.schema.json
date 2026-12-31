@@ -1,0 +1,644 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "buggy",
+  "description": "What the cars and their drivers look like. Nothing here changes how they drive. One unit is one meter.",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "description": "The path from this file to its schema. The check command and code editors use it.",
+      "type": "string"
+    },
+    "formatVersion": {
+      "description": "The version of this file format. It changes only when older files stop working.",
+      "const": 1
+    },
+    "sizes": {
+      "description": "The sizes of the car. The colors of the paint are in race.json and drivers.json.",
+      "type": "object",
+      "properties": {
+        "nose": {
+          "description": "The painted nose, from the front to the back. Between two slices it is straight. Keep it close to the bars in car.json, because those are what the car touches with.",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "back": {
+                "description": "Where it is. Below 0, it is in front of the middle.",
+                "type": "number",
+                "minimum": -3,
+                "maximum": 3
+              },
+              "width": {
+                "description": "How wide it is.",
+                "type": "number",
+                "minimum": 0.02,
+                "maximum": 3
+              },
+              "bottom": {
+                "description": "The height of its lower side.",
+                "type": "number",
+                "minimum": -2,
+                "maximum": 2
+              },
+              "top": {
+                "description": "The height of its upper side.",
+                "type": "number",
+                "minimum": -2,
+                "maximum": 2
+              }
+            },
+            "required": [
+              "back",
+              "width",
+              "bottom",
+              "top"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "tail": {
+          "description": "The painted tail below the engine, from the front to the back.",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "back": {
+                "description": "Where it is. Below 0, it is in front of the middle.",
+                "type": "number",
+                "minimum": -3,
+                "maximum": 3
+              },
+              "width": {
+                "description": "How wide it is.",
+                "type": "number",
+                "minimum": 0.02,
+                "maximum": 3
+              },
+              "bottom": {
+                "description": "The height of its lower side.",
+                "type": "number",
+                "minimum": -2,
+                "maximum": 2
+              },
+              "top": {
+                "description": "The height of its upper side.",
+                "type": "number",
+                "minimum": -2,
+                "maximum": 2
+              }
+            },
+            "required": [
+              "back",
+              "width",
+              "bottom",
+              "top"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "cockpitWidth": {
+          "description": "How wide the space for the driver is.",
+          "type": "number",
+          "minimum": 0.4,
+          "maximum": 2
+        },
+        "cockpitFront": {
+          "description": "Where the space for the driver begins. Below 0, it is in front of the middle.",
+          "type": "number",
+          "minimum": -3,
+          "maximum": 3
+        },
+        "cockpitBack": {
+          "description": "Where the space for the driver ends.",
+          "type": "number",
+          "minimum": -3,
+          "maximum": 3
+        },
+        "floor": {
+          "description": "How high its floor is.",
+          "type": "number",
+          "minimum": -2,
+          "maximum": 2
+        },
+        "sides": {
+          "description": "How high the painted sides beside the driver are.",
+          "type": "number",
+          "minimum": -2,
+          "maximum": 2
+        },
+        "cageTop": {
+          "description": "How high the bars over the driver are.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 3
+        },
+        "cageWidth": {
+          "description": "How wide these bars are at the top.",
+          "type": "number",
+          "minimum": 0.2,
+          "maximum": 3
+        },
+        "barThickness": {
+          "description": "How thick the bars are.",
+          "type": "number",
+          "minimum": 0.01,
+          "maximum": 0.2
+        },
+        "fenderGap": {
+          "description": "How far the fenders are from the wheels.",
+          "type": "number",
+          "minimum": 0.01,
+          "maximum": 0.5
+        },
+        "fenderWidth": {
+          "description": "How wide the fenders are.",
+          "type": "number",
+          "minimum": 0.05,
+          "maximum": 1
+        },
+        "steeringWheelRadius": {
+          "description": "The steering wheel's radius.",
+          "type": "number",
+          "minimum": 0.05,
+          "maximum": 0.5
+        },
+        "steeringWheelDegrees": {
+          "description": "How far the steering wheel turns to each side, in degrees.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 360
+        }
+      },
+      "required": [
+        "nose",
+        "tail",
+        "cockpitWidth",
+        "cockpitFront",
+        "cockpitBack",
+        "floor",
+        "sides",
+        "cageTop",
+        "cageWidth",
+        "barThickness",
+        "fenderGap",
+        "fenderWidth",
+        "steeringWheelRadius",
+        "steeringWheelDegrees"
+      ],
+      "additionalProperties": false
+    },
+    "colors": {
+      "description": "The colors of everything that is not painted.",
+      "type": "object",
+      "properties": {
+        "bars": {
+          "description": "The bars around the driver, and the bumpers.",
+          "type": "string",
+          "pattern": "^#([0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+          "patternErrorMessage": "a color such as \"#2b2b2b\", or \"#2b2b2b80\" for one that is half see-through",
+          "format": "color-hex"
+        },
+        "inside": {
+          "description": "The floor and everything below the paint.",
+          "type": "string",
+          "pattern": "^#([0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+          "patternErrorMessage": "a color such as \"#2b2b2b\", or \"#2b2b2b80\" for one that is half see-through",
+          "format": "color-hex"
+        },
+        "seat": {
+          "description": "The seat.",
+          "type": "string",
+          "pattern": "^#([0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+          "patternErrorMessage": "a color such as \"#2b2b2b\", or \"#2b2b2b80\" for one that is half see-through",
+          "format": "color-hex"
+        },
+        "steeringWheel": {
+          "description": "The steering wheel.",
+          "type": "string",
+          "pattern": "^#([0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+          "patternErrorMessage": "a color such as \"#2b2b2b\", or \"#2b2b2b80\" for one that is half see-through",
+          "format": "color-hex"
+        },
+        "engine": {
+          "description": "The engine.",
+          "type": "string",
+          "pattern": "^#([0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+          "patternErrorMessage": "a color such as \"#2b2b2b\", or \"#2b2b2b80\" for one that is half see-through",
+          "format": "color-hex"
+        },
+        "metal": {
+          "description": "The exhaust pipes and other bright metal.",
+          "type": "string",
+          "pattern": "^#([0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+          "patternErrorMessage": "a color such as \"#2b2b2b\", or \"#2b2b2b80\" for one that is half see-through",
+          "format": "color-hex"
+        },
+        "stripe": {
+          "description": "The stripe over the nose.",
+          "type": "string",
+          "pattern": "^#([0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+          "patternErrorMessage": "a color such as \"#2b2b2b\", or \"#2b2b2b80\" for one that is half see-through",
+          "format": "color-hex"
+        },
+        "headlights": {
+          "description": "The lamps at the front.",
+          "type": "string",
+          "pattern": "^#([0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+          "patternErrorMessage": "a color such as \"#2b2b2b\", or \"#2b2b2b80\" for one that is half see-through",
+          "format": "color-hex"
+        },
+        "tailLights": {
+          "description": "The lamps at the back.",
+          "type": "string",
+          "pattern": "^#([0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+          "patternErrorMessage": "a color such as \"#2b2b2b\", or \"#2b2b2b80\" for one that is half see-through",
+          "format": "color-hex"
+        }
+      },
+      "required": [
+        "bars",
+        "inside",
+        "seat",
+        "steeringWheel",
+        "engine",
+        "metal",
+        "stripe",
+        "headlights",
+        "tailLights"
+      ],
+      "additionalProperties": false
+    },
+    "wheels": {
+      "description": "The wheels.",
+      "type": "object",
+      "properties": {
+        "width": {
+          "description": "How wide a wheel is.",
+          "type": "number",
+          "minimum": 0.05,
+          "maximum": 1
+        },
+        "sides": {
+          "description": "How round a wheel is: the number of sides around it.",
+          "type": "integer",
+          "minimum": 6,
+          "maximum": 64
+        },
+        "treadBlocks": {
+          "description": "How many blocks the tread has around the wheel. They make the rolling visible.",
+          "type": "integer",
+          "minimum": 4,
+          "maximum": 48
+        },
+        "treadHeight": {
+          "description": "How high the blocks are.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 0.2
+        },
+        "spokes": {
+          "description": "How many spokes a wheel has.",
+          "type": "integer",
+          "minimum": 3,
+          "maximum": 12
+        },
+        "tire": {
+          "description": "The color of the tires.",
+          "type": "string",
+          "pattern": "^#([0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+          "patternErrorMessage": "a color such as \"#2b2b2b\", or \"#2b2b2b80\" for one that is half see-through",
+          "format": "color-hex"
+        },
+        "tread": {
+          "description": "The color of the blocks of the tread.",
+          "type": "string",
+          "pattern": "^#([0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+          "patternErrorMessage": "a color such as \"#2b2b2b\", or \"#2b2b2b80\" for one that is half see-through",
+          "format": "color-hex"
+        },
+        "rim": {
+          "description": "The color of the rim behind the spokes.",
+          "type": "string",
+          "pattern": "^#([0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+          "patternErrorMessage": "a color such as \"#2b2b2b\", or \"#2b2b2b80\" for one that is half see-through",
+          "format": "color-hex"
+        },
+        "spoke": {
+          "description": "The color of the spokes.",
+          "type": "string",
+          "pattern": "^#([0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+          "patternErrorMessage": "a color such as \"#2b2b2b\", or \"#2b2b2b80\" for one that is half see-through",
+          "format": "color-hex"
+        }
+      },
+      "required": [
+        "width",
+        "sides",
+        "treadBlocks",
+        "treadHeight",
+        "spokes",
+        "tire",
+        "tread",
+        "rim",
+        "spoke"
+      ],
+      "additionalProperties": false
+    },
+    "hero": {
+      "description": "The driver of the player's car.",
+      "type": "object",
+      "properties": {
+        "size": {
+          "description": "How much larger the driver is than usual. 1 changes nothing.",
+          "type": "number",
+          "minimum": 0.5,
+          "maximum": 1.5
+        },
+        "shirt": {
+          "description": "The shirt.",
+          "type": "string",
+          "pattern": "^#([0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+          "patternErrorMessage": "a color such as \"#2b2b2b\", or \"#2b2b2b80\" for one that is half see-through",
+          "format": "color-hex"
+        },
+        "straps": {
+          "description": "The straps over the shirt.",
+          "type": "string",
+          "pattern": "^#([0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+          "patternErrorMessage": "a color such as \"#2b2b2b\", or \"#2b2b2b80\" for one that is half see-through",
+          "format": "color-hex"
+        },
+        "trousers": {
+          "description": "The trousers.",
+          "type": "string",
+          "pattern": "^#([0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+          "patternErrorMessage": "a color such as \"#2b2b2b\", or \"#2b2b2b80\" for one that is half see-through",
+          "format": "color-hex"
+        },
+        "boots": {
+          "description": "The boots.",
+          "type": "string",
+          "pattern": "^#([0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+          "patternErrorMessage": "a color such as \"#2b2b2b\", or \"#2b2b2b80\" for one that is half see-through",
+          "format": "color-hex"
+        },
+        "gloves": {
+          "description": "The gloves.",
+          "type": "string",
+          "pattern": "^#([0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+          "patternErrorMessage": "a color such as \"#2b2b2b\", or \"#2b2b2b80\" for one that is half see-through",
+          "format": "color-hex"
+        },
+        "skin": {
+          "description": "The skin.",
+          "type": "string",
+          "pattern": "^#([0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+          "patternErrorMessage": "a color such as \"#2b2b2b\", or \"#2b2b2b80\" for one that is half see-through",
+          "format": "color-hex"
+        },
+        "hair": {
+          "description": "The hair. A helmet hides it.",
+          "type": "string",
+          "pattern": "^#([0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+          "patternErrorMessage": "a color such as \"#2b2b2b\", or \"#2b2b2b80\" for one that is half see-through",
+          "format": "color-hex"
+        },
+        "hairBand": {
+          "description": "The band that holds the ponytail.",
+          "type": "string",
+          "pattern": "^#([0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+          "patternErrorMessage": "a color such as \"#2b2b2b\", or \"#2b2b2b80\" for one that is half see-through",
+          "format": "color-hex"
+        },
+        "hasHelmet": {
+          "description": "Whether the driver wears a helmet in the color of the car. Without one, a ponytail flies in the wind.",
+          "type": "boolean"
+        },
+        "visor": {
+          "description": "The visor of the helmet.",
+          "type": "string",
+          "pattern": "^#([0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+          "patternErrorMessage": "a color such as \"#2b2b2b\", or \"#2b2b2b80\" for one that is half see-through",
+          "format": "color-hex"
+        },
+        "hasShovel": {
+          "description": "Whether a shovel is strapped to the bars behind the driver.",
+          "type": "boolean"
+        },
+        "shovelBlade": {
+          "description": "The blade of the shovel.",
+          "type": "string",
+          "pattern": "^#([0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+          "patternErrorMessage": "a color such as \"#2b2b2b\", or \"#2b2b2b80\" for one that is half see-through",
+          "format": "color-hex"
+        },
+        "shovelHandle": {
+          "description": "Its handle.",
+          "type": "string",
+          "pattern": "^#([0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+          "patternErrorMessage": "a color such as \"#2b2b2b\", or \"#2b2b2b80\" for one that is half see-through",
+          "format": "color-hex"
+        }
+      },
+      "required": [
+        "size",
+        "shirt",
+        "straps",
+        "trousers",
+        "boots",
+        "gloves",
+        "skin",
+        "hair",
+        "hairBand",
+        "hasHelmet",
+        "visor",
+        "hasShovel",
+        "shovelBlade",
+        "shovelHandle"
+      ],
+      "additionalProperties": false
+    },
+    "others": {
+      "description": "The drivers of all other cars.",
+      "type": "object",
+      "properties": {
+        "size": {
+          "description": "How much larger the driver is than usual. 1 changes nothing.",
+          "type": "number",
+          "minimum": 0.5,
+          "maximum": 1.5
+        },
+        "shirt": {
+          "description": "The shirt.",
+          "type": "string",
+          "pattern": "^#([0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+          "patternErrorMessage": "a color such as \"#2b2b2b\", or \"#2b2b2b80\" for one that is half see-through",
+          "format": "color-hex"
+        },
+        "straps": {
+          "description": "The straps over the shirt.",
+          "type": "string",
+          "pattern": "^#([0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+          "patternErrorMessage": "a color such as \"#2b2b2b\", or \"#2b2b2b80\" for one that is half see-through",
+          "format": "color-hex"
+        },
+        "trousers": {
+          "description": "The trousers.",
+          "type": "string",
+          "pattern": "^#([0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+          "patternErrorMessage": "a color such as \"#2b2b2b\", or \"#2b2b2b80\" for one that is half see-through",
+          "format": "color-hex"
+        },
+        "boots": {
+          "description": "The boots.",
+          "type": "string",
+          "pattern": "^#([0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+          "patternErrorMessage": "a color such as \"#2b2b2b\", or \"#2b2b2b80\" for one that is half see-through",
+          "format": "color-hex"
+        },
+        "gloves": {
+          "description": "The gloves.",
+          "type": "string",
+          "pattern": "^#([0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+          "patternErrorMessage": "a color such as \"#2b2b2b\", or \"#2b2b2b80\" for one that is half see-through",
+          "format": "color-hex"
+        },
+        "skin": {
+          "description": "The skin.",
+          "type": "string",
+          "pattern": "^#([0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+          "patternErrorMessage": "a color such as \"#2b2b2b\", or \"#2b2b2b80\" for one that is half see-through",
+          "format": "color-hex"
+        },
+        "hair": {
+          "description": "The hair. A helmet hides it.",
+          "type": "string",
+          "pattern": "^#([0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+          "patternErrorMessage": "a color such as \"#2b2b2b\", or \"#2b2b2b80\" for one that is half see-through",
+          "format": "color-hex"
+        },
+        "hairBand": {
+          "description": "The band that holds the ponytail.",
+          "type": "string",
+          "pattern": "^#([0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+          "patternErrorMessage": "a color such as \"#2b2b2b\", or \"#2b2b2b80\" for one that is half see-through",
+          "format": "color-hex"
+        },
+        "hasHelmet": {
+          "description": "Whether the driver wears a helmet in the color of the car. Without one, a ponytail flies in the wind.",
+          "type": "boolean"
+        },
+        "visor": {
+          "description": "The visor of the helmet.",
+          "type": "string",
+          "pattern": "^#([0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+          "patternErrorMessage": "a color such as \"#2b2b2b\", or \"#2b2b2b80\" for one that is half see-through",
+          "format": "color-hex"
+        },
+        "hasShovel": {
+          "description": "Whether a shovel is strapped to the bars behind the driver.",
+          "type": "boolean"
+        },
+        "shovelBlade": {
+          "description": "The blade of the shovel.",
+          "type": "string",
+          "pattern": "^#([0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+          "patternErrorMessage": "a color such as \"#2b2b2b\", or \"#2b2b2b80\" for one that is half see-through",
+          "format": "color-hex"
+        },
+        "shovelHandle": {
+          "description": "Its handle.",
+          "type": "string",
+          "pattern": "^#([0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+          "patternErrorMessage": "a color such as \"#2b2b2b\", or \"#2b2b2b80\" for one that is half see-through",
+          "format": "color-hex"
+        }
+      },
+      "required": [
+        "size",
+        "shirt",
+        "straps",
+        "trousers",
+        "boots",
+        "gloves",
+        "skin",
+        "hair",
+        "hairBand",
+        "hasHelmet",
+        "visor",
+        "hasShovel",
+        "shovelBlade",
+        "shovelHandle"
+      ],
+      "additionalProperties": false
+    },
+    "moves": {
+      "description": "How drivers move with the car.",
+      "type": "object",
+      "properties": {
+        "leanDegrees": {
+          "description": "How far a driver leans into a corner at most, in degrees.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 45
+        },
+        "fullLeanPush": {
+          "description": "The push to the side at which they lean the most, in meters per second in each second.",
+          "type": "number",
+          "minimum": 0.1,
+          "maximum": 100
+        },
+        "secondsToLean": {
+          "description": "How long it takes them to lean, in seconds.",
+          "type": "number",
+          "minimum": 0.01,
+          "maximum": 5
+        },
+        "armDegrees": {
+          "description": "How far the steering wheel turns with the arms at most, in degrees. The arms cannot follow much more than 90.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 120
+        },
+        "flyingSpeed": {
+          "description": "The speed at which a ponytail flies straight to the back, in meters per second.",
+          "type": "number",
+          "minimum": 1,
+          "maximum": 200
+        },
+        "swingsPerSecond": {
+          "description": "How often a ponytail swings in one second.",
+          "type": "number",
+          "minimum": 0.1,
+          "maximum": 10
+        },
+        "swingCalming": {
+          "description": "How soon it stops swinging. 1 stops it at once.",
+          "type": "number",
+          "minimum": 0.01,
+          "maximum": 1
+        }
+      },
+      "required": [
+        "leanDegrees",
+        "fullLeanPush",
+        "secondsToLean",
+        "armDegrees",
+        "flyingSpeed",
+        "swingsPerSecond",
+        "swingCalming"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "formatVersion",
+    "sizes",
+    "colors",
+    "wheels",
+    "hero",
+    "others",
+    "moves"
+  ],
+  "additionalProperties": false
+}

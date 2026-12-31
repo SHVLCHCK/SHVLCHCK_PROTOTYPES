@@ -1,0 +1,53 @@
+{
+  "$schema": "../../schemas/area.schema.json",
+  "formatVersion": 1,
+  "name": "Badger's den",
+  "place": "burrow",
+  "honeyguideSays": "conversations/honeyguide-badger-den.json",
+  "exits": {
+    "to-burrow": { "leadsTo": "areas/burrow.json", "place": "from-den" }
+  },
+  "places": {
+    "from-burrow": { "facing": "up" }
+  },
+  "map": {
+    "legend": {
+      ".": { "shape": "empty" },
+      "S": { "shape": "empty", "mark": "start" },
+      "#": { "shape": "solid" },
+      ",": { "shape": "empty", "mark": "soft-ground" },
+      "n": { "shape": "empty", "mark": "bones" },
+      "R": { "shape": "solid", "mark": "root" },
+      "g": { "shape": "solid", "mark": "glowing-mushrooms" },
+      "y": { "shape": "empty", "mark": "honeyguide" },
+      "D": { "shape": "empty", "mark": "badger" },
+      "V": { "shape": "empty", "mark": "to-burrow" },
+      "B": { "shape": "empty", "mark": "from-burrow" }
+    },
+    "rows": [
+      "##########################",
+      "##########################",
+      "#####R#########R#####R####",
+      "###g...n#####....####n.g##",
+      "##......................##",
+      "##......................##",
+      "##....,,..........,,....##",
+      "##....,,....D.....,,....##",
+      "##......................##",
+      "##.n........,,..........##",
+      "##..........,,..........##",
+      "##....................n.##",
+      "##....,,..........,,....##",
+      "##....,,..........,,....##",
+      "##......................##",
+      "##......................##",
+      "#######g###.S..###g#######",
+      "###########.By.###########",
+      "###########....###########",
+      "###########VVVV###########",
+      "###########....###########",
+      "##########################",
+      "##########################"
+    ]
+  }
+}

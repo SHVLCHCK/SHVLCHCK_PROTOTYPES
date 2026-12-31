@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "rules",
+  "description": "The rules for laps.",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "description": "The path from this file to its schema. The check command and code editors use it.",
+      "type": "string"
+    },
+    "formatVersion": {
+      "description": "The version of this file format. It changes only when older files stop working.",
+      "const": 1
+    },
+    "startDistance": {
+      "description": "How far behind the start line the car starts, in meters.",
+      "type": "number",
+      "minimum": 1,
+      "maximum": 1000
+    },
+    "checkpointReach": {
+      "description": "How far beside the road a checkpoint still counts, in meters. Then a car that slides over the edge does not miss it.",
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "wrongWaySpeed": {
+      "description": "How fast a car must drive against the direction of the road to be told so, in meters per second.",
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 100
+    },
+    "wrongWaySeconds": {
+      "description": "How many seconds it must do so. Then a spin does not count.",
+      "type": "number",
+      "minimum": 0,
+      "maximum": 60
+    }
+  },
+  "required": [
+    "formatVersion",
+    "startDistance",
+    "checkpointReach",
+    "wrongWaySpeed",
+    "wrongWaySeconds"
+  ],
+  "additionalProperties": false
+}

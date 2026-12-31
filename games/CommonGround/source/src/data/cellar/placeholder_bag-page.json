@@ -1,0 +1,57 @@
+{
+  "$schema": "../../../../../schemas/inventory-look.schema.json",
+  "formatVersion": 1,
+  "layouts": [
+    {
+      "width": 960, "height": 560, "squareSize": 72, "gap": 8,
+      "grids": {
+        "worn": { "left": 60, "top": 80, "columns": 2, "heading": "" },
+        "bag": { "left": 290, "top": 80, "columns": 4, "heading": "Bag" },
+        "chest": { "left": 670, "top": 80, "columns": 3, "heading": "Chest" }
+      },
+      "notes": [60, 250],
+      "message": [480, 300],
+      "hint": [60, 336, 840, 120],
+      "buttons": [60, 482],
+      "buttonSize": [160, 44],
+      "buttonColumns": 5
+    }
+  ],
+  "buttons": [
+    { "command": "use", "text": "Wear ({bag-use})" },
+    { "command": "send", "text": "Move over ({bag-send})" },
+    { "command": "halve", "text": "Halve ({bag-halve})" },
+    { "command": "putDown", "text": "Put down ({bag-put-down})" },
+    { "command": "close", "text": "Close ({bag})" }
+  ],
+  "colors": {
+    "shade": "#10141ec0",
+    "panel": "#2b3242",
+    "edge": "#7d8aa6",
+    "square": "#1a1f2b",
+    "chosen": "#ffd257",
+    "accepted": "#8fd67a",
+    "closed": "#10141eb0",
+    "better": "#8fd67a",
+    "worse": "#ff9d86",
+    "heading": { "lineHeight": 28, "color": "#ffffff" },
+    "text": { "lineHeight": 23, "color": "#dfe5f2" },
+    "small": { "lineHeight": 19, "color": "#c9d1e6" }
+  },
+  "nothing": "Nothing lies there.",
+  "help": "Pick something up with a click, Enter or the lower button, and lay it down the same way.",
+  "closed": { "chest": "The chest is in the last room." },
+  "answers": {
+    "nothingThere": "There is nothing in this square.",
+    "samePlace": "It is there already.",
+    "notAccepted": "It does not fit there.",
+    "cannotChangePlaces": "What lies there cannot go where this comes from.",
+    "squareIsFull": "This square is full.",
+    "noRoom": "There is no room left.",
+    "isNeeded": "A lamp is always needed. Put another one there instead.",
+    "tooFew": "There is only one of it.",
+    "cannotBeSorted": "This cannot be sorted.",
+    "notAllowed": "That is not possible now."
+  },
+  "clickDistance": 0.012
+}

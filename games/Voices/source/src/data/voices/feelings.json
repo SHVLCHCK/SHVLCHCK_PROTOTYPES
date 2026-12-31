@@ -1,0 +1,13 @@
+{
+  "$schema": "../../../../../../schemas/feelings.schema.json",
+  "formatVersion": 1,
+  "feelings": {
+    "happy": { "pitch": 1.12, "speed": 1.12, "volume": 1.1 },
+    "sad": { "pitch": 0.9, "speed": 0.8, "breath": 0.15, "volume": 0.8 },
+    "angry": { "pitch": 1.06, "speed": 1.15, "breath": -0.05, "volume": 1.3 },
+    "afraid": { "pitch": 1.2, "speed": 1.25, "breath": 0.2, "volume": 0.8 },
+    "proud": { "pitch": 0.92, "speed": 0.88, "volume": 1.15 },
+    "whisper": { "pitch": 0.95, "speed": 0.9, "breath": 0.75, "volume": 0.6 },
+    "tired": { "pitch": 0.86, "speed": 0.72, "breath": 0.1, "volume": 0.75 }
+  }
+}

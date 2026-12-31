@@ -1,0 +1,15 @@
+{
+  "$schema": "../../../../../../schemas/animations.schema.json",
+  "formatVersion": 1,
+  "picture": "art/candle.png",
+  "pixelsPerUnit": 1,
+  "frame": { "width": 9, "height": 14, "originX": 4, "originY": 14 },
+  "animations": {
+    "burning": {
+      "framesPerSecond": 7,
+      "repeats": true,
+      "moments": [],
+      "cells": [0, 1, 2, 3, 4, 5, 6, 7]
+    }
+  }
+}

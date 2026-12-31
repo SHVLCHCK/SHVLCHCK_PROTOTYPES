@@ -1,0 +1,32 @@
+{
+  "$schema": "../../../../../../schemas/conversation.schema.json",
+  "formatVersion": 1,
+  "beginnings": [
+    { "needs": ["won"], "goTo": "won" },
+    { "needs": ["lost"], "goTo": "lost" },
+    { "goTo": "before" }
+  ],
+  "parts": {
+    "before": {
+      "lines": [
+        { "who": "Baker", "says": "Sit down, child. I will start with you, and I will go easy. Mostly." },
+        { "who": "Baker", "says": "My cards have honey cakes. Put one on a treasure, and it is worth a fight." }
+      ],
+      "goTo": "end"
+    },
+    "won": {
+      "lines": [
+        { "who": "Baker", "says": "Well, look at that. You dug me under the table." },
+        { "who": "Baker", "says": "Have a cake. You earned it." }
+      ],
+      "goTo": "end"
+    },
+    "lost": {
+      "lines": [
+        { "who": "Baker", "says": "Ha! Baker's luck." },
+        { "who": "Baker", "says": "Shake it off and try again. The oven is still warm." }
+      ],
+      "goTo": "end"
+    }
+  }
+}

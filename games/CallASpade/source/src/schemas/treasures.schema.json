@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "treasures",
+  "description": "What lies in the ground. The order makes no difference, because they are shuffled.",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "description": "The path from this file to its schema. The check command and code editors use it.",
+      "type": "string"
+    },
+    "formatVersion": {
+      "description": "The version of this file format. It changes only when older files stop working.",
+      "const": 1
+    },
+    "treasures": {
+      "description": "The treasures. There must be at least one for each of the four holes.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "description": "What it is, as part of a sentence.",
+            "type": "string"
+          },
+          "depth": {
+            "description": "How deep it lies.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 30
+          },
+          "worth": {
+            "description": "How much honey it is worth.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20
+          }
+        },
+        "required": [
+          "name",
+          "depth",
+          "worth"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "formatVersion",
+    "treasures"
+  ],
+  "additionalProperties": false
+}

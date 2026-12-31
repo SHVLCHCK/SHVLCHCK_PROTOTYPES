@@ -1,0 +1,67 @@
+{
+  "$schema": "../schemas/look.schema.json",
+  "formatVersion": 1,
+  "background": "#1b1512",
+  "light": {
+    "right": -0.55, "up": 1, "near": 0.12,
+    "color": "#ffe9c8", "strength": 0.85,
+    "ambientColor": "#cfd6ff", "ambientStrength": 0.32,
+    "shadowDistance": 16
+  },
+  "table": {
+    "picture": "art/table.png",
+    "smallerCopies": 2,
+    "pixelsPerUnit": 40,
+    "boards": [
+      { "x": 0, "y": 0, "width": 256, "height": 52 },
+      { "x": 0, "y": 52, "width": 256, "height": 52 },
+      { "x": 0, "y": 104, "width": 256, "height": 52 },
+      { "x": 0, "y": 156, "width": 256, "height": 52 }
+    ],
+    "earth": { "x": 0, "y": 208, "width": 84, "height": 84 },
+    "frame": { "x": 84, "y": 208, "width": 172, "height": 8 }
+  },
+  "holeWalls": ["#7d5a3b", "#694a30", "#7d5a3b", "#694a30", "#c79a63"],
+  "holeBottom": "#4a3221",
+  "honey": "#f5b52e",
+  "holeNumbers": "#fff3dc",
+  "treasureNumbers": "#3a2615",
+  "cardEdge": "#d9cdb4",
+  "waitingHand": "#8f8a94",
+  "numbers": {
+    "depthSize": 0.6, "depthZ": -0.2,
+    "worthSize": 0.36, "worthX": 0.16, "worthZ": 0.42,
+    "holeSize": 0.42, "holeShift": 0.2,
+    "toolSize": 0.46, "toolLeft": 0.62,
+    "beesSize": 1.3
+  },
+  "cards": {
+    "picture": "art/cards.png",
+    "width": 224,
+    "height": 308,
+    "smallerCopies": 3,
+    "shovel": { "column": 0, "row": 0 },
+    "pick": { "column": 0, "row": 1 },
+    "hoe": { "column": 0, "row": 2 },
+    "heap": { "column": 6, "row": 0 },
+    "honeyCake": { "column": 7, "row": 0 },
+    "bees": { "column": 6, "row": 1 },
+    "hammer": { "column": 7, "row": 1 },
+    "spectacles": { "column": 6, "row": 2 },
+    "claw": { "column": 7, "row": 2 },
+    "treasure": { "column": 0, "row": 3 },
+    "back": { "column": 1, "row": 3 }
+  },
+  "signs": {
+    "picture": "art/signs.png",
+    "size": 96,
+    "smallerCopies": 2,
+    "numberWidth": 0.62,
+    "zero": { "column": 0, "row": 0 },
+    "slash": { "column": 0, "row": 1 },
+    "shovel": { "column": 1, "row": 1 },
+    "pick": { "column": 2, "row": 1 },
+    "hoe": { "column": 3, "row": 1 },
+    "bees": { "column": 4, "row": 1 }
+  }
+}

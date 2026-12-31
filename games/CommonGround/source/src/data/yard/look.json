@@ -1,0 +1,236 @@
+{
+  "$schema": "../../schemas/yard-look.schema.json",
+  "formatVersion": 1,
+  "battle": {
+    "viewTilesWide": 20,
+    "viewTilesHigh": 11.25,
+    "mapTilesUp": 0.35,
+    "things": {
+      "1": "path",
+      "2": "path",
+      "3": "path",
+      "T": "tree",
+      "P": "pine",
+      "b": "bush",
+      "s": "stone",
+      "o": "barrel",
+      "=": "path",
+      "H": "path",
+      ",": "fern"
+    },
+    "figures": {
+      "heroine": {
+        "name": "Heroine",
+        "look": {
+          "animations": [
+            "figures/heroine.json"
+          ],
+          "shadowTilesWide": 0.8125,
+          "shadowTilesDown": 0.15625
+        },
+        "signsTilesUp": 2.25,
+        "act": "strike",
+        "hurt": "hit",
+        "out": "leave"
+      },
+      "beekeeper": {
+        "name": "Beekeeper",
+        "look": {
+          "animations": [
+            "figures/beekeeper.json"
+          ],
+          "shadowTilesWide": 0.8125,
+          "shadowTilesDown": 0.15625
+        },
+        "signsTilesUp": 2.2,
+        "act": "strike",
+        "hurt": "hit",
+        "out": "leave"
+      },
+      "baker": {
+        "name": "Baker",
+        "look": {
+          "animations": [
+            "figures/baker.json"
+          ],
+          "shadowTilesWide": 0.875,
+          "shadowTilesDown": 0.15625
+        },
+        "signsTilesUp": 2.3,
+        "act": "strike",
+        "hurt": "hit",
+        "out": "leave"
+      },
+      "rat": {
+        "name": "Rat",
+        "look": {
+          "animations": [
+            "figures/rat.json"
+          ],
+          "shadowTilesWide": 0.75,
+          "shadowTilesDown": 0.1875
+        },
+        "signsTilesUp": 1.15,
+        "act": "attack",
+        "hurt": "dazed",
+        "out": "beaten"
+      },
+      "boar": {
+        "name": "Boar",
+        "look": {
+          "animations": [
+            "figures/boar.json"
+          ],
+          "shadowTilesWide": 1.375,
+          "shadowTilesDown": 0.28125
+        },
+        "signsTilesUp": 1.5,
+        "act": "attack",
+        "hurt": "dazed",
+        "out": "beaten"
+      },
+      "toad": {
+        "name": "Toad",
+        "look": {
+          "animations": [
+            "figures/toad.json"
+          ],
+          "shadowTilesWide": 1,
+          "shadowTilesDown": 0.21875
+        },
+        "signsTilesUp": 1.1,
+        "act": "attack",
+        "hurt": "dazed",
+        "out": "beaten"
+      }
+    },
+    "conditions": {
+      "dazed": {
+        "color": "#ffe45c",
+        "text": "is dazed and misses a turn"
+      },
+      "slower": {
+        "color": "#6fc3ff",
+        "text": "goes only a short way next turn"
+      },
+      "braced": {
+        "color": "#f4f4f4",
+        "text": "loses 1 less until the next turn"
+      }
+    },
+    "seconds": {
+      "tile": 0.13,
+      "fastTile": 0.07,
+      "act": 0.6,
+      "toHit": 0.25,
+      "change": 0.35,
+      "leave": 0.45,
+      "turn": 0.5
+    },
+    "colors": {
+      "place": "#5fa8ff55",
+      "way": "#bfe0ffb0",
+      "pointer": "#ffffff",
+      "chosen": "#ffd257",
+      "target": "#ff5a3c",
+      "foreseen": "#ff9d2e",
+      "heroHealth": "#5bd66b",
+      "enemyHealth": "#e8574a",
+      "lostHealth": "#3a3a3a"
+    }
+  },
+  "pointing": {
+    "secondsBeforeRepeat": 0.28,
+    "secondsBetweenRepeats": 0.08
+  },
+  "sounds": {
+    "battle": {
+      "actions": {
+        "shovel": "sounds/shovel.wav",
+        "bees": "sounds/bees.wav",
+        "honey-cake": "sounds/cakes.wav",
+        "rolling-pin": "sounds/rolling-pin.wav",
+        "bite": "sounds/bite.wav",
+        "tusks": "sounds/warn.wav",
+        "spit": "sounds/spit.wav",
+        "brace": "sounds/pick-up.wav"
+      },
+      "events": {
+        "lostHealth": "sounds/hit.wav",
+        "gotHealth": "sounds/pick-up.wav",
+        "wasPushedAgainst": "sounds/thud.wav",
+        "hitWall": "sounds/thud.wav",
+        "wentOut": "sounds/beaten-enemy.wav",
+        "turnBegan": "sounds/menu-move.wav"
+      }
+    },
+    "won": "sounds/arrive.wav",
+    "lost": "sounds/beaten.wav"
+  },
+  "texts": {
+    "welcome": "Keep the baker safe until round 8 is over.",
+    "ends": {
+      "enemiesAreOut": "You drove everybody off. The baker is safe!",
+      "heldOut": "You held out. The baker is safe!",
+      "heroesAreOut": "Nobody of you is left. They have the yard.",
+      "protectedIsOut": "They got the baker.",
+      "roundsRanOut": "The time is over."
+    },
+    "choice": "{level}.  Another choice: {fewer} and {more}.  Begin: {choose}.",
+    "levels": {
+      "easy": "Easy",
+      "normal": "Normal",
+      "hard": "Hard"
+    },
+    "top": "Keep the baker safe.   Round {round} of {last}.   {turn}",
+    "ownTurn": "Your turn",
+    "otherTurn": "Their turn",
+    "help": "Do it: {choose}.  Back: {back}.  Action: {fewer} and {more}.  Next person: {next-person}.  End the turn: {end-turn}.",
+    "actions": {
+      "shovel": "swing the shovel",
+      "brace": "brace",
+      "bees": "throw bees",
+      "honey-cake": "give a honey cake",
+      "rolling-pin": "rolling pin"
+    },
+    "usesLeft": " ({count} left)",
+    "foreseen": {
+      "go": "Go here.",
+      "finish": "Do nothing more this turn.",
+      "choose": "Choose: {name}.",
+      "nobody": "Choose somebody.",
+      "loses": "{name} loses {count}.",
+      "gets": "{name} gets {count} back.",
+      "out": "{name} is driven off.",
+      "pushed": "{name} is pushed.",
+      "nothing": "Nothing happens."
+    },
+    "refusals": {
+      "battleIsOver": "The battle is over.",
+      "nobodyThere": "Nobody is there.",
+      "notTheirTurn": "It is not their turn.",
+      "isOut": "They are gone.",
+      "isNotHereYet": "They are not here yet.",
+      "missesTurn": "They miss this turn.",
+      "isFinished": "They have done everything this turn.",
+      "hasGone": "They went already this turn.",
+      "hasNotGone": "There is no way to take back.",
+      "hasRun": "They ran, and can do nothing else.",
+      "cannotGo": "They cannot go.",
+      "standsThere": "They stand there already.",
+      "outOfReach": "That is too far to go, or no way leads there.",
+      "placeIsTaken": "Somebody is there.",
+      "doesNotHaveAction": "They cannot do that.",
+      "noUsesLeft": "There is none left.",
+      "targetIsSelf": "That is not for oneself.",
+      "targetIsNotSelf": "That is only for oneself.",
+      "targetIsFriend": "That is a friend.",
+      "targetIsNoFriend": "That is only for friends.",
+      "targetNeedsNothing": "That would change nothing.",
+      "targetIsNotBeside": "No free tile beside them is near enough.",
+      "targetIsTooFar": "They are too far away.",
+      "targetIsNotStraightAhead": "They are not straight ahead.",
+      "somethingIsInTheWay": "Something is in the way."
+    }
+  }
+}

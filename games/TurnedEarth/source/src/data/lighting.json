@@ -1,0 +1,28 @@
+{
+  "$schema": "../schemas/lighting.schema.json",
+  "formatVersion": 1,
+  "places": {
+    "orchard": {
+      "battle": { "light": "#fff0d6", "tint": "#fff6e6", "colorfulness": 1.08, "contrast": 1.05, "darkCorners": 0.25, "unknown": 1, "lamps": 1 },
+      "won": { "light": "#ffd9b0", "tint": "#fff0e2", "colorfulness": 1.12, "contrast": 1.02, "darkCorners": 0.3, "unknown": 1, "lamps": 1 }
+    },
+    "mill": {
+      "battle": { "light": "#5068b4", "tint": "#ffffff", "colorfulness": 1, "contrast": 1, "darkCorners": 0.35, "unknown": 0.32, "lamps": 1 },
+      "won": { "light": "#ffeedd", "tint": "#fff8f0", "colorfulness": 1.05, "contrast": 1, "darkCorners": 0.1, "unknown": 0.8, "lamps": 0.15 }
+    },
+    "burrow": {
+      "battle": { "light": "#8c7462", "tint": "#ffffff", "colorfulness": 1, "contrast": 1, "darkCorners": 0.4, "unknown": 0.32, "lamps": 1 },
+      "won": { "light": "#e4cbaa", "tint": "#fff6e8", "colorfulness": 1.05, "contrast": 1, "darkCorners": 0.2, "unknown": 0.6, "lamps": 1 }
+    }
+  },
+  "secondsToWonLight": 6,
+  "peopleShine": 0.45,
+  "seenBeforeShines": 0.75,
+  "haloStrength": 2,
+  "haloReach": 0.8,
+  "lamps": {
+    "lantern-light": { "color": "#ffbc5c", "strength": 0.9, "reach": 4.5, "heightForWidth": 0.75, "below": 0.9, "halo": 1, "flicker": 0.25, "changesPerSecond": 3 },
+    "window-light": { "color": "#ffc870", "strength": 0.8, "reach": 3, "heightForWidth": 0.75, "below": 0.8, "halo": 0.6, "flicker": 0, "changesPerSecond": 1 }
+  },
+  "burstFlash": { "color": "#ffe0b0", "strength": 0.25, "seconds": 0.2 }
+}

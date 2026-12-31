@@ -1,0 +1,79 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "pointing",
+  "description": "How the player chooses tiles and confirms.",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "description": "The path from this file to its schema. The check command and code editors use it.",
+      "type": "string"
+    },
+    "formatVersion": {
+      "description": "The version of this file format. It changes only when older files stop working.",
+      "const": 2
+    },
+    "keys": {
+      "description": "How the chosen tile moves with the keys or a gamepad.",
+      "type": "object",
+      "properties": {
+        "secondsBeforeRepeat": {
+          "description": "How long a direction is held until the chosen tile moves on by itself, in seconds.",
+          "type": "number",
+          "minimum": 0.02,
+          "maximum": 5
+        },
+        "secondsBetweenRepeats": {
+          "description": "How long each tile takes after that, in seconds.",
+          "type": "number",
+          "minimum": 0.02,
+          "maximum": 5
+        }
+      },
+      "required": [
+        "secondsBeforeRepeat",
+        "secondsBetweenRepeats"
+      ],
+      "additionalProperties": false
+    },
+    "confirm": {
+      "description": "What needs a second press.",
+      "type": "object",
+      "properties": {
+        "going": {
+          "description": "True when going somewhere needs a second press. It can also be taken back, so false saves a press.",
+          "type": "boolean"
+        },
+        "uncovering": {
+          "description": "True when going somewhere needs a second press when the way uncovers something, because it cannot be taken back then.",
+          "type": "boolean"
+        },
+        "striking": {
+          "description": "True when a blow needs a second press. It cannot be taken back.",
+          "type": "boolean"
+        },
+        "helping": {
+          "description": "True when feeding somebody and whistling need a second press. Digging has two presses anyway, one for each tile.",
+          "type": "boolean"
+        },
+        "endOfTurn": {
+          "description": "True when ending a turn needs a second press while somebody could still do something.",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "going",
+        "uncovering",
+        "striking",
+        "helping",
+        "endOfTurn"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "formatVersion",
+    "keys",
+    "confirm"
+  ],
+  "additionalProperties": false
+}

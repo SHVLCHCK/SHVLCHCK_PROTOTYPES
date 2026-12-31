@@ -1,0 +1,143 @@
+{
+  "$schema": "../schemas/scenery.schema.json",
+  "formatVersion": 1,
+  "leastSolidGap": 4,
+  "kinds": {
+    "oak": {
+      "shape": "roundTree", "height": 9.5, "width": 8, "sizeVariation": 0.25,
+      "colors": [ "#6f9a45", "#7ea64c", "#5f8a3f", "#8aa64a" ], "detailColor": "#6b4d36", "solidRadius": 0.6
+    },
+    "autumn-oak": {
+      "shape": "roundTree", "height": 9, "width": 7.5, "sizeVariation": 0.25,
+      "colors": [ "#c98a35", "#b8702f", "#a8963f", "#7f9a45" ], "detailColor": "#5f4633", "solidRadius": 0.6
+    },
+    "poplar": {
+      "shape": "tallTree", "height": 15, "width": 3.6, "sizeVariation": 0.15,
+      "colors": [ "#6b9440", "#7a9f49" ], "detailColor": "#75593f", "solidRadius": 0.5
+    },
+    "pine": {
+      "shape": "pine", "height": 12, "width": 5.2, "sizeVariation": 0.3,
+      "colors": [ "#47714a", "#3f6644", "#527a4c" ], "detailColor": "#5b4030", "solidRadius": 0.5
+    },
+    "town-tree": {
+      "shape": "roundTree", "height": 6.5, "width": 4.6, "sizeVariation": 0.12,
+      "colors": [ "#7ba24c", "#6c9544" ], "detailColor": "#6b4d36", "solidRadius": 0.4
+    },
+    "bush": {
+      "shape": "bush", "height": 1.5, "width": 2.4, "sizeVariation": 0.35,
+      "colors": [ "#6b9244", "#7d9f4e", "#587f3c" ], "detailColor": "#6b4d36"
+    },
+    "rock": {
+      "shape": "rock", "height": 1.2, "width": 1.8, "sizeVariation": 0.45,
+      "colors": [ "#a39d92", "#948f86", "#b0a898" ], "detailColor": "#8b857a"
+    },
+    "boulder": {
+      "shape": "rock", "height": 3, "width": 4, "sizeVariation": 0.4,
+      "colors": [ "#9c968b", "#8c877e", "#aba08d" ], "detailColor": "#8b857a", "solidRadius": 1.6
+    },
+    "grass": {
+      "shape": "grass", "height": 0.5, "width": 0.7, "sizeVariation": 0.4,
+      "colors": [ "#7f9f55", "#93b064", "#a3b56a" ], "detailColor": "#7f9f55"
+    },
+    "poppies": {
+      "shape": "flowers", "height": 0.55, "width": 0.7, "sizeVariation": 0.3,
+      "colors": [ "#7f9f55", "#8dab5c" ], "detailColor": "#7f9f55", "markColor": "#d8452f"
+    },
+    "daisies": {
+      "shape": "flowers", "height": 0.45, "width": 0.6, "sizeVariation": 0.3,
+      "colors": [ "#7f9f55", "#8dab5c" ], "detailColor": "#7f9f55", "markColor": "#fbf3d0"
+    },
+    "hay-bale": {
+      "shape": "hayBale", "height": 1.5, "width": 1.4, "sizeVariation": 0.05,
+      "colors": [ "#d9b85c", "#cfac50" ], "detailColor": "#a88436", "solidRadius": 0.8
+    },
+    "post": {
+      "shape": "post", "height": 0.95, "width": 0.14,
+      "colors": [ "#f0efe9" ], "detailColor": "#2b2d31", "markColor": "#e8702a"
+    },
+    "arrow-sign": {
+      "shape": "arrowSign", "height": 1.7, "width": 2.6,
+      "colors": [ "#f2f0ea" ], "detailColor": "#4a4d52", "markColor": "#c8392f"
+    },
+    "works-sign": {
+      "shape": "warningSign", "height": 2.3, "width": 1.15,
+      "colors": [ "#f2c53d" ], "detailColor": "#3a3d42", "markColor": "#c8392f"
+    },
+    "barrier": {
+      "shape": "barrier", "height": 1.05, "width": 2.4,
+      "colors": [ "#d8502f" ], "detailColor": "#5a5d62", "markColor": "#ffb52e", "solidRadius": 0.7
+    },
+    "traffic-cone": {
+      "shape": "cone", "height": 0.7, "width": 0.42,
+      "colors": [ "#e8652a" ], "detailColor": "#33363a", "markColor": "#f7f4ec"
+    },
+    "street-lamp": {
+      "shape": "lamp", "height": 4.4, "width": 0.5,
+      "colors": [ "#33423c" ], "detailColor": "#33423c", "markColor": "#ffeeb5"
+    },
+    "bench": {
+      "shape": "bench", "height": 0.9, "width": 1.9,
+      "colors": [ "#9a6a3e" ], "detailColor": "#3a4642"
+    },
+    "planter": {
+      "shape": "planter", "height": 1.2, "width": 1.2,
+      "colors": [ "#6b9244", "#7d9f4e" ], "detailColor": "#a8765a", "markColor": "#e2587a"
+    },
+    "market-stall": {
+      "shape": "stall", "height": 3, "width": 3.4,
+      "colors": [ "#c8453b", "#3f74b8", "#4d9a5c", "#d99a2e" ], "detailColor": "#9b7347", "markColor": "#e58a2c", "solidRadius": 1.5
+    },
+    "crates": {
+      "shape": "crates", "height": 1.7, "width": 1.9, "sizeVariation": 0.1,
+      "colors": [ "#b98a52", "#a87b48" ], "detailColor": "#8c6538", "solidRadius": 0.9
+    },
+    "fountain": {
+      "shape": "fountain", "height": 3.6, "width": 7,
+      "colors": [ "#c9c1b0" ], "detailColor": "#a89f8e", "markColor": "#6fb4cf", "solidRadius": 3.5
+    },
+    "steeple": {
+      "shape": "steeple", "height": 42, "width": 9,
+      "colors": [ "#d6cbb5" ], "detailColor": "#4f7a72", "markColor": "#e3b83f"
+    },
+    "windmill": {
+      "shape": "windmill", "height": 17, "width": 7,
+      "colors": [ "#efe6d2" ], "detailColor": "#7a5136", "markColor": "#e9e2cf", "solidRadius": 3.4
+    },
+    "digger": {
+      "shape": "digger", "height": 3.5, "width": 6,
+      "colors": [ "#e9a92b" ], "detailColor": "#33363b", "markColor": "#8fb4c4", "solidRadius": 1.8
+    }
+  },
+  "houses": {
+    "plaster": {
+      "walls": [ "#efe0bf", "#e8cfa6", "#e6bfa0", "#dfe0cf", "#f0d6a0" ],
+      "roofs": [ "#b4593f", "#a64f3a", "#bd6a48" ],
+      "doors": [ "#3f6f63", "#7a3b32", "#38597a" ],
+      "base": "#a3947e", "frames": "#f7f1e2", "glass": "#5f7f94", "beams": "#6d4a33",
+      "awnings": [ "#c8453b", "#3f7f6b", "#d99a2e" ],
+      "floorHeight": 3.2, "windowGap": 3.4, "windowWidth": 1.05, "windowHeight": 1.45,
+      "roofSteepness": 0.75, "mostRoofHeight": 6.5, "roofOverhang": 0.6
+    },
+    "brick": {
+      "walls": [ "#b46f56", "#a8644d", "#c07e62" ],
+      "roofs": [ "#5e6672", "#6b5648", "#545b66" ],
+      "doors": [ "#2f5a4c", "#e0c070", "#38597a" ],
+      "base": "#8d8478", "frames": "#efe6d4", "glass": "#5b7a90",
+      "awnings": [ "#3f74b8", "#4d9a5c", "#c8453b" ],
+      "floorHeight": 3.3, "windowGap": 3.2, "windowWidth": 1.1, "windowHeight": 1.6,
+      "roofSteepness": 0.8, "mostRoofHeight": 6, "roofOverhang": 0.4
+    },
+    "slate": {
+      "walls": [ "#b9b6a8", "#a9b0b3", "#c6bda6" ],
+      "roofs": [ "#56616e", "#4e5964", "#5f6a70" ],
+      "doors": [ "#7a3b32", "#3f6f63" ],
+      "base": "#85827a", "frames": "#eeeadd", "glass": "#567288",
+      "floorHeight": 3.6, "windowGap": 3.6, "windowWidth": 1.15, "windowHeight": 1.8,
+      "roofSteepness": 0.85, "mostRoofHeight": 7, "roofOverhang": 0.4
+    }
+  },
+  "arch": {
+    "clearance": 6, "bannerHeight": 1.5, "distance": 2.4, "towerWidth": 1.1,
+    "towers": "#8f979f", "lightSquares": "#f4f2ea", "darkSquares": "#2a2c30", "stripes": "#e8b93c"
+  }
+}

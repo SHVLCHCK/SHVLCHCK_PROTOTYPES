@@ -1,0 +1,38 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>Shvlchck.Games.CommonGround</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../../../src/Shvlchck.BattleViews/Shvlchck.BattleViews.csproj" />
+    <ProjectReference Include="../../../src/Shvlchck.Battles/Shvlchck.Battles.csproj" />
+    <ProjectReference Include="../../../src/Shvlchck.Conversations/Shvlchck.Conversations.csproj" />
+    <ProjectReference Include="../../../src/Shvlchck.Effects/Shvlchck.Effects.csproj" />
+    <ProjectReference Include="../../../src/Shvlchck.Enemies/Shvlchck.Enemies.csproj" />
+    <ProjectReference Include="../../../src/Shvlchck.Engine/Shvlchck.Engine.csproj" />
+    <ProjectReference Include="../../../src/Shvlchck.FightViews/Shvlchck.FightViews.csproj" />
+    <ProjectReference Include="../../../src/Shvlchck.Fights/Shvlchck.Fights.csproj" />
+    <ProjectReference Include="../../../src/Shvlchck.Finds/Shvlchck.Finds.csproj" />
+    <ProjectReference Include="../../../src/Shvlchck.Inventory/Shvlchck.Inventory.csproj" />
+    <ProjectReference Include="../../../src/Shvlchck.InventoryViews/Shvlchck.InventoryViews.csproj" />
+    <ProjectReference Include="../../../src/Shvlchck.JointedFigures/Shvlchck.JointedFigures.csproj" />
+    <ProjectReference Include="../../../src/Shvlchck.LevelPlans/Shvlchck.LevelPlans.csproj" />
+    <ProjectReference Include="../../../src/Shvlchck.MapRooms/Shvlchck.MapRooms.csproj" />
+    <ProjectReference Include="../../../src/Shvlchck.MapViews/Shvlchck.MapViews.csproj" />
+    <ProjectReference Include="../../../src/Shvlchck.Menus/Shvlchck.Menus.csproj" />
+    <ProjectReference Include="../../../src/Shvlchck.Music/Shvlchck.Music.csproj" />
+    <ProjectReference Include="../../../src/Shvlchck.Numbers/Shvlchck.Numbers.csproj" />
+    <ProjectReference Include="../../../src/Shvlchck.Particles/Shvlchck.Particles.csproj" />
+    <ProjectReference Include="../../../src/Shvlchck.Platforming/Shvlchck.Platforming.csproj" />
+    <ProjectReference Include="../../../src/Shvlchck.Quests/Shvlchck.Quests.csproj" />
+    <ProjectReference Include="../../../src/Shvlchck.Records/Shvlchck.Records.csproj" />
+    <ProjectReference Include="../../../src/Shvlchck.SavedGames/Shvlchck.SavedGames.csproj" />
+    <ProjectReference Include="../../../src/Shvlchck.StoryMaps/Shvlchck.StoryMaps.csproj" />
+    <ProjectReference Include="../../../src/Shvlchck.TileMaps/Shvlchck.TileMaps.csproj" />
+    <ProjectReference Include="../../../src/Shvlchck.TopDown/Shvlchck.TopDown.csproj" />
+    <InternalsVisibleTo Include="Shvlchck.CommonGround.Tests" />
+  </ItemGroup>
+
+</Project>

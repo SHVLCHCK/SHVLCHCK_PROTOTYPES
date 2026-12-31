@@ -1,0 +1,62 @@
+{
+  "$schema": "../../../../../schemas/block-figure.schema.json",
+  "formatVersion": 1,
+  "pixelsPerUnit": 3,
+  "height": 40,
+  "degreesFromAbove": 30,
+  "lineColor": "#20242c",
+  "lineWidth": 0.7,
+  "build": {
+    "joints": {
+      "right-foot": { "at": [0, 0, 3.5] },
+      "left-foot": { "at": [0, 0, -3.5] },
+      "body": { "at": [0, 15, 0] },
+      "head": { "at": [0, 28, 0], "on": "body" },
+      "right-hand": { "at": [2, 17, 9], "on": "body" },
+      "left-hand": { "at": [2, 17, -9], "on": "body" },
+      "lamp": { "at": [2, 16, 9], "on": "right-hand", "swings": { "end": [2, 8, 9], "swingsPerSecond": 1.5, "calm": 0.25, "mostDegrees": 45 } }
+    },
+    "limbs": {
+      "right-leg": { "on": "body", "points": [[0, 15, 3.5], [0.8, 8, 3.5], [0, 2, 3.5]], "to": "right-foot" },
+      "left-leg": { "on": "body", "points": [[0, 15, -3.5], [0.8, 8, -3.5], [0, 2, -3.5]], "to": "left-foot" },
+      "right-arm": { "on": "body", "points": [[0, 27, 7.5], [-0.8, 22, 8.6], [2, 17, 9]], "to": "right-hand" },
+      "left-arm": { "on": "body", "points": [[0, 27, -7.5], [-0.8, 22, -8.6], [2, 17, -9]], "to": "left-hand" }
+    },
+    "parts": [
+      { "picture": "arm", "limb": "left-arm", "bone": "upper", "isMirrored": true },
+      { "picture": "hand", "limb": "left-arm", "bone": "lower", "isMirrored": true },
+      { "picture": "thigh", "limb": "left-leg", "bone": "upper", "isMirrored": true },
+      { "picture": "shin", "limb": "left-leg", "bone": "lower", "isMirrored": true },
+      { "picture": "foot", "on": "left-foot", "isMirrored": true },
+      { "picture": "boot", "on": "left-foot", "isMirrored": true, "onlyWith": "boots", "nearer": 1 },
+      { "picture": "thigh", "limb": "right-leg", "bone": "upper" },
+      { "picture": "shin", "limb": "right-leg", "bone": "lower" },
+      { "picture": "foot", "on": "right-foot" },
+      { "picture": "boot", "on": "right-foot", "onlyWith": "boots", "nearer": 1 },
+      { "picture": "body", "on": "body" },
+      { "picture": "head", "on": "head", "nearer": 2 },
+      { "picture": "arm", "limb": "right-arm", "bone": "upper" },
+      { "picture": "hand", "limb": "right-arm", "bone": "lower" },
+      { "picture": "lamp", "on": "lamp", "nearer": 2, "onlyWith": "small-lamp" },
+      { "picture": "large-lamp", "on": "lamp", "nearer": 2, "onlyWith": "lamp" }
+    ]
+  },
+  "pictures": {
+    "body": { "blocks": [{ "at": [0, 21, 0], "size": [7, 13, 12], "color": "#6f8fc4" }] },
+    "head": {
+      "blocks": [
+        { "at": [0, 34, 0], "size": [10, 11, 11], "color": "#e8c9a4" },
+        { "at": [5.2, 34.5, 2.6], "size": [0.4, 2.4, 1.6], "color": "#20242c" },
+        { "at": [5.2, 34.5, -2.6], "size": [0.4, 2.4, 1.6], "color": "#20242c" }
+      ]
+    },
+    "arm": { "blocks": [{ "at": [-0.4, 24.5, 8], "size": [3.4, 6, 3.2], "color": "#5b79ac" }] },
+    "hand": { "blocks": [{ "at": [0.6, 19, 8.8], "size": [3.2, 6, 3], "color": "#e8c9a4" }] },
+    "thigh": { "blocks": [{ "at": [0.4, 11.5, 3.5], "size": [4, 8, 4], "color": "#4c566a" }] },
+    "shin": { "blocks": [{ "at": [0.4, 5, 3.5], "size": [3.6, 7, 3.6], "color": "#4c566a" }] },
+    "foot": { "blocks": [{ "at": [1.5, 1.5, 3.5], "size": [7, 3, 4.4], "color": "#7a5c44" }] },
+    "boot": { "blocks": [{ "at": [1.5, 2.6, 3.5], "size": [8, 5.2, 5.4], "color": "#c4504a" }] },
+    "lamp": { "blocks": [{ "at": [2, 11.5, 9], "size": [4, 5, 4], "color": "#ffe08a" }, { "at": [2, 15, 9], "size": [1, 2, 1], "color": "#4c566a" }] },
+    "large-lamp": { "blocks": [{ "at": [2, 10, 9], "size": [6, 8, 6], "color": "#fff0b8" }, { "at": [2, 15, 9], "size": [1, 2, 1], "color": "#4c566a" }] }
+  }
+}

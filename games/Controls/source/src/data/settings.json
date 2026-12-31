@@ -1,0 +1,8 @@
+{
+  "$schema": "../../../../../schemas/settings.schema.json",
+  "formatVersion": 1,
+  "musicVolume": 80,
+  "effectsVolume": 80,
+  "vibrationStrength": 100,
+  "isFullScreen": false
+}

@@ -1,0 +1,222 @@
+{
+  "$schema": "../../schemas/scene.schema.json",
+  "formatVersion": 1,
+  "title": "Deep water",
+  "beginnings": [{ "goTo": "the-gap" }],
+  "parts": {
+    "the-gap": {
+      "lines": [
+        {
+          "before": [
+            { "changePlace": "bottom with a gap" },
+            { "wait": 0.8 },
+            { "enter": "heroine" },
+            { "enter": "smith" },
+            { "wait": 0.4 }
+          ],
+          "says": "The gap is too narrow for a smith, and too narrow for a shovel. She digs with a soup spoon."
+        },
+        { "who": "smith", "says": "Left?" },
+        { "who": "heroine", "feeling": "tired", "says": "Left. It hums on the left." },
+        {
+          "before": [{ "playSound": "dig" }, { "wait": 0.6 }, { "playSound": "dig" }, { "wait": 0.6 }],
+          "says": "One day. Two days. The spoon is a different spoon by now. The smith hammers it straight every evening."
+        },
+        { "who": "smith", "says": "Your grandmother asks for it." },
+        {
+          "before": [{ "who": "heroine", "feels": "amused" }],
+          "who": "heroine",
+          "says": "Tell her that it is learning a trade."
+        },
+        { "who": "smith", "says": "She sends you another one. And soup. She says that the soup is for you, and the spoon is for the wall." },
+        {
+          "before": [{ "wait": 0.5 }],
+          "who": "heroine",
+          "says": "Do you hear anything on the other side?"
+        },
+        { "who": "smith", "says": "Water." },
+        { "who": "heroine", "says": "No, behind that. Something that walks." },
+        {
+          "before": [{ "who": "smith", "feels": "thoughtful" }],
+          "who": "smith",
+          "says": "You could call. If it is there, it has good ears."
+        }
+      ],
+      "choices": [
+        { "text": "Call into the gap.", "goTo": "call" },
+        { "text": "Say nothing, and dig on.", "goTo": "dig-on" }
+      ]
+    },
+    "call": {
+      "sets": ["called-into-the-gap"],
+      "lines": [
+        { "who": "heroine", "feeling": "sad", "says": "Hello? Are you there? I should have asked you first." },
+        {
+          "before": [{ "who": "heroine", "feels": "sad" }, { "wait": 1.4 }],
+          "says": "The gap says hello, and first. After that it says nothing."
+        },
+        { "who": "smith", "says": "It heard you. If it was there." },
+        { "who": "heroine", "says": "And if it was not?" },
+        {
+          "before": [{ "who": "smith", "feels": "thoughtful" }],
+          "who": "smith",
+          "says": "Then the wall knows it now. Walls keep things here."
+        }
+      ],
+      "goTo": "water-comes"
+    },
+    "dig-on": {
+      "lines": [
+        { "who": "heroine", "feeling": "sad", "says": "It has heard enough from me. And I should have heard more from it." },
+        { "who": "smith", "says": "Hm." },
+        {
+          "before": [{ "wait": 0.6 }],
+          "says": "He takes the lamp into his other hand, and holds it a little closer to the wall. For a smith, that is a long speech."
+        }
+      ],
+      "goTo": "water-comes"
+    },
+    "water-comes": {
+      "lines": [
+        {
+          "before": [
+            { "playSound": "dig" },
+            { "wait": 0.6 },
+            { "changePlace": "bottom with a little water" },
+            { "playStinger": "questComplete" },
+            { "playSound": "water-back" },
+            { "wait": 1.2 }
+          ],
+          "says": "On the fifth day the wall is wet. On the sixth there is water, as thin as a thread of wool, and it does not stop."
+        },
+        { "who": "smith", "says": "That is not much." },
+        { "who": "heroine", "says": "It is clean, though." },
+        {
+          "before": [{ "who": "smith", "feels": "touched" }, { "wait": 0.6 }],
+          "who": "smith",
+          "says": "It is clean. You did that with a spoon."
+        },
+        {
+          "says": "They sit there for a while with the lamp out, and listen to it run. It is a very small sound, and they have carried a lot of buckets for it."
+        }
+      ],
+      "goTo": "small-water"
+    },
+    "small-water": {
+      "lines": [
+        {
+          "before": [
+            { "leave": "smith" },
+            { "changePlace": "well with a little water" },
+            { "wait": 1 },
+            { "enter": "baker", "at": "farRight" },
+            { "enter": "beekeeper" },
+            { "wait": 0.4 }
+          ],
+          "says": "By the end of the week, the well is full enough for a bucket in the morning and one in the evening."
+        },
+        { "who": "baker", "says": "I can bake with that. Small ones. People will call them fine." },
+        { "who": "beekeeper", "feeling": "happy", "says": "And the bees have a bowl again. I put a stone in it, so that they do not fall in." },
+        {
+          "before": [{ "who": "baker", "feels": "amused" }],
+          "who": "baker",
+          "says": "And the river path can grow over, for all I care. My knees have asked me to say thank you."
+        }
+      ],
+      "ways": [
+        { "needs": ["the-village-knows"], "goTo": "a-full-jar" },
+        { "goTo": "quiet-bees" }
+      ]
+    },
+    "a-full-jar": {
+      "lines": [
+        { "who": "beekeeper", "feeling": "proud", "says": "I filled a jar. The dark honey, up to the edge. I carried it to the burrow myself." },
+        { "who": "heroine", "says": "And?" },
+        {
+          "before": [{ "who": "heroine", "feels": "sad" }, { "wait": 0.6 }],
+          "who": "beekeeper",
+          "feeling": "sad",
+          "says": "There is nobody there. The tracks go north."
+        },
+        { "who": "baker", "says": "So take the jar home again." },
+        { "who": "beekeeper", "feeling": "sad", "says": "No. I left it there. It is not ours." },
+        {
+          "before": [{ "who": "baker", "feels": "sad" }, { "who": "heroine", "feels": "sad" }, { "wait": 0.5 }],
+          "says": "The baker takes off his cap. Then he does not know what to do with it, and puts it on again."
+        }
+      ],
+      "goTo": "end"
+    },
+    "quiet-bees": {
+      "lines": [
+        {
+          "before": [{ "who": "beekeeper", "feels": "thoughtful" }],
+          "who": "beekeeper",
+          "says": "The bees were quiet for a whole night. Something large went by. North, I think."
+        }
+      ],
+      "ways": [
+        { "needs": ["beekeeper-heard-the-promise"], "goTo": "jar-too-late" },
+        { "needs": ["baker-heard-the-secret"], "goTo": "spoon-not-returned" },
+        { "goTo": "bars-off" }
+      ]
+    },
+    "jar-too-late": {
+      "lines": [
+        { "who": "baker", "feeling": "happy", "says": "The badger? Gone? Then I can take the bars off my window!" },
+        {
+          "before": [{ "wait": 0.6 }],
+          "who": "beekeeper",
+          "feeling": "sad",
+          "says": "I had a jar ready. The dark honey. I was only waiting for a good day to bring it."
+        },
+        { "who": "heroine", "feeling": "sad", "says": "I know." },
+        { "who": "beekeeper", "feeling": "sad", "says": "There were a lot of good days." }
+      ],
+      "goTo": "end"
+    },
+    "spoon-not-returned": {
+      "lines": [
+        { "who": "baker", "feeling": "sad", "says": "Gone? I still have bars on my window. Against a neighbor." },
+        {
+          "before": [{ "who": "baker", "feels": "touched" }, { "wait": 0.6 }],
+          "who": "baker",
+          "says": "I made it a bun this morning. With the first good water."
+        },
+        { "who": "heroine", "says": "Leave it by the burrow." },
+        { "who": "baker", "says": "It will get hard." },
+        {
+          "before": [{ "wait": 0.6 }],
+          "who": "baker",
+          "feeling": "sad",
+          "says": "Yes. I will leave it there."
+        }
+      ],
+      "goTo": "end"
+    },
+    "bars-off": {
+      "lines": [
+        { "who": "baker", "feeling": "happy", "says": "The badger? Gone? Then I can take the bars off my window!" },
+        {
+          "before": [{ "who": "baker", "feels": "thoughtful" }, { "wait": 0.6 }],
+          "who": "baker",
+          "says": "You do not look like somebody who has heard good news."
+        },
+        { "who": "heroine", "feeling": "tired", "says": "I am only tired. It was a small spoon." },
+        {
+          "before": [{ "who": "beekeeper", "feels": "thoughtful" }],
+          "who": "beekeeper",
+          "says": "We never found out what it wanted here."
+        },
+        {
+          "before": [{ "wait": 0.6 }],
+          "who": "heroine",
+          "feeling": "sad",
+          "says": "No."
+        }
+      ],
+      "goTo": "end"
+    }
+  },
+  "next": [{ "scene": "story/the-last-jar.json" }]
+}

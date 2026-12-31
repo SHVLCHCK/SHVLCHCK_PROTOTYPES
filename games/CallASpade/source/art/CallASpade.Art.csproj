@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Draws the pictures of Call a Spade. The game itself does not need it. docs/man/README.md says how to start it. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>Shvlchck.Games.CallASpade.Art</RootNamespace>
+    <!-- It draws hundreds of pictures, so it is fast in debug builds and tests too. -->
+    <Optimize>true</Optimize>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../../../../src/Shvlchck.Graphics/Shvlchck.Graphics.csproj" />
+    <ProjectReference Include="../../../../tools/Shvlchck.PixelArt/Shvlchck.PixelArt.csproj" />
+    <InternalsVisibleTo Include="Shvlchck.CallASpade.Tests" />
+  </ItemGroup>
+
+</Project>

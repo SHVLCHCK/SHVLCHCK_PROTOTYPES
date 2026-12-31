@@ -1,0 +1,9 @@
+{
+  "$schema": "../schemas/tracks.schema.json",
+  "formatVersion": 1,
+  "tracks": [
+    "tracks/meadow-loop.json",
+    "tracks/ridge-road.json",
+    "tracks/old-town.json"
+  ]
+}

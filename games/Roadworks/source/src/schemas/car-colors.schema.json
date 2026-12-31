@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "car-colors",
+  "description": "The colors that cars can have.",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "description": "The path from this file to its schema. The check command and code editors use it.",
+      "type": "string"
+    },
+    "formatVersion": {
+      "description": "The version of this file format. It changes only when older files stop working.",
+      "const": 1
+    },
+    "colors": {
+      "description": "The colors in the order of the menu. A new player has the first one. When the player takes the color of a computer driver, that driver gets the first one that nobody has.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "description": "Its name in drivers.json and in the player's own file. Players never see it. When it changes, a player who chose it gets the first color.",
+            "type": "string"
+          },
+          "name": {
+            "description": "Its name in the menu.",
+            "type": "string"
+          },
+          "color": {
+            "description": "The color itself.",
+            "type": "string",
+            "pattern": "^#([0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+            "patternErrorMessage": "a color such as \"#2b2b2b\", or \"#2b2b2b80\" for one that is half see-through",
+            "format": "color-hex"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "color"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "formatVersion",
+    "colors"
+  ],
+  "additionalProperties": false
+}

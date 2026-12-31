@@ -1,0 +1,196 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "badger",
+  "description": "The giant honey badger, which announces what it does and is hurt only while it is stuck.",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "description": "The path from this file to its schema. The check command and code editors use it.",
+      "type": "string"
+    },
+    "formatVersion": {
+      "description": "The version of this file format. It changes only when older files stop working.",
+      "const": 1
+    },
+    "name": {
+      "description": "The name that the player reads.",
+      "type": "string"
+    },
+    "sight": {
+      "description": "How many tiles far it sees. Walls, trees and heaps hide what is behind them.",
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 12
+    },
+    "heartsForCharge": {
+      "description": "How many hearts somebody loses whom it runs into.",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "heartsForBurst": {
+      "description": "How many hearts somebody loses who stands where it bursts up.",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "turnsStuck": {
+      "description": "How many of its turns it misses in a ditch before it climbs out. Every blow counts until then.",
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 100
+    },
+    "stages": {
+      "description": "How it gets angrier, from the calmest stage to the angriest. The 'hearts' of the first one are those with which it begins.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "hearts": {
+            "description": "The stage begins as soon as the badger has this many hearts left.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          },
+          "chargeSteps": {
+            "description": "How many tiles far it charges. A wall, the edge of the map and ground that no raider has ever seen end the way earlier.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          },
+          "burrowSteps": {
+            "description": "How many tiles away it can burst up after it has dug itself in, counted like steps.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          },
+          "calls": {
+            "description": "Whom it calls when the stage begins. They are names from pieces.json. They come out of the holes of the map, one after the other, and a hole shows them one round before. Leave it out when it calls nobody.",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "leavesCloud": {
+            "description": "True when it leaves a stink cloud each time it climbs out of a ditch.",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "hearts",
+          "chargeSteps",
+          "burrowSteps",
+          "leavesCloud"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "cloud": {
+      "description": "The stink cloud that it leaves when it climbs out of a ditch and is angry enough.",
+      "type": "object",
+      "properties": {
+        "hearts": {
+          "description": "How many hearts somebody loses who ends a turn in it, raiders too.",
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "reach": {
+          "description": "How many tiles far it goes around the badger, also diagonally. 0 is only where the badger stands.",
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10
+        },
+        "rounds": {
+          "description": "For how many rounds it stays. A new cloud takes the place of the old one.",
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100
+        }
+      },
+      "required": [
+        "hearts",
+        "reach",
+        "rounds"
+      ],
+      "additionalProperties": false
+    },
+    "choosing": {
+      "description": "How the computer chooses what the badger announces. It never thinks of a ditch that somebody could still dig.",
+      "type": "object",
+      "properties": {
+        "heartTaken": {
+          "description": "What each heart is worth that a villager would lose by staying where they are.",
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10000
+        },
+        "somebodyOut": {
+          "description": "What it is worth more when a villager would be out.",
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10000
+        },
+        "heartOfFriend": {
+          "description": "What each heart costs that one of its own raiders would lose by staying where they are.",
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10000
+        },
+        "friendNear": {
+          "description": "What it is worth for each raider who is near a villager whom it would hit. The villager has to run, and the raider is there already.",
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10000
+        },
+        "nearSteps": {
+          "description": "How many tiles away counts as near.",
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100
+        },
+        "stepAway": {
+          "description": "What each tile costs between the place where it ends up and the nearest villager.",
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10000
+        },
+        "ditchInTheWay": {
+          "description": "What it costs to come to a ditch that is there already. It never thinks of one that somebody could still dig.",
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10000
+        },
+        "almostEqual": {
+          "description": "How far a choice may be below the best one, so that chance can still choose it. 0 always takes the best one.",
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10000
+        }
+      },
+      "required": [
+        "heartTaken",
+        "somebodyOut",
+        "heartOfFriend",
+        "friendNear",
+        "nearSteps",
+        "stepAway",
+        "ditchInTheWay",
+        "almostEqual"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "formatVersion",
+    "name",
+    "sight",
+    "heartsForCharge",
+    "heartsForBurst",
+    "turnsStuck",
+    "stages",
+    "cloud",
+    "choosing"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,700 @@
+{
+  "$schema": "../../schemas/scene.schema.json",
+  "formatVersion": 1,
+  "title": "Something at the window",
+  "beginnings": [
+    { "needs": ["child-heard-the-secret"], "goTo": "badger-game" },
+    { "needs": ["baker-heard-the-secret"], "goTo": "quiet-baker" },
+    { "goTo": "crooked-lid" }
+  ],
+  "parts": {
+    "badger-game": {
+      "lines": [
+        {
+          "before": [
+            { "playStinger": "areaEntered" },
+            { "changePlace": "well" },
+            { "wait": 0.8 },
+            { "enter": "heroine" },
+            { "enter": "child" },
+            { "enter": "beekeeper", "at": "farRight" },
+            { "wait": 0.3 }
+          ],
+          "says": "The next morning. The child rides across the square on a stick, and the stick snores."
+        },
+        { "who": "beekeeper", "says": "What is that game?" },
+        { "who": "child", "feeling": "proud", "says": "It's a badger. You have to go down and down, and then you scratch its ear." },
+        {
+          "before": [{ "who": "beekeeper", "feels": "stern" }],
+          "who": "beekeeper",
+          "says": "Badgers do not like that."
+        },
+        { "who": "child", "says": "This one does. I know it from somebody." },
+        {
+          "before": [{ "wait": 0.5 }, { "who": "beekeeper", "lookAt": "heroine" }],
+          "who": "beekeeper",
+          "says": "From whom?"
+        },
+        {
+          "before": [{ "who": "child", "feels": "thoughtful" }],
+          "who": "child",
+          "says": "From a girl. She is very old now. Or very dead. But she was nice."
+        },
+        { "who": "heroine", "says": "Mind the edge of the well." },
+        {
+          "before": [{ "leave": "child" }, { "leave": "beekeeper" }, { "wait": 0.4 }],
+          "says": "By noon there are three children with sticks. All of them snore."
+        }
+      ],
+      "goTo": "smith-at-the-edge"
+    },
+    "quiet-baker": {
+      "lines": [
+        {
+          "before": [
+            { "playStinger": "areaEntered" },
+            { "changePlace": "well" },
+            { "wait": 0.8 },
+            { "enter": "heroine" },
+            { "enter": "baker" },
+            { "who": "baker", "feels": "sad" },
+            { "enter": "beekeeper", "at": "farRight" },
+            { "wait": 0.3 }
+          ],
+          "says": "The next morning. The baker sits on the edge of the well and says nothing. People walk around him in a circle."
+        },
+        { "who": "beekeeper", "says": "Is he ill?" },
+        {
+          "before": [{ "who": "baker", "feels": "thoughtful" }],
+          "who": "baker",
+          "says": "I am thinking."
+        },
+        { "who": "beekeeper", "says": "Since when?" },
+        {
+          "who": "baker",
+          "feeling": "sad",
+          "says": "Since a pot. I mean, since yesterday. If somebody brings you something every winter, and one winter they do not come. What do you do?"
+        },
+        { "who": "beekeeper", "says": "I go and look." },
+        { "who": "baker", "feeling": "sad", "says": "And if you cannot, because they would chase you out of the yard?" },
+        {
+          "before": [{ "who": "beekeeper", "feels": "thoughtful" }, { "wait": 0.6 }],
+          "who": "beekeeper",
+          "says": "Then I wait, I suppose."
+        },
+        { "who": "baker", "feeling": "sad", "says": "Yes. That is what I thought, too." },
+        {
+          "before": [{ "leave": "baker" }, { "leave": "beekeeper" }, { "wait": 0.4 }],
+          "says": "He gets up and carries two buckets to the hives. Nobody has asked him to."
+        }
+      ],
+      "goTo": "smith-at-the-edge"
+    },
+    "crooked-lid": {
+      "lines": [
+        {
+          "before": [{ "playStinger": "areaEntered" }, { "changePlace": "well" }, { "wait": 0.8 }, { "enter": "heroine" }, { "enter": "child" }, { "wait": 0.3 }],
+          "says": "The next morning. The child sits by the well with a pot, and whispers into it."
+        },
+        {
+          "before": [{ "who": "heroine", "feels": "amused" }],
+          "who": "heroine",
+          "says": "What are you telling it?"
+        },
+        {
+          "before": [{ "who": "child", "feels": "stern" }],
+          "who": "child",
+          "says": "It's a secret. I'm not telling you either."
+        },
+        { "who": "heroine", "says": "That is fair." },
+        { "who": "child", "says": "You could tell me yours, and I tell you mine. Then we both know two." },
+        {
+          "before": [{ "who": "heroine", "feels": "touched" }, { "wait": 0.6 }],
+          "who": "heroine",
+          "says": "Maybe later."
+        },
+        { "who": "child", "feeling": "sad", "says": "That's what you always say." },
+        {
+          "before": [{ "leave": "child" }, { "wait": 0.4 }],
+          "says": "The child takes the pot away, and puts a lid on it. It is on crooked."
+        }
+      ],
+      "goTo": "smith-at-the-edge"
+    },
+    "smith-at-the-edge": {
+      "lines": [
+        {
+          "before": [{ "enter": "smith" }, { "who": "smith", "feels": "thoughtful" }, { "wait": 0.3 }],
+          "who": "smith",
+          "says": "You did not sleep."
+        },
+        { "who": "heroine", "feeling": "tired", "says": "I counted jars." },
+        { "who": "smith", "says": "That is what the bees are for. How many are there?" },
+        { "who": "heroine", "says": "One more, I think. It hums differently on that side." },
+        { "who": "smith", "says": "And then?" },
+        { "who": "heroine", "says": "Then there is water, or there is nothing." },
+        { "who": "smith", "says": "Hm. I made you a new blade. It is the good iron." },
+        { "who": "heroine", "says": "You said that the last one was the good iron." },
+        { "who": "smith", "feeling": "proud", "says": "That was good. This is the good one." },
+        { "who": "smith", "says": "It is deep now. I can hold the rope, or I can come along." }
+      ],
+      "choices": [
+        { "text": "Come along. Four ears are better.", "goTo": "come-along" },
+        { "text": "Hold the rope. I trust it more with you.", "goTo": "hold-the-rope" }
+      ]
+    },
+    "come-along": {
+      "sets": ["smith-came-along"],
+      "lines": [
+        { "who": "heroine", "says": "Come along. Four ears are better than two." },
+        { "who": "smith", "says": "Then who holds the rope?" },
+        { "who": "heroine", "says": "The hook. You made it." },
+        { "who": "smith", "feeling": "proud", "says": "Hm. It is a good hook." },
+        {
+          "before": [{ "wait": 0.5 }],
+          "says": "He ties the knot three times, and then he looks at it once more from below."
+        }
+      ],
+      "goTo": "fourth-jar"
+    },
+    "hold-the-rope": {
+      "lines": [
+        { "who": "heroine", "says": "Hold the rope. I trust it more with you." },
+        { "who": "smith", "says": "Good. I like the light up here." },
+        {
+          "before": [{ "wait": 0.5 }],
+          "says": "He holds it for as long as it takes to hear the shovel stop. Then he ties it to the hook, and climbs down after her."
+        }
+      ],
+      "goTo": "fourth-jar"
+    },
+    "fourth-jar": {
+      "lines": [
+        {
+          "before": [
+            { "leave": "smith" },
+            { "changePlace": "oldest shaft" },
+            { "playSound": "rope" },
+            { "wait": 0.8 },
+            { "enter": "smith" },
+            { "playSound": "dig" },
+            { "wait": 0.5 },
+            { "playSound": "knock" },
+            { "wait": 0.6 }
+          ],
+          "says": "The fourth jar is the deepest one. It sits in the wall the wrong way around."
+        },
+        {
+          "before": [
+            { "who": "smith", "feels": "thoughtful" },
+            { "changePlace": "oldest shaft found" },
+            { "enter": "badger of long ago" },
+            { "wait": 0.4 },
+            { "who": "heroine", "lookAt": "badger of long ago" },
+            { "who": "smith", "lookAt": "badger of long ago" }
+          ],
+          "who": "smith",
+          "says": "Somebody pushed that in from behind."
+        },
+        { "who": "heroine", "says": "From behind there is only earth." },
+        {
+          "before": [{ "who": "smith", "feels": "surprised" }],
+          "who": "smith",
+          "says": "Somebody large, then."
+        },
+        { "who": "heroine", "says": "It is one of our honey jars. Licked clean. And there are claw marks in the wax." },
+        {
+          "before": [{ "playSound": "hum" }, { "wait": 0.8 }],
+          "who": "smith",
+          "says": "My rod hits stone below us. A big one. It rings."
+        },
+        { "who": "heroine", "says": "The old stone." },
+        { "who": "smith", "says": "Tomorrow. I do not meet stones at night." },
+        {
+          "before": [
+            { "leave": "smith" },
+            { "changePlace": "room at night" },
+            { "wait": 0.8 }
+          ],
+          "says": "Night, and rain. Grandmother snores in the next room. The jar stands on the table."
+        },
+        {
+          "before": [
+            { "who": "heroine", "feels": "surprised" },
+            { "playSound": "paws" },
+            { "wait": 0.8 }
+          ],
+          "says": "Three knocks, low on the window."
+        },
+        {
+          "before": [{ "playStinger": "bossAppears" }, { "enter": "badger" }, { "wait": 0.5 }],
+          "who": "badger",
+          "says": "Do not get up. I am only looking at the weather."
+        },
+        {
+          "before": [{ "who": "heroine", "feels": "amused" }],
+          "who": "heroine",
+          "says": "It is dark."
+        },
+        { "who": "badger", "says": "Then it is dark weather." },
+        {
+          "before": [{ "who": "badger", "feels": "stern" }, { "wait": 0.5 }],
+          "who": "badger",
+          "says": "You are digging in my mother's well."
+        }
+      ],
+      "ways": [
+        { "needs": ["told-the-village"], "goTo": "village-talks" },
+        { "goTo": "village-is-silent" }
+      ]
+    },
+    "village-talks": {
+      "lines": [
+        {
+          "before": [{ "who": "badger", "feels": "stern" }],
+          "who": "badger",
+          "says": "And now the whole village talks about honey. Loudly. I am hungry, and I have to hear that."
+        }
+      ],
+      "goTo": "collecting"
+    },
+    "village-is-silent": {
+      "lines": [
+        {
+          "before": [{ "who": "badger", "feels": "stern" }],
+          "who": "badger",
+          "says": "Three pots broke. I have good ears. And nobody said one word about it. I listened for that too."
+        }
+      ],
+      "goTo": "collecting"
+    },
+    "collecting": {
+      "lines": [
+        { "who": "badger", "feeling": "proud", "says": "I was not stealing last year. I was collecting." },
+        {
+          "before": [{ "who": "heroine", "feels": "stern" }],
+          "who": "heroine",
+          "says": "You nearly broke the Heartroot."
+        },
+        { "who": "badger", "says": "I went to shut off the water. Who does not pay does not drink. The root was in the way." },
+        { "who": "heroine", "says": "It holds up the world." },
+        {
+          "before": [{ "who": "badger", "feels": "surprised" }],
+          "who": "badger",
+          "says": "Nobody told me. There was no sign."
+        },
+        {
+          "before": [{ "who": "badger", "feels": "sad" }, { "wait": 0.5 }],
+          "says": "The rain runs down its nose. It does not say anything about that."
+        },
+        { "who": "heroine", "says": "Grandmother said that there is always bread for you." },
+        { "who": "badger", "says": "One slice. In winter. I ate it standing up. That does not count as a visit." },
+        { "who": "heroine", "says": "And the cards?" },
+        {
+          "before": [{ "who": "badger", "feels": "proud" }],
+          "who": "badger",
+          "says": "The table was crooked."
+        }
+      ],
+      "choices": [
+        { "text": "Put a spoon of honey on the sill.", "goTo": "spoon-of-honey" },
+        { "text": "Leave it shut, and ask what it wants.", "goTo": "through-the-glass" }
+      ]
+    },
+    "spoon-of-honey": {
+      "sets": ["fed-the-badger"],
+      "lines": [
+        {
+          "before": [{ "changePlace": "room at night with honey" }],
+          "says": "She opens the window and puts a spoon of honey on the sill. The spoon comes back very clean."
+        },
+        {
+          "before": [{ "who": "badger", "feels": "thoughtful" }],
+          "who": "badger",
+          "says": "This honey is thin."
+        },
+        {
+          "before": [{ "who": "badger", "feels": "amused" }, { "wait": 0.6 }],
+          "who": "badger",
+          "says": "I will need another spoon, to be sure."
+        },
+        {
+          "before": [{ "who": "heroine", "feels": "amused" }],
+          "who": "heroine",
+          "says": "And?"
+        },
+        { "who": "badger", "says": "It is still thin. I was right." }
+      ],
+      "goTo": "chipped-claw"
+    },
+    "through-the-glass": {
+      "lines": [
+        { "who": "heroine", "says": "I can hear you well enough through the glass. What do you want?" },
+        {
+          "before": [{ "who": "badger", "feels": "sad" }],
+          "who": "badger",
+          "says": "Of course. The glass. I would only make the floor wet."
+        },
+        {
+          "before": [{ "wait": 0.6 }],
+          "says": "Its breath covers the window. A paw wipes it clean, and leaves mud."
+        },
+        {
+          "before": [{ "who": "badger", "feels": "proud" }],
+          "who": "badger",
+          "says": "I want nothing. I never want anything. Ask anybody."
+        }
+      ],
+      "goTo": "chipped-claw"
+    },
+    "chipped-claw": {
+      "lines": [
+        {
+          "before": [{ "who": "badger", "lookAt": "badger of long ago" }, { "who": "badger", "feels": "surprised" }],
+          "who": "badger",
+          "says": "That pot has claw marks."
+        },
+        { "who": "heroine", "says": "Yours?" },
+        {
+          "before": [{ "who": "badger", "feels": "thoughtful" }],
+          "who": "badger",
+          "says": "Mine are straight. In that one, the second claw is broken."
+        },
+        {
+          "before": [{ "who": "badger", "feels": "touched" }, { "wait": 0.8 }],
+          "who": "badger",
+          "feeling": "whisper",
+          "says": "She broke it on a stone."
+        },
+        {
+          "before": [{ "who": "badger", "feels": "stern" }, { "wait": 0.5 }],
+          "who": "badger",
+          "says": "It means nothing to me. What will you do with it?"
+        }
+      ],
+      "choices": [
+        { "text": "Come in. It is from your family.", "goTo": "badger-listens" },
+        { "text": "Everybody should hear this.", "goTo": "village-listens" },
+        { "text": "I hear it alone first, then I tell you.", "goTo": "nobody-listens" }
+      ]
+    },
+    "badger-listens": {
+      "sets": ["badger-heard-its-mother"],
+      "lines": [
+        { "who": "heroine", "says": "Come in. It is from your family." },
+        {
+          "before": [{ "who": "badger", "feels": "proud" }],
+          "who": "badger",
+          "says": "I am not coming in. I was going in this direction anyway."
+        },
+        {
+          "before": [{ "who": "badger", "feels": "touched" }, { "wait": 0.6 }],
+          "says": "The floor complains. The badger sits down by the fire, as far from the jar as the room allows."
+        }
+      ],
+      "goTo": "mother"
+    },
+    "village-listens": {
+      "sets": ["village-heard-the-mother"],
+      "lines": [
+        { "who": "heroine", "says": "Everybody should hear this. I will wake the village." },
+        {
+          "before": [{ "who": "badger", "feels": "sad" }],
+          "who": "badger",
+          "says": "Lamps. And spoons. I know how that goes."
+        },
+        {
+          "before": [{ "leave": "badger" }, { "wait": 0.8 }],
+          "says": "When she looks again, there is only rain in the window. Then the lamps come."
+        },
+        {
+          "before": [
+            { "enter": "baker", "at": "farRight" },
+            { "who": "baker", "feels": "stern" },
+            { "enter": "beekeeper" },
+            { "enter": "child" },
+            { "wait": 0.3 }
+          ],
+          "who": "baker",
+          "says": "In the middle of the night! It had better be a good pot."
+        },
+        { "who": "beekeeper", "feeling": "afraid", "says": "Six of us, if grandmother wakes up. And one jar. I do not like that number." },
+        { "who": "child", "feeling": "happy", "says": "Is it the badger's? It smells like badger! Everybody, smell it!" }
+      ],
+      "goTo": "mother"
+    },
+    "nobody-listens": {
+      "lines": [
+        { "who": "heroine", "says": "I will hear it alone first. Then I will tell you." },
+        {
+          "before": [{ "who": "badger", "feels": "sad" }],
+          "who": "badger",
+          "says": "You will tell me. About my own..."
+        },
+        {
+          "before": [{ "wait": 0.6 }],
+          "who": "badger",
+          "feeling": "proud",
+          "says": "As you like. I have things to dig."
+        },
+        {
+          "before": [{ "who": "heroine", "feels": "sad" }, { "leave": "badger" }, { "wait": 0.8 }],
+          "says": "The window is empty. On the glass there is still a round spot from its nose."
+        }
+      ],
+      "goTo": "mother"
+    },
+    "mother": {
+      "lines": [
+        {
+          "before": [
+            { "open": "badger of long ago" },
+            { "playStinger": "discovery" },
+            { "who": "badger", "feels": "surprised" },
+            { "who": "child", "feels": "afraid" },
+            { "who": "baker", "feels": "afraid" },
+            { "wait": 3.2 }
+          ],
+          "says": "The wax tears. The voice is so low that the spoons ring in the drawer."
+        },
+        {
+          "before": [{ "who": "badger", "feels": "touched" }, { "who": "heroine", "feels": "surprised" }, { "who": "child", "feels": "surprised" }],
+          "who": "badger of long ago",
+          "says": "Small ones. You talk into pots. So will I."
+        },
+        {
+          "before": [{ "who": "badger", "feels": "touched" }],
+          "who": "badger of long ago",
+          "says": "We dug until the stone was cold, and then the water came."
+        },
+        {
+          "before": [{ "who": "badger", "feels": "thoughtful" }, { "who": "heroine", "feels": "touched" }],
+          "who": "badger of long ago",
+          "says": "A little one rode on my back. She brought me honey, every winter. She grew big, and then she grew old."
+        },
+        {
+          "before": [{ "who": "badger", "feels": "sad" }, { "who": "heroine", "feels": "sad" }, { "who": "beekeeper", "feels": "sad" }],
+          "who": "badger of long ago",
+          "says": "One winter there was no jar. So I knew."
+        },
+        {
+          "before": [{ "who": "badger", "feels": "sad" }, { "who": "baker", "feels": "sad" }],
+          "who": "badger of long ago",
+          "says": "I rolled the stone over the water, and I went to sleep."
+        },
+        {
+          "before": [
+            { "who": "badger", "feels": "surprised" },
+            { "who": "heroine", "feels": "touched" },
+            { "who": "beekeeper", "feels": "surprised" }
+          ],
+          "who": "badger of long ago",
+          "says": "Then I heard your cubs cry at the well. I rolled it back. I want no honey for that."
+        },
+        {
+          "before": [{ "who": "badger", "feels": "touched" }, { "who": "baker", "feels": "sad" }, { "who": "beekeeper", "feels": "sad" }],
+          "who": "badger of long ago",
+          "says": "My own cub will ask for what is ours. Do not call my cub a thief."
+        },
+        {
+          "before": [{ "who": "badger", "feels": "surprised" }, { "who": "heroine", "feels": "amused" }, { "who": "child", "feels": "amused" }],
+          "who": "badger of long ago",
+          "says": "It is proud, and it talks too loud. It is not as hard as it sounds."
+        },
+        {
+          "before": [{ "who": "badger", "feels": "touched" }, { "who": "heroine", "feels": "amused" }],
+          "who": "badger of long ago",
+          "says": "Say please. It likes that."
+        },
+        {
+          "before": [
+            { "who": "badger", "feels": "sad" },
+            { "who": "heroine", "feels": "touched" },
+            { "wait": 0.8 },
+            { "playSound": "jar-breaks" },
+            { "leave": "badger of long ago" },
+            { "wait": 0.8 }
+          ],
+          "says": "The jar falls apart. Inside, the clay is scratched all over, as if somebody had looked for the last drop."
+        }
+      ],
+      "ways": [
+        { "needs": ["badger-heard-its-mother"], "goTo": "badger-after" },
+        { "needs": ["village-heard-the-mother"], "goTo": "village-after" },
+        { "goTo": "alone-after" }
+      ]
+    },
+    "badger-after": {
+      "lines": [
+        {
+          "before": [{ "who": "badger", "feels": "sad" }, { "wait": 1 }],
+          "who": "badger",
+          "says": "There is smoke in here."
+        },
+        {
+          "before": [{ "who": "heroine", "feels": "touched" }],
+          "who": "heroine",
+          "says": "Yes."
+        },
+        {
+          "before": [{ "who": "badger", "feels": "touched" }],
+          "who": "badger",
+          "says": "I do not talk too loud."
+        },
+        {
+          "before": [{ "who": "heroine", "feels": "amused" }],
+          "who": "heroine",
+          "says": "No."
+        },
+        {
+          "before": [{ "who": "badger", "feels": "sad" }, { "wait": 0.8 }],
+          "who": "badger",
+          "says": "She gave you the water for nothing. She never told me that."
+        },
+        {
+          "before": [{ "who": "badger", "feels": "sad" }],
+          "who": "badger",
+          "says": "All those years I thought she had lost count."
+        },
+        {
+          "before": [{ "who": "badger", "feels": "sad" }, { "wait": 0.6 }],
+          "who": "badger",
+          "feeling": "whisper",
+          "says": "My claws are cold. That is not the same as sad."
+        }
+      ],
+      "choices": [
+        { "text": "Put a log on the fire.", "goTo": "log" },
+        { "text": "There is still soup.", "goTo": "soup" }
+      ]
+    },
+    "log": {
+      "lines": [
+        {
+          "before": [{ "wait": 0.6 }],
+          "says": "She puts a log on the fire, and looks somewhere else. She takes her time with it."
+        },
+        {
+          "before": [{ "who": "badger", "feels": "touched" }],
+          "who": "badger",
+          "says": "You are not looking."
+        },
+        { "who": "heroine", "says": "No." },
+        {
+          "before": [{ "who": "badger", "feels": "touched" }],
+          "who": "badger",
+          "says": "Good. Go on with that."
+        }
+      ],
+      "goTo": "two-halves"
+    },
+    "soup": {
+      "lines": [
+        { "who": "heroine", "says": "There is still soup." },
+        {
+          "before": [{ "who": "badger", "feels": "proud" }],
+          "who": "badger",
+          "says": "I am not hungry."
+        },
+        {
+          "before": [{ "wait": 0.5 }],
+          "says": "The pot is empty before the sentence is over."
+        },
+        { "who": "badger", "says": "There was a frog in this." },
+        { "who": "heroine", "says": "Grandmother let it go." },
+        {
+          "before": [{ "who": "badger", "feels": "amused" }],
+          "who": "badger",
+          "says": "A pity."
+        }
+      ],
+      "goTo": "two-halves"
+    },
+    "two-halves": {
+      "lines": [
+        {
+          "before": [{ "wait": 0.6 }],
+          "says": "She puts the two halves into a cloth, and ties it. The badger takes it between its teeth, very carefully."
+        },
+        {
+          "before": [{ "who": "badger", "feels": "touched" }],
+          "who": "badger",
+          "says": "I am only taking this because you would lose it."
+        },
+        {
+          "before": [{ "leave": "badger" }, { "wait": 0.6 }],
+          "says": "It goes out into the rain. It does not slam the window. It closes it."
+        }
+      ],
+      "goTo": "end"
+    },
+    "village-after": {
+      "lines": [
+        {
+          "before": [{ "wait": 0.8 }],
+          "who": "beekeeper",
+          "feeling": "sad",
+          "says": "And she let it run. All those years, for nothing."
+        },
+        { "who": "baker", "feeling": "sad", "says": "I chased it out of my yard. I shouted at it. I called it things." },
+        {
+          "before": [{ "who": "child", "feels": "amused" }],
+          "who": "child",
+          "says": "Its mother says that it is too loud. Mine says that about me!"
+        },
+        {
+          "before": [{ "who": "baker", "feels": "touched" }],
+          "who": "baker",
+          "says": "That is how mothers say it."
+        },
+        {
+          "before": [{ "enter": "grandmother", "at": "middle" }, { "who": "grandmother", "feels": "touched" }, { "wait": 0.4 }],
+          "who": "grandmother",
+          "says": "So that is where she went, with her coat on."
+        },
+        {
+          "before": [{ "wait": 0.6 }],
+          "who": "heroine",
+          "feeling": "sad",
+          "says": "It was here. At the window, just now."
+        },
+        { "who": "beekeeper", "says": "And where is it?" },
+        { "who": "heroine", "feeling": "sad", "says": "It saw the lamps." },
+        {
+          "before": [{ "who": "baker", "feels": "sad" }, { "who": "beekeeper", "feels": "sad" }, { "wait": 0.6 }],
+          "says": "Nobody says anything. The baker puts down the spoon that he brought."
+        }
+      ],
+      "goTo": "end"
+    },
+    "alone-after": {
+      "lines": [
+        {
+          "before": [{ "who": "heroine", "feels": "touched" }, { "wait": 0.8 }],
+          "who": "heroine",
+          "says": "That was its mother."
+        },
+        {
+          "before": [{ "wait": 0.6 }],
+          "who": "heroine",
+          "feeling": "sad",
+          "says": "And I sent it out into the rain."
+        },
+        { "says": "In the next room, the snoring has stopped." },
+        {
+          "before": [{ "enter": "grandmother" }, { "wait": 0.4 }],
+          "who": "grandmother",
+          "says": "Who was here?"
+        },
+        { "who": "heroine", "feeling": "sad", "says": "Nobody. The weather." },
+        {
+          "before": [{ "who": "grandmother", "feels": "stern" }],
+          "who": "grandmother",
+          "says": "The weather has left hair on my window."
+        }
+      ],
+      "goTo": "end"
+    }
+  },
+  "next": [{ "scene": "story/the-stone.json" }]
+}

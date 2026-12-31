@@ -1,0 +1,24 @@
+{
+  "$schema": "../../../../../../schemas/conversation.schema.json",
+  "formatVersion": 1,
+  "beginnings": [
+    { "goTo": "hello" }
+  ],
+  "parts": {
+    "hello": {
+      "lines": [
+        { "says": "The storm has blown itself out." },
+        { "who": "Grandmother", "says": "Sit down, badger. There is bread." },
+        { "who": "Badger", "says": "I am not staying. I lost. I am leaving." },
+        { "who": "Grandmother", "says": "You lost. Nobody said you have to starve." },
+        { "who": "Badger", "says": "...One slice." },
+        { "who": "Badger", "says": "With honey?" },
+        { "who": "Grandmother", "says": "With a little honey." },
+        { "who": "Badger", "says": "Do not think this makes us friends. Next winter I will win. I will practice." },
+        { "says": "It ate, it grumbled, and it went back into the snow." },
+        { "who": "Grandmother", "says": "Well played, child. Now go to bed. Spring will need your shovel." }
+      ],
+      "goTo": "end"
+    }
+  }
+}

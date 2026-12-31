@@ -1,0 +1,317 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "scenery",
+  "description": "The painted pictures of the places, their things and the jars. The art program of the game writes this file together with them.",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "description": "The path from this file to its schema. The check command and code editors use it.",
+      "type": "string"
+    },
+    "formatVersion": {
+      "description": "The version of this file format. It changes only when older files stop working.",
+      "const": 1
+    },
+    "thingsPicture": {
+      "description": "The picture with all things.",
+      "type": "string",
+      "x-dataFile": ".png"
+    },
+    "jarsPicture": {
+      "description": "The picture with all jars.",
+      "type": "string",
+      "x-dataFile": ".png"
+    },
+    "pictures": {
+      "description": "The painted places by their names.",
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "layers": {
+            "description": "The pictures, from the back to the front.",
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "picture": {
+                  "description": "The picture. Its sides fit together, and its left edge is at the middle of the stage.",
+                  "type": "string",
+                  "x-dataFile": ".png"
+                },
+                "speed": {
+                  "description": "How fast it moves when the view moves: near 0 when it is far away, and 1 when it is as near as the jars.",
+                  "type": "number",
+                  "minimum": 0.01,
+                  "maximum": 1
+                },
+                "isInFront": {
+                  "description": "Whether it is in front of the people.",
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "picture",
+                "speed",
+                "isInFront"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "layers"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "things": {
+      "description": "The things that a place can have, by their names.",
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "picture": {
+            "description": "The painted place where it belongs.",
+            "type": "string"
+          },
+          "layer": {
+            "description": "The number of the layer on which it is, from 0 for the one in the back.",
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 20
+          },
+          "x": {
+            "description": "Where its middle is, from the middle of the layer.",
+            "type": "integer",
+            "minimum": -4096,
+            "maximum": 4096
+          },
+          "y": {
+            "description": "Where its lower edge is, from that of the layer.",
+            "type": "integer",
+            "minimum": -4096,
+            "maximum": 4096
+          },
+          "width": {
+            "description": "Its width.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 4096
+          },
+          "height": {
+            "description": "Its height.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 4096
+          },
+          "secondsPerFrame": {
+            "description": "How long each of its pictures shows, in seconds, when it has more than one.",
+            "type": "number",
+            "minimum": 0.02,
+            "maximum": 60
+          },
+          "frames": {
+            "description": "Its pictures, which follow each other all the time.",
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "x": {
+                  "description": "The column of pixels.",
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 8191
+                },
+                "y": {
+                  "description": "The row of pixels, from the top.",
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 8191
+                }
+              },
+              "required": [
+                "x",
+                "y"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "picture",
+          "layer",
+          "x",
+          "y",
+          "width",
+          "height",
+          "secondsPerFrame",
+          "frames"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "jars": {
+      "description": "The jars, by their names in cast.json.",
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "width": {
+            "description": "The width of each part.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 4096
+          },
+          "height": {
+            "description": "The height of each part.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 4096
+          },
+          "openingY": {
+            "description": "The height of its opening.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 4096
+          },
+          "body": {
+            "description": "The open jar.",
+            "type": "object",
+            "properties": {
+              "x": {
+                "description": "The column of pixels.",
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 8191
+              },
+              "y": {
+                "description": "The row of pixels, from the top.",
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 8191
+              }
+            },
+            "required": [
+              "x",
+              "y"
+            ],
+            "additionalProperties": false
+          },
+          "seal": {
+            "description": "The wax or the lid.",
+            "type": "object",
+            "properties": {
+              "x": {
+                "description": "The column of pixels.",
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 8191
+              },
+              "y": {
+                "description": "The row of pixels, from the top.",
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 8191
+              }
+            },
+            "required": [
+              "x",
+              "y"
+            ],
+            "additionalProperties": false
+          },
+          "glow": {
+            "description": "Where the light of the voice comes out.",
+            "type": "object",
+            "properties": {
+              "x": {
+                "description": "The column of pixels.",
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 8191
+              },
+              "y": {
+                "description": "The row of pixels, from the top.",
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 8191
+              }
+            },
+            "required": [
+              "x",
+              "y"
+            ],
+            "additionalProperties": false
+          },
+          "leftHalf": {
+            "description": "The left half after it broke.",
+            "type": "object",
+            "properties": {
+              "x": {
+                "description": "The column of pixels.",
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 8191
+              },
+              "y": {
+                "description": "The row of pixels, from the top.",
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 8191
+              }
+            },
+            "required": [
+              "x",
+              "y"
+            ],
+            "additionalProperties": false
+          },
+          "rightHalf": {
+            "description": "The right half.",
+            "type": "object",
+            "properties": {
+              "x": {
+                "description": "The column of pixels.",
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 8191
+              },
+              "y": {
+                "description": "The row of pixels, from the top.",
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 8191
+              }
+            },
+            "required": [
+              "x",
+              "y"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "width",
+          "height",
+          "openingY",
+          "body",
+          "seal",
+          "glow",
+          "leftHalf",
+          "rightHalf"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "formatVersion",
+    "thingsPicture",
+    "jarsPicture",
+    "pictures",
+    "things",
+    "jars"
+  ],
+  "additionalProperties": false
+}

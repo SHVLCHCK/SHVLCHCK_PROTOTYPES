@@ -1,0 +1,21 @@
+{
+  "$schema": "../../../../../schemas/music.schema.json",
+  "formatVersion": 1,
+  "song": "songs/roadworks.song",
+  "volume": 0.5,
+  "menuVolume": 0.7,
+  "pauseVolume": 0.35,
+  "moods": [
+    { "name": "lastLap", "state": "last lap" },
+    { "name": "race", "state": "race" }
+  ],
+  "places": {
+    "menus": { "state": "menus" },
+    "track": {}
+  },
+  "tunes": [
+    { "name": "win", "tune": "victory" },
+    { "name": "finish", "tune": "gameOver" },
+    { "name": "bestLap", "tune": "levelUp" }
+  ]
+}

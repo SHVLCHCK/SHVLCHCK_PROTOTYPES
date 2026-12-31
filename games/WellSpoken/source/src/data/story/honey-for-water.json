@@ -1,0 +1,326 @@
+{
+  "$schema": "../../schemas/scene.schema.json",
+  "formatVersion": 1,
+  "title": "Honey for water",
+  "beginnings": [{ "goTo": "everybody-at-the-well" }],
+  "parts": {
+    "everybody-at-the-well": {
+      "lines": [
+        {
+          "before": [{ "changePlace": "well" }, { "wait": 0.8 }, { "enter": "heroine" }, { "enter": "beekeeper" }, { "enter": "child" }, { "wait": 0.4 }],
+          "says": "In the morning everybody is at the well, and for once nobody gives advice."
+        },
+        { "who": "beekeeper", "feeling": "proud", "says": "One full jar. The dark honey, from under the lime trees. I held it against the light three times." },
+        {
+          "before": [{ "enter": "baker", "at": "farRight" }, { "wait": 0.3 }],
+          "who": "baker",
+          "says": "And buns. The last flour, and river water. Nobody should meet the truth hungry."
+        },
+        {
+          "before": [
+            { "who": "child", "feels": "surprised" },
+            { "who": "baker", "feels": "afraid" },
+            { "enter": "badger", "at": "middle" },
+            { "wait": 0.8 }
+          ],
+          "says": "The grass by the fence moves. Then the fence does."
+        },
+        {
+          "before": [{ "who": "badger", "feels": "stern" }],
+          "who": "badger",
+          "says": "Why are there so many of you? This is work. It is not a play."
+        },
+        { "who": "baker", "feeling": "sad", "says": "I chased you out of my yard." },
+        {
+          "before": [{ "who": "badger", "feels": "proud" }],
+          "who": "badger",
+          "says": "I let you."
+        },
+        { "who": "baker", "feeling": "afraid", "says": "...Bun?" },
+        {
+          "before": [{ "who": "badger", "feels": "amused" }],
+          "who": "badger",
+          "says": "Later. If there are any left. There will be some left."
+        }
+      ],
+      "ways": [
+        { "needs": ["child-heard-the-secret"], "goTo": "one-foot" },
+        { "goTo": "a-ride" }
+      ]
+    },
+    "one-foot": {
+      "lines": [
+        {
+          "before": [{ "who": "child", "feels": "amused" }],
+          "who": "child",
+          "says": "If I scratch your ear, you kick with one foot."
+        },
+        {
+          "before": [{ "who": "badger", "feels": "surprised" }],
+          "who": "badger",
+          "says": "Who says that?"
+        },
+        { "who": "child", "says": "A jar." },
+        {
+          "before": [{ "who": "badger", "feels": "stern" }],
+          "who": "badger",
+          "says": "Jars talk too much."
+        },
+        {
+          "before": [{ "who": "badger", "feels": "touched" }, { "who": "child", "feels": "happy" }, { "wait": 0.5 }],
+          "says": "It bends its head a little, by accident, to where the child can reach it. One foot kicks."
+        }
+      ],
+      "goTo": "down"
+    },
+    "a-ride": {
+      "lines": [
+        { "who": "child", "feeling": "happy", "says": "Can I ride on you?" },
+        {
+          "before": [{ "who": "badger", "feels": "stern" }],
+          "who": "badger",
+          "says": "No."
+        },
+        {
+          "before": [{ "who": "child", "feels": "thoughtful" }],
+          "who": "child",
+          "says": "Can I ask again later?"
+        },
+        {
+          "before": [{ "who": "badger", "feels": "amused" }],
+          "who": "badger",
+          "says": "You can ask. I like to be asked."
+        }
+      ],
+      "goTo": "down"
+    },
+    "down": {
+      "lines": [
+        {
+          "before": [
+            { "leave": "beekeeper" },
+            { "leave": "baker" },
+            { "leave": "child" },
+            { "changePlace": "bottom" },
+            { "enter": "smith", "at": "farRight" },
+            { "wait": 0.8 }
+          ],
+          "says": "The badger goes down head first. Nobody asks the ladder."
+        },
+        { "who": "smith", "feeling": "proud", "says": "I hold the rope." },
+        { "who": "badger", "says": "Whose rope? I have no rope." },
+        { "who": "smith", "says": "I hold it anyway." },
+        { "who": "badger", "says": "Hm. Who put this stone here?" },
+        {
+          "before": [{ "who": "heroine", "feels": "touched" }],
+          "who": "heroine",
+          "says": "Your mother."
+        },
+        {
+          "before": [{ "who": "badger", "feels": "touched" }],
+          "who": "badger",
+          "says": "Then it was put well. And you moved it."
+        },
+        { "who": "heroine", "says": "The fields did. We dug ditches in them last autumn, because you were coming." },
+        {
+          "before": [{ "who": "badger", "feels": "amused" }],
+          "who": "badger",
+          "says": "They were good ditches. I fell into three."
+        },
+        {
+          "before": [{ "who": "smith", "feels": "stern" }],
+          "who": "smith",
+          "says": "Four."
+        },
+        {
+          "before": [{ "who": "badger", "feels": "proud" }],
+          "who": "badger",
+          "says": "The fourth one I took on purpose."
+        },
+        {
+          "before": [{ "playSound": "dig" }, { "wait": 0.4 }, { "playSound": "dig" }, { "wait": 0.4 }, { "playSound": "dig" }, { "wait": 0.6 }],
+          "says": "It does not push. It digs below the stone, a little to the left, where nobody else would have begun."
+        },
+        { "who": "badger", "says": "Little digger. Your shovel. Here, and not so deep." },
+        { "who": "heroine", "says": "Here?" },
+        {
+          "before": [{ "who": "badger", "feels": "amused" }, { "who": "heroine", "feels": "proud" }],
+          "who": "badger",
+          "says": "That is not bad. For somebody without claws."
+        },
+        {
+          "before": [
+            { "playSound": "dig" },
+            { "wait": 0.4 },
+            { "playSound": "dig" },
+            { "wait": 0.4 },
+            { "changePlace": "bottom after the stone" },
+            { "playSound": "stone-falls" },
+            { "playStinger": "puzzleSolved" },
+            { "playSound": "water-back" },
+            { "wait": 1.2 }
+          ],
+          "says": "The stone sighs, and lies down in its new bed. For a moment nothing happens at all."
+        },
+        {
+          "before": [{ "who": "badger", "feels": "stern" }],
+          "who": "badger",
+          "says": "Now you run."
+        },
+        { "who": "smith", "feeling": "afraid", "says": "Up! Up!" }
+      ],
+      "goTo": "water"
+    },
+    "water": {
+      "lines": [
+        {
+          "before": [
+            { "leave": "smith" },
+            { "leave": "badger" },
+            { "changePlace": "full well" },
+            { "wait": 1 }
+          ],
+          "says": "The water comes behind them, cold and loud, and stops one arm below the grass."
+        },
+        {
+          "before": [{ "enter": "child" }, { "enter": "beekeeper" }, { "enter": "badger", "at": "middle" }, { "wait": 0.4 }],
+          "who": "child",
+          "feeling": "happy",
+          "says": "It's clean! You can see the ladder! You can see my bun!"
+        },
+        {
+          "before": [{ "who": "beekeeper", "feels": "afraid" }, { "wait": 0.5 }],
+          "says": "The beekeeper holds the jar with both arms. Everybody looks at it, and then everybody looks at the heroine."
+        }
+      ],
+      "choices": [
+        { "text": "Give it to the badger, beekeeper.", "goTo": "beekeeper-gives" },
+        { "text": "Let the child bring it.", "goTo": "child-gives" }
+      ]
+    },
+    "beekeeper-gives": {
+      "sets": ["beekeeper-gave-the-jar"],
+      "lines": [
+        { "who": "heroine", "says": "Give it to the badger, beekeeper. It is your honey." },
+        {
+          "before": [{ "who": "beekeeper", "lookAt": "badger" }],
+          "who": "beekeeper",
+          "feeling": "afraid",
+          "says": "Here. As it was agreed. A little late."
+        },
+        {
+          "before": [{ "who": "badger", "feels": "stern" }],
+          "who": "badger",
+          "says": "Sixty winters is not a little."
+        },
+        { "who": "beekeeper", "says": "No. I have the exact number here, if you would like to see it." },
+        { "who": "badger", "says": "I have it too." },
+        {
+          "before": [{ "who": "badger", "feels": "amused" }, { "who": "beekeeper", "feels": "happy" }, { "wait": 0.6 }],
+          "says": "They compare. It is the same number. After that they get along quite well."
+        }
+      ],
+      "goTo": "thin"
+    },
+    "child-gives": {
+      "sets": ["child-gave-the-jar"],
+      "lines": [
+        { "who": "heroine", "says": "Let the child bring it. The last one began as a child, too." },
+        { "who": "child", "feeling": "afraid", "says": "It's heavy! I'm not dropping it! I'm not dropping it!" },
+        {
+          "before": [{ "wait": 0.6 }],
+          "says": "The whole village holds out its hands, just in case. The badger holds out a paw."
+        },
+        { "who": "child", "feeling": "proud", "says": "There. Not one drop." },
+        {
+          "before": [{ "who": "badger", "feels": "touched" }],
+          "who": "badger",
+          "says": "You have a good grip. The last one had a good grip, my mother said."
+        }
+      ],
+      "goTo": "thin"
+    },
+    "thin": {
+      "lines": [
+        {
+          "before": [{ "who": "badger", "feels": "thoughtful" }, { "who": "beekeeper", "feels": "afraid" }],
+          "says": "The badger opens the jar with one claw. It tastes. Nobody breathes."
+        },
+        {
+          "before": [{ "who": "badger", "feels": "stern" }],
+          "who": "badger",
+          "says": "It is thin."
+        },
+        { "who": "beekeeper", "feeling": "sad", "says": "It is the best that we have." },
+        {
+          "before": [{ "who": "badger", "feels": "amused" }],
+          "who": "badger",
+          "says": "Then your best is thin. Bring a better one next year."
+        },
+        { "who": "child", "feeling": "happy", "says": "Next year!" },
+        {
+          "before": [{ "who": "badger", "feels": "proud" }],
+          "who": "badger",
+          "says": "I said nothing."
+        }
+      ],
+      "goTo": "out-loud"
+    },
+    "out-loud": {
+      "lines": [
+        {
+          "before": [{ "leave": "child" }, { "enter": "grandmother", "at": "farRight" }, { "who": "grandmother", "feels": "stern" }, { "wait": 0.4 }],
+          "who": "grandmother",
+          "says": "Now say it. All of you, and so loud that nobody can forget it again."
+        },
+        { "says": "They say it. Honey for water, one full jar, every winter. The smith says it a moment after the others, but he says it." },
+        {
+          "before": [{ "who": "grandmother", "feels": "touched" }],
+          "who": "grandmother",
+          "says": "That is the song. It has a second voice. I never knew."
+        },
+        {
+          "before": [{ "who": "beekeeper", "feels": "thoughtful" }],
+          "who": "beekeeper",
+          "says": "And the sixty old ones? If we bring two each winter, we are done in sixty years."
+        },
+        {
+          "before": [{ "who": "badger", "feels": "amused" }],
+          "who": "badger",
+          "says": "I have time."
+        },
+        {
+          "before": [{ "wait": 0.5 }],
+          "who": "grandmother",
+          "feeling": "happy",
+          "says": "Then sit down, badger. There is bread. And this time it is a visit."
+        },
+        {
+          "before": [{ "who": "badger", "feels": "proud" }],
+          "who": "badger",
+          "says": "One slice."
+        },
+        {
+          "before": [{ "who": "grandmother", "feels": "amused" }],
+          "who": "grandmother",
+          "says": "With honey."
+        },
+        {
+          "before": [{ "who": "badger", "feels": "amused" }],
+          "who": "badger",
+          "says": "With thin honey."
+        },
+        {
+          "before": [
+            { "changePlace": "full well at night" },
+            { "who": "heroine", "feels": "happy" },
+            { "wait": 0.6 }
+          ],
+          "says": "It stays until the moon is up. When it goes, it walks straight through the middle of the square, and nobody closes a window."
+        }
+      ],
+      "goTo": "end"
+    }
+  },
+  "next": [{ "scene": "story/the-last-jar.json" }]
+}

@@ -1,0 +1,36 @@
+{
+  "$schema": "../schemas/area.schema.json",
+  "formatVersion": 1,
+  "fields": 150,
+  "fieldSize": 2,
+  "fieldsPerSquare": 2,
+  "start": { "x": 0, "z": 125, "degreesAround": 0 },
+  "hills": [
+    { "x": -100, "z": -95, "radius": 45, "height": 9 },
+    { "x": -70, "z": -35, "radius": 32, "height": 5 },
+    { "x": -120, "z": -15, "radius": 26, "height": 4 },
+    { "x": -40, "z": -105, "radius": 28, "height": 3 },
+    { "x": -95, "z": 25, "radius": 24, "height": 2.5 }
+  ],
+  "bankedCurves": [
+    { "x": 50, "z": -75, "innerRadius": 42, "outerRadius": 58, "height": 6, "fallWidth": 12, "endLength": 25 }
+  ],
+  "ramps": [
+    { "x": 50, "z": 50, "width": 9, "length": 16, "height": 1.8 }
+  ],
+  "roughPlaces": [
+    { "x": -90, "z": 95, "width": 80, "length": 70, "bumpHeight": 0.22 }
+  ],
+  "walls": [
+    { "x": 25, "z": 70, "length": 14, "thickness": 1, "height": 1.4, "degreesAround": 0 },
+    { "x": 25, "z": 40, "length": 14, "thickness": 1, "height": 1.4, "degreesAround": 45 },
+    { "x": 25, "z": 10, "length": 14, "thickness": 1, "height": 1.4, "degreesAround": 90 },
+    { "x": 25, "z": -20, "length": 14, "thickness": 1, "height": 1.4, "degreesAround": 135 },
+    { "x": 74, "z": 20, "length": 60, "thickness": 1, "height": 1.4, "degreesAround": 90 },
+    { "x": 82, "z": 20, "length": 60, "thickness": 1, "height": 1.4, "degreesAround": 90 }
+  ],
+  "fenceHeight": 2.5,
+  "smoothGround": { "friction": 1, "rollingResistance": 0.01, "bounciness": 0.1 },
+  "roughGround": { "friction": 0.7, "rollingResistance": 0.16, "bounciness": 0.1 },
+  "wallMaterial": { "friction": 0.4, "rollingResistance": 0.05, "bounciness": 0.4 }
+}

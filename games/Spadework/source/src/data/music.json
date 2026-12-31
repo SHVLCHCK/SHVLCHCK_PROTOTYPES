@@ -1,0 +1,20 @@
+{
+  "$schema": "../../../../../schemas/music.schema.json",
+  "formatVersion": 1,
+  "song": "songs/spadework.song",
+  "volume": 0.8,
+  "menuVolume": 0.5,
+  "moods": [
+    { "name": "levelFinished", "state": "finished" },
+    { "name": "nearlyBeaten", "state": "low health" },
+    { "name": "enemyNear", "state": "combat", "lastsOnSeconds": 3 },
+    { "name": "calm", "state": "exploration" }
+  ],
+  "tunes": [
+    { "name": "beaten", "tune": "playerDeath" },
+    { "name": "levelFinished", "tune": "victory" },
+    { "name": "goldenEgg", "tune": "itemGet" },
+    { "name": "checkpoint", "tune": "checkpoint" },
+    { "name": "hurt", "tune": "failure" }
+  ]
+}

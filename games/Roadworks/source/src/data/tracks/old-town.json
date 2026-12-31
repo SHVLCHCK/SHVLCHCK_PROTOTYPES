@@ -1,0 +1,242 @@
+{
+  "$schema": "../../schemas/track.schema.json",
+  "formatVersion": 2,
+  "name": "Old Town",
+  "start": { "after": "market", "meters": 60 },
+  "checkpoints": 12,
+  "road": {
+    "surface": "asphalt",
+    "edgeSurface": "gutter",
+    "groundSurface": "paving",
+    "points": [
+      { "name": "market", "x": 0, "z": 80, "height": 0, "width": 10, "radius": 16 },
+      { "name": "fountain", "x": 0, "z": -90, "height": 1, "width": 10, "radius": 15 },
+      { "name": "bakery", "x": 80, "z": -90, "height": 2, "width": 9, "radius": 14 },
+      { "name": "church", "x": 80, "z": -190, "height": 5, "width": 9, "radius": 15 },
+      { "name": "town hall", "x": 200, "z": -190, "height": 6, "width": 10, "radius": 16 },
+      { "name": "library", "x": 200, "z": -110, "height": 4, "width": 9, "radius": 14 },
+      { "name": "station", "x": 270, "z": -110, "height": 3, "width": 9, "radius": 15 },
+      { "name": "harbor", "x": 270, "z": 20, "height": 0, "width": 10, "radius": 18 },
+      { "name": "fish steps", "x": 180, "z": 20, "height": 0, "width": 9, "radius": 14 },
+      { "name": "old gate", "x": 150, "z": 100, "height": 0, "width": 9, "radius": 20 }
+    ],
+    "stretches": [
+      { "from": "church", "to": "library", "surface": "cobbles" },
+      { "from": "harbor", "to": "fish steps", "leftWall": true }
+    ],
+    "buildings": [
+      {
+        "height": 9,
+        "surface": "plaster",
+        "outline": [ { "x": -30, "z": 40 }, { "x": -9, "z": 40 }, { "x": -9, "z": 62 }, { "x": -30, "z": 62 } ]
+      },
+      {
+        "height": 11,
+        "surface": "brick",
+        "outline": [ { "x": -32, "z": 8 }, { "x": -9, "z": 8 }, { "x": -9, "z": 34 }, { "x": -32, "z": 34 } ]
+      },
+      {
+        "height": 8,
+        "surface": "slate",
+        "outline": [ { "x": -28, "z": -22 }, { "x": -9, "z": -22 }, { "x": -9, "z": 2 }, { "x": -28, "z": 2 } ]
+      },
+      {
+        "height": 12,
+        "surface": "plaster",
+        "outline": [ { "x": -34, "z": -56 }, { "x": -9, "z": -56 }, { "x": -9, "z": -28 }, { "x": -34, "z": -28 } ]
+      },
+      {
+        "height": 10,
+        "surface": "brick",
+        "outline": [ { "x": -30, "z": -92 }, { "x": -9, "z": -92 }, { "x": -9, "z": -62 }, { "x": -30, "z": -62 } ]
+      },
+      {
+        "height": 10,
+        "surface": "plaster",
+        "outline": [ { "x": -6, "z": -126 }, { "x": 18, "z": -126 }, { "x": 18, "z": -99 }, { "x": -6, "z": -99 } ]
+      },
+      {
+        "height": 13,
+        "surface": "slate",
+        "outline": [ { "x": 24, "z": -124 }, { "x": 44, "z": -124 }, { "x": 44, "z": -99 }, { "x": 24, "z": -99 } ]
+      },
+      {
+        "height": 9,
+        "surface": "brick",
+        "outline": [ { "x": 50, "z": -128 }, { "x": 70, "z": -128 }, { "x": 70, "z": -99 }, { "x": 50, "z": -99 } ]
+      },
+      {
+        "height": 11,
+        "surface": "plaster",
+        "outline": [ { "x": 44, "z": -160 }, { "x": 70, "z": -160 }, { "x": 70, "z": -134 }, { "x": 44, "z": -134 } ]
+      },
+      {
+        "height": 9,
+        "surface": "slate",
+        "outline": [ { "x": 40, "z": -196 }, { "x": 70, "z": -196 }, { "x": 70, "z": -166 }, { "x": 40, "z": -166 } ]
+      },
+      {
+        "height": 12,
+        "surface": "brick",
+        "outline": [ { "x": 84, "z": -228 }, { "x": 112, "z": -228 }, { "x": 112, "z": -199 }, { "x": 84, "z": -199 } ]
+      },
+      {
+        "height": 10,
+        "surface": "plaster",
+        "outline": [ { "x": 118, "z": -224 }, { "x": 144, "z": -224 }, { "x": 144, "z": -199 }, { "x": 118, "z": -199 } ]
+      },
+      {
+        "height": 14,
+        "surface": "slate",
+        "outline": [ { "x": 150, "z": -230 }, { "x": 190, "z": -230 }, { "x": 190, "z": -199 }, { "x": 150, "z": -199 } ]
+      },
+      {
+        "height": 16,
+        "surface": "slate",
+        "outline": [
+          { "x": 92, "z": -172 }, { "x": 104, "z": -172 }, { "x": 104, "z": -178 }, { "x": 116, "z": -178 }, { "x": 116, "z": -172 },
+          { "x": 146, "z": -172 }, { "x": 146, "z": -156 }, { "x": 116, "z": -156 }, { "x": 116, "z": -150 }, { "x": 104, "z": -150 },
+          { "x": 104, "z": -156 }, { "x": 92, "z": -156 }
+        ]
+      },
+      {
+        "height": 10,
+        "surface": "brick",
+        "outline": [ { "x": 156, "z": -180 }, { "x": 190, "z": -180 }, { "x": 190, "z": -152 }, { "x": 156, "z": -152 } ]
+      },
+      {
+        "height": 8,
+        "surface": "plaster",
+        "outline": [ { "x": 160, "z": -144 }, { "x": 190, "z": -144 }, { "x": 190, "z": -120 }, { "x": 160, "z": -120 } ]
+      },
+      {
+        "height": 9,
+        "surface": "plaster",
+        "outline": [ { "x": 92, "z": -140 }, { "x": 120, "z": -140 }, { "x": 120, "z": -112 }, { "x": 92, "z": -112 } ]
+      },
+      {
+        "height": 12,
+        "surface": "brick",
+        "outline": [ { "x": 128, "z": -142 }, { "x": 152, "z": -142 }, { "x": 152, "z": -112 }, { "x": 128, "z": -112 } ]
+      },
+      {
+        "height": 11,
+        "surface": "plaster",
+        "outline": [ { "x": 210, "z": -182 }, { "x": 236, "z": -182 }, { "x": 236, "z": -152 }, { "x": 210, "z": -152 } ]
+      },
+      {
+        "height": 9,
+        "surface": "brick",
+        "outline": [ { "x": 212, "z": -146 }, { "x": 244, "z": -146 }, { "x": 244, "z": -120 }, { "x": 212, "z": -120 } ]
+      },
+      {
+        "height": 12,
+        "surface": "slate",
+        "outline": [ { "x": 280, "z": -108 }, { "x": 306, "z": -108 }, { "x": 306, "z": -76 }, { "x": 280, "z": -76 } ]
+      },
+      {
+        "height": 9,
+        "surface": "plaster",
+        "outline": [ { "x": 280, "z": -68 }, { "x": 302, "z": -68 }, { "x": 302, "z": -40 }, { "x": 280, "z": -40 } ]
+      },
+      {
+        "height": 10,
+        "surface": "brick",
+        "outline": [ { "x": 280, "z": -32 }, { "x": 308, "z": -32 }, { "x": 308, "z": 0 }, { "x": 280, "z": 0 } ]
+      },
+      {
+        "height": 10,
+        "surface": "plaster",
+        "outline": [ { "x": 214, "z": -100 }, { "x": 260, "z": -100 }, { "x": 260, "z": -76 }, { "x": 214, "z": -76 } ]
+      },
+      {
+        "height": 8,
+        "surface": "brick",
+        "outline": [ { "x": 220, "z": -68 }, { "x": 260, "z": -68 }, { "x": 260, "z": -40 }, { "x": 220, "z": -40 } ]
+      },
+      {
+        "height": 9,
+        "surface": "slate",
+        "outline": [ { "x": 210, "z": -32 }, { "x": 260, "z": -32 }, { "x": 260, "z": 10 }, { "x": 210, "z": 10 } ]
+      },
+      {
+        "height": 11,
+        "surface": "brick",
+        "outline": [ { "x": 10, "z": -80 }, { "x": 40, "z": -80 }, { "x": 40, "z": -52 }, { "x": 10, "z": -52 } ]
+      },
+      {
+        "height": 9,
+        "surface": "plaster",
+        "outline": [ { "x": 48, "z": -80 }, { "x": 72, "z": -80 }, { "x": 72, "z": -56 }, { "x": 48, "z": -56 } ]
+      },
+      {
+        "height": 10,
+        "surface": "slate",
+        "outline": [ { "x": 10, "z": -44 }, { "x": 34, "z": -44 }, { "x": 34, "z": -12 }, { "x": 10, "z": -12 } ]
+      },
+      {
+        "height": 12,
+        "surface": "plaster",
+        "outline": [ { "x": 10, "z": -4 }, { "x": 38, "z": -4 }, { "x": 38, "z": 24 }, { "x": 10, "z": 24 } ]
+      },
+      {
+        "height": 8,
+        "surface": "brick",
+        "outline": [ { "x": 10, "z": 32 }, { "x": 36, "z": 32 }, { "x": 36, "z": 60 }, { "x": 10, "z": 60 } ]
+      },
+      {
+        "height": 10,
+        "surface": "plaster",
+        "outline": [
+          { "x": 60, "z": -40 }, { "x": 100, "z": -40 }, { "x": 100, "z": -20 }, { "x": 80, "z": -20 }, { "x": 80, "z": 0 },
+          { "x": 60, "z": 0 }
+        ]
+      },
+      {
+        "height": 9,
+        "surface": "brick",
+        "outline": [ { "x": 110, "z": -90 }, { "x": 150, "z": -90 }, { "x": 150, "z": -60 }, { "x": 110, "z": -60 } ]
+      },
+      {
+        "height": 11,
+        "surface": "slate",
+        "outline": [ { "x": 120, "z": -46 }, { "x": 160, "z": -46 }, { "x": 160, "z": -10 }, { "x": 120, "z": -10 } ]
+      },
+      {
+        "height": 8,
+        "surface": "plaster",
+        "outline": [ { "x": 60, "z": 20 }, { "x": 96, "z": 20 }, { "x": 96, "z": 50 }, { "x": 60, "z": 50 } ]
+      },
+      {
+        "height": 7,
+        "surface": "brick",
+        "outline": [ { "x": 190, "z": 30 }, { "x": 216, "z": 30 }, { "x": 216, "z": 52 }, { "x": 190, "z": 52 } ]
+      },
+      {
+        "height": 7,
+        "surface": "slate",
+        "outline": [ { "x": 226, "z": 30 }, { "x": 256, "z": 30 }, { "x": 256, "z": 56 }, { "x": 226, "z": 56 } ]
+      }
+    ]
+  },
+  "scenery": {
+    "sky": "market-day",
+    "fence": "town-wall",
+    "seed": 3,
+    "cornerSigns": { "kind": "arrow-sign", "mostRadius": 25, "count": 3, "gap": 6, "distance": 1.6 },
+    "rows": [
+      { "kinds": [ "street-lamp" ], "side": "both", "gap": 22, "distance": 1.4 },
+      { "kinds": [ "planter", "bench", "planter" ], "side": "both", "gap": 15, "distance": 2.2 }
+    ],
+    "groups": [
+      { "kinds": [ "town-tree" ], "count": 420, "from": 5, "to": 90, "together": 3, "spread": 16 },
+      { "kinds": [ "market-stall", "market-stall", "crates" ], "count": 330, "from": 6, "to": 60, "together": 6, "spread": 14 },
+      { "kinds": [ "crates", "planter" ], "count": 300, "from": 4.5, "to": 70, "together": 2, "spread": 5 },
+      { "kinds": [ "oak", "poplar" ], "count": 600, "from": 8, "to": 500, "together": 8, "spread": 40, "isOutside": true }
+    ],
+    "things": [
+      { "kind": "steeple", "x": 110, "z": -164 },
+      { "kind": "fountain", "x": 52, "z": -20 }
+    ]
+  }
+}

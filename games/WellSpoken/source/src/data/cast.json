@@ -1,0 +1,83 @@
+{
+  "$schema": "../schemas/cast.schema.json",
+  "formatVersion": 1,
+  "people": {
+    "heroine": {
+      "name": "Heroine",
+      "nameColor": "#f0b06a",
+      "stands": "left",
+      "person": { "figure": "figures/heroine.json", "room": 230, "depth": 30 }
+    },
+    "smith": {
+      "name": "Smith",
+      "nameColor": "#d3a585",
+      "stands": "right",
+      "person": { "figure": "figures/smith.json", "room": 340, "depth": 20 }
+    },
+    "well digger": {
+      "name": "The jar",
+      "nameColor": "#e39a6e",
+      "echo": "jar",
+      "stands": "middle",
+      "jar": { "opensByItself": true }
+    },
+    "grandmother": {
+      "name": "Grandmother",
+      "nameColor": "#cfa9d6",
+      "stands": "right",
+      "person": { "figure": "figures/grandmother.json", "room": 230, "depth": 28 }
+    },
+    "beekeeper": {
+      "name": "Beekeeper",
+      "nameColor": "#e8cf6a",
+      "stands": "right",
+      "person": { "figure": "figures/beekeeper.json", "room": 240, "depth": 22 }
+    },
+    "baker": {
+      "name": "Baker",
+      "nameColor": "#e9b7a0",
+      "stands": "right",
+      "person": { "figure": "figures/baker.json", "room": 290, "depth": 24 }
+    },
+    "child": {
+      "name": "Child",
+      "nameColor": "#8fc7e0",
+      "stands": "farLeft",
+      "person": { "figure": "figures/child.json", "room": 160, "depth": 40 }
+    },
+    "badger": {
+      "name": "Badger",
+      "nameColor": "#b4bac2",
+      "stands": "right",
+      "person": { "figure": "figures/badger.json", "room": 460, "depth": 10 }
+    },
+    "first beekeeper": {
+      "name": "The old jar",
+      "nameColor": "#d39a4a",
+      "echo": "jar",
+      "stands": "middle",
+      "jar": {}
+    },
+    "child of long ago": {
+      "name": "The small jar",
+      "nameColor": "#d9a48f",
+      "echo": "jar",
+      "stands": "middle",
+      "jar": { "closing": "the lid" }
+    },
+    "badger of long ago": {
+      "name": "The jar with claw marks",
+      "nameColor": "#b59a8c",
+      "echo": "jar",
+      "stands": "middle",
+      "jar": {}
+    },
+    "heroine in a jar": {
+      "name": "Her jar",
+      "nameColor": "#e08a5e",
+      "echo": "jar",
+      "stands": "middle",
+      "jar": { "opensByItself": true }
+    }
+  }
+}

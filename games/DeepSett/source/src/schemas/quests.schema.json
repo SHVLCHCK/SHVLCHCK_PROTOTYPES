@@ -1,0 +1,124 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "quests",
+  "description": "The main quest and the side quest, and what to do next in each.",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "description": "The path from this file to its schema. The check command and code editors use it.",
+      "type": "string"
+    },
+    "formatVersion": {
+      "description": "The version of this file format. It changes only when older files stop working.",
+      "const": 1
+    },
+    "main": {
+      "description": "The quest that the story is about. A game without a story yet leaves it out.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "description": "Its name.",
+          "type": "string"
+        },
+        "startsWith": {
+          "description": "The facts after which the page shows the quest. It also shows as soon as one of its steps is done. Without this, it always shows.",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "steps": {
+          "description": "The steps, in the order in which they are usually done. The page shows the first one that is not done.",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "doneWith": {
+                "description": "The facts that say that this is done. All of them must be set. Conversations set facts, and the game sets 'found-' and the name of an item when she first gets it, and 'visited-' and the name of an area's file.",
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "says": {
+                "description": "What the page says while this is the next thing to do.",
+                "type": "string"
+              }
+            },
+            "required": [
+              "doneWith",
+              "says"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "finished": {
+          "description": "What the page says when every step is done.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "steps",
+        "finished"
+      ],
+      "additionalProperties": false
+    },
+    "side": {
+      "description": "The small quest beside it, which can be left out too.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "description": "Its name.",
+          "type": "string"
+        },
+        "startsWith": {
+          "description": "The facts after which the page shows the quest. It also shows as soon as one of its steps is done. Without this, it always shows.",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "steps": {
+          "description": "The steps, in the order in which they are usually done. The page shows the first one that is not done.",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "doneWith": {
+                "description": "The facts that say that this is done. All of them must be set. Conversations set facts, and the game sets 'found-' and the name of an item when she first gets it, and 'visited-' and the name of an area's file.",
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "says": {
+                "description": "What the page says while this is the next thing to do.",
+                "type": "string"
+              }
+            },
+            "required": [
+              "doneWith",
+              "says"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "finished": {
+          "description": "What the page says when every step is done.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "steps",
+        "finished"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "formatVersion"
+  ],
+  "additionalProperties": false
+}

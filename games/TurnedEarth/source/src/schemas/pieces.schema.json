@@ -1,0 +1,189 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "pieces",
+  "description": "What the people and animals of the battles can do.",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "description": "The path from this file to its schema. The check command and code editors use it.",
+      "type": "string"
+    },
+    "formatVersion": {
+      "description": "The version of this file format. It changes only when older files stop working.",
+      "const": 2
+    },
+    "heartsForPushAgainst": {
+      "description": "How many more hearts somebody loses who is pushed against a wall, water, a tree, a heap, the edge of the map or somebody else.",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "heartsForDaze": {
+      "description": "How many more hearts each blow takes away from somebody who is dazed.",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "turnsDazed": {
+      "description": "How many turns somebody misses who charges into something and is dazed.",
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 100
+    },
+    "turnsHeld": {
+      "description": "For how many of their turns somebody cannot go anywhere who was pushed into a ditch.",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "pieces": {
+      "description": "Everybody by name. The maps of the battles use these names, and look.json has the pictures for each of them.",
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "description": "The name that the player reads.",
+            "type": "string"
+          },
+          "size": {
+            "description": "How many tiles it is wide and high.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 4
+          },
+          "hearts": {
+            "description": "How many hearts it begins a battle with.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          },
+          "steps": {
+            "description": "How many steps it can go in one turn.",
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "sight": {
+            "description": "How many tiles far it sees. Walls, trees and heaps hide what is behind them.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 12
+          },
+          "strike": {
+            "description": "How it strikes.",
+            "type": "object",
+            "properties": {
+              "name": {
+                "description": "What it strikes with, as the player reads it.",
+                "type": "string"
+              },
+              "way": {
+                "description": "How the blow gets to whoever is struck. 'beside' reaches somebody right beside. 'throw' flies in a straight line, and walls, trees and heaps stop it. With 'charge', whoever strikes runs straight ahead first, and a ditch, a heap or a wall stops them.",
+                "enum": [
+                  "beside",
+                  "throw",
+                  "charge"
+                ]
+              },
+              "reach": {
+                "description": "How many tiles away somebody can be who is thrown at or charged at. Right beside is 1. It is needed for 'throw' and 'charge'.",
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 100
+              },
+              "hearts": {
+                "description": "How many hearts the blow takes away.",
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 100
+              },
+              "moreHeartsTogether": {
+                "description": "How many more hearts it takes away when another one of the same name and side is beside whoever is struck. Leave it out for none.",
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 100
+              },
+              "stepsTaken": {
+                "description": "How many steps fewer whoever is struck has in their next turn. Leave it out for none.",
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 100
+              },
+              "pushes": {
+                "description": "True when the blow pushes whoever is struck one tile back.",
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "name",
+              "way",
+              "hearts",
+              "pushes"
+            ],
+            "additionalProperties": false
+          },
+          "special": {
+            "description": "What else it can do instead of striking. Leave it out when there is nothing.",
+            "type": "object",
+            "properties": {
+              "kind": {
+                "description": "What it does. 'dig' digs up a tile beside and throws the earth on another one. 'feed' gives hearts back to a friend beside. 'whistle' gives another turn to a friend who is finished.",
+                "enum": [
+                  "dig",
+                  "feed",
+                  "whistle"
+                ]
+              },
+              "name": {
+                "description": "What the player reads, also on the button. A short name fits best.",
+                "type": "string"
+              },
+              "hearts": {
+                "description": "How many hearts 'feed' gives back. Only 'feed' needs it.",
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 100
+              },
+              "uses": {
+                "description": "How often 'feed' can be used in a battle. Only 'feed' needs it.",
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 100
+              },
+              "rounds": {
+                "description": "How many rounds later 'whistle' can be used again. 2 is every second round. Only 'whistle' needs it.",
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 100
+              }
+            },
+            "required": [
+              "kind",
+              "name"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "name",
+          "size",
+          "hearts",
+          "steps",
+          "sight",
+          "strike"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "formatVersion",
+    "heartsForPushAgainst",
+    "heartsForDaze",
+    "turnsDazed",
+    "turnsHeld",
+    "pieces"
+  ],
+  "additionalProperties": false
+}

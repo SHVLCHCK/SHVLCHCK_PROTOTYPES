@@ -1,0 +1,60 @@
+{
+  "$schema": "../../schemas/lane.schema.json",
+  "formatVersion": 1,
+  "walk": {
+    "box": { "tilesWide": 0.625, "tilesHigh": 0.375 },
+    "tilesPerSecond": 5,
+    "slowShare": 0.4,
+    "secondsToFullSpeed": 0.1,
+    "secondsToStop": 0.07,
+    "secondsToTurn": 0.05,
+    "cornerHelp": { "tilesAside": 0.35, "mostLean": 0.3 },
+    "leanToTurn": 1.2
+  },
+  "withinTiles": 0.8,
+  "ways": { "to-green": "green", "to-hillside": "hillside", "to-yard": "yard" },
+  "people": {
+    "baker": "lane/conversations/baker.json",
+    "beekeeper": "lane/conversations/beekeeper.json"
+  },
+  "map": {
+    "legend": {
+      ".": { "shape": "empty" },
+      ":": { "shape": "empty", "mark": "path" },
+      "S": { "shape": "empty", "mark": "heroine" },
+      "B": { "shape": "solid", "mark": "baker" },
+      "K": { "shape": "solid", "mark": "beekeeper" },
+      "C": { "shape": "solid", "mark": "lane-chest" },
+      "G": { "shape": "solid", "mark": "lane-gate" },
+      "w": { "shape": "empty", "mark": "to-green" },
+      "n": { "shape": "empty", "mark": "to-hillside" },
+      "e": { "shape": "empty", "mark": "to-yard" },
+      "H": { "shape": "solid", "mark": "house" },
+      "x": { "shape": "solid", "mark": "covered" },
+      "W": { "shape": "solid", "mark": "well" },
+      "f": { "shape": "solid", "mark": "fence" },
+      "T": { "shape": "solid", "mark": "tree" },
+      "P": { "shape": "solid", "mark": "pine" },
+      "b": { "shape": "solid", "mark": "bush" },
+      "i": { "shape": "solid", "mark": "signpost" },
+      "a": { "shape": "solid", "mark": "barrel" },
+      "*": { "shape": "empty", "mark": "flowers" }
+    },
+    "rows": [
+      "TTPTTPTTTnnTTPTTPTTTTT",
+      "T....b...::.......b.PT",
+      "P..xxxxx.::..*.......T",
+      "T..xxxxx.::..........T",
+      "T..xxHxx.::..W.......P",
+      "Ti......B::S...C.....T",
+      "w::::::::::::::::::::e",
+      "w::::::::::::::::::::e",
+      "T.i......::........i.T",
+      "TffffffffGGffffffffffT",
+      "T..*.....::......*...T",
+      "T..a.....::.K........T",
+      "T..bb....*....*...b..T",
+      "ffffffffffffffffffffff"
+    ]
+  }
+}

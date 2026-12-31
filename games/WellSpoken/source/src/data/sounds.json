@@ -1,0 +1,46 @@
+{
+  "$schema": "../schemas/sounds.schema.json",
+  "formatVersion": 1,
+  "sounds": {
+    "hammer": { "file": "sounds/hammer.wav", "volume": 0.5 },
+    "dig": { "file": "sounds/dig.wav", "volume": 0.6 },
+    "knock": { "file": "sounds/knock.wav", "volume": 0.7 },
+    "jar-cracks": { "file": "sounds/jar-cracks.wav", "volume": 0.8 },
+    "jar-breaks": { "file": "sounds/jar-breaks.wav", "volume": 0.8 },
+    "hum": { "file": "sounds/hum.wav", "volume": 0.4 },
+    "step-grass": { "file": "sounds/step-grass.wav", "volume": 0.3 },
+    "step-stone": { "file": "sounds/step-stone.wav", "volume": 0.3 },
+    "step-mud": { "file": "sounds/step-mud.wav", "volume": 0.3 },
+    "rope": { "file": "sounds/rope.wav", "volume": 0.5 },
+    "stone-falls": { "file": "sounds/stone-falls.wav", "volume": 0.9 },
+    "water-back": { "file": "sounds/water-back.wav", "volume": 0.5 },
+    "paws": { "file": "sounds/paws.wav", "volume": 0.8 },
+    "clay": { "file": "sounds/clay.wav", "volume": 0.45 },
+    "wax-loose": { "file": "sounds/wax-loose.wav", "volume": 0.4 },
+    "wax-off": { "file": "sounds/wax-off.wav", "volume": 0.6 },
+    "menu-move": { "file": "sounds/menu-move.wav", "volume": 0.4 },
+    "menu-select": { "file": "sounds/menu-select.wav", "volume": 0.5 },
+    "rain": { "file": "sounds/rain.wav", "volume": 0.18 },
+    "wind": { "file": "sounds/wind.wav", "volume": 0.2 },
+    "fire": { "file": "sounds/fire.wav", "volume": 0.22 },
+    "drops": { "file": "sounds/drops.wav", "volume": 0.2 }
+  },
+  "echoes": {
+    "jar": { "size": 0.35, "strength": 0.45, "seconds": 0.35 },
+    "well": { "size": 3, "strength": 0.4, "seconds": 1.2 },
+    "den": { "size": 9, "strength": 0.45, "seconds": 1.8 }
+  },
+  "cues": {
+    "jarArrives": "clay",
+    "waxLoose": "wax-loose",
+    "waxOff": "wax-off",
+    "menuMove": "menu-move",
+    "menuSelect": "menu-select",
+    "badger": "badger"
+  },
+  "wordsDip": { "volume": 0.4, "secondsDown": 0.25, "secondsHeld": 0.8, "secondsUp": 1.2 },
+  "jarDip": { "volume": 0.3, "secondsDown": 0.25, "secondsHeld": 1.2, "secondsUp": 1.5 },
+  "murmurDip": { "volume": 0.7, "secondsDown": 0.2, "secondsHeld": 0.6, "secondsUp": 0.8 },
+  "ambientWhileSpeaking": 0.5,
+  "secondsOfVoiceFade": 0.15
+}

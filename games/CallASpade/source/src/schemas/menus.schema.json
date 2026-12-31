@@ -1,0 +1,1744 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "menus",
+  "description": "The menus of the game.",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "description": "The path from this file to its schema. The check command and code editors use it.",
+      "type": "string"
+    },
+    "formatVersion": {
+      "description": "The version of this file format. It changes only when older files stop working.",
+      "const": 1
+    },
+    "style": {
+      "description": "The sizes and colors that all menus share.",
+      "type": "object",
+      "properties": {
+        "font": {
+          "description": "The font of the menus.",
+          "type": "string",
+          "x-dataFile": ".json"
+        },
+        "designWidth": {
+          "description": "The width of the picture that all places and sizes in the menus are for. On other screens the menus grow or shrink.",
+          "type": "number",
+          "minimum": 100,
+          "maximum": 10000
+        },
+        "designHeight": {
+          "description": "The height of that picture. Places are counted from its top.",
+          "type": "number",
+          "minimum": 100,
+          "maximum": 10000
+        },
+        "shade": {
+          "description": "What covers the game behind a menu.",
+          "type": "string",
+          "pattern": "^#([0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+          "patternErrorMessage": "a color such as \"#2b2b2b\", or \"#2b2b2b80\" for one that is half see-through",
+          "format": "color-hex"
+        },
+        "heading": {
+          "description": "The heading of a menu.",
+          "type": "object",
+          "properties": {
+            "lineHeight": {
+              "description": "The distance from one line to the next. The letters are a bit smaller.",
+              "type": "number",
+              "minimum": 0.1,
+              "maximum": 1000
+            },
+            "color": {
+              "description": "The color.",
+              "type": "string",
+              "pattern": "^#([0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+              "patternErrorMessage": "a color such as \"#2b2b2b\", or \"#2b2b2b80\" for one that is half see-through",
+              "format": "color-hex"
+            }
+          },
+          "required": [
+            "lineHeight",
+            "color"
+          ],
+          "additionalProperties": false
+        },
+        "note": {
+          "description": "The text below a heading.",
+          "type": "object",
+          "properties": {
+            "lineHeight": {
+              "description": "The distance from one line to the next. The letters are a bit smaller.",
+              "type": "number",
+              "minimum": 0.1,
+              "maximum": 1000
+            },
+            "color": {
+              "description": "The color.",
+              "type": "string",
+              "pattern": "^#([0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+              "patternErrorMessage": "a color such as \"#2b2b2b\", or \"#2b2b2b80\" for one that is half see-through",
+              "format": "color-hex"
+            }
+          },
+          "required": [
+            "lineHeight",
+            "color"
+          ],
+          "additionalProperties": false
+        },
+        "item": {
+          "description": "The lines that can be chosen.",
+          "type": "object",
+          "properties": {
+            "lineHeight": {
+              "description": "The distance from one line to the next. The letters are a bit smaller.",
+              "type": "number",
+              "minimum": 0.1,
+              "maximum": 1000
+            },
+            "color": {
+              "description": "The color.",
+              "type": "string",
+              "pattern": "^#([0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+              "patternErrorMessage": "a color such as \"#2b2b2b\", or \"#2b2b2b80\" for one that is half see-through",
+              "format": "color-hex"
+            }
+          },
+          "required": [
+            "lineHeight",
+            "color"
+          ],
+          "additionalProperties": false
+        },
+        "selectedColor": {
+          "description": "The color of the text of the selected line.",
+          "type": "string",
+          "pattern": "^#([0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+          "patternErrorMessage": "a color such as \"#2b2b2b\", or \"#2b2b2b80\" for one that is half see-through",
+          "format": "color-hex"
+        },
+        "selectedRowColor": {
+          "description": "The color behind the selected line.",
+          "type": "string",
+          "pattern": "^#([0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+          "patternErrorMessage": "a color such as \"#2b2b2b\", or \"#2b2b2b80\" for one that is half see-through",
+          "format": "color-hex"
+        },
+        "rowWidth": {
+          "description": "The width of a line. The mouse can click anywhere in it.",
+          "type": "number",
+          "minimum": 10,
+          "maximum": 10000
+        },
+        "rowHeight": {
+          "description": "The height of a line.",
+          "type": "number",
+          "minimum": 1,
+          "maximum": 1000
+        },
+        "rowMargin": {
+          "description": "The space between the ends of a line and its texts, when it shows a setting or a value.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1000
+        },
+        "slider": {
+          "description": "The bar that shows a volume. The mouse can drag it.",
+          "type": "object",
+          "properties": {
+            "width": {
+              "description": "The width at full volume.",
+              "type": "number",
+              "minimum": 1,
+              "maximum": 10000
+            },
+            "height": {
+              "description": "The height.",
+              "type": "number",
+              "minimum": 1,
+              "maximum": 1000
+            },
+            "rightSpace": {
+              "description": "The space between the bar and the right end of the line, where the number is.",
+              "type": "number",
+              "minimum": 0,
+              "maximum": 10000
+            },
+            "emptyColor": {
+              "description": "The color of the part that is still free.",
+              "type": "string",
+              "pattern": "^#([0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+              "patternErrorMessage": "a color such as \"#2b2b2b\", or \"#2b2b2b80\" for one that is half see-through",
+              "format": "color-hex"
+            },
+            "fullColor": {
+              "description": "The color of the part that shows the volume.",
+              "type": "string",
+              "pattern": "^#([0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+              "patternErrorMessage": "a color such as \"#2b2b2b\", or \"#2b2b2b80\" for one that is half see-through",
+              "format": "color-hex"
+            }
+          },
+          "required": [
+            "width",
+            "height",
+            "rightSpace",
+            "emptyColor",
+            "fullColor"
+          ],
+          "additionalProperties": false
+        },
+        "volumeStep": {
+          "description": "How much a key changes a volume, which goes from 0 to 100.",
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100
+        },
+        "on": {
+          "description": "The text for a setting that is on.",
+          "type": "string"
+        },
+        "off": {
+          "description": "The text for a setting that is off.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "font",
+        "designWidth",
+        "designHeight",
+        "shade",
+        "heading",
+        "note",
+        "item",
+        "selectedColor",
+        "selectedRowColor",
+        "rowWidth",
+        "rowHeight",
+        "rowMargin",
+        "slider",
+        "volumeStep",
+        "on",
+        "off"
+      ],
+      "additionalProperties": false
+    },
+    "title": {
+      "description": "The first menu. {beaten}, {guests}, {won} and {lost} in its note are replaced by how far the evening has come and by the games that were won and lost. The lines of the game come before the lines in this file.",
+      "type": "object",
+      "properties": {
+        "heading": {
+          "description": "The large text.",
+          "type": "string"
+        },
+        "headingTop": {
+          "description": "Where the top of the heading is.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10000
+        },
+        "note": {
+          "description": "The text below the heading. Without it there is none.",
+          "type": "string"
+        },
+        "noteTop": {
+          "description": "Where the top of the text below the heading is.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10000
+        },
+        "items": {
+          "description": "The lines that can be chosen, from top to bottom.",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "text": {
+                "description": "The text.",
+                "type": "string"
+              },
+              "action": {
+                "description": "What it does when it is chosen. A line has either this or 'setting'.",
+                "enum": [
+                  "continue",
+                  "continueSaved",
+                  "evening",
+                  "newEvening",
+                  "freeGame",
+                  "guest",
+                  "playAgain",
+                  "lookAtCards",
+                  "changeLevel",
+                  "toggleCalm",
+                  "story",
+                  "rules",
+                  "moreRules",
+                  "settings",
+                  "giveUp",
+                  "toggleLines",
+                  "back",
+                  "mainMenu",
+                  "licenses",
+                  "quit"
+                ]
+              },
+              "setting": {
+                "description": "The setting that it shows and changes. A line has either this or 'action'.",
+                "enum": [
+                  "musicVolume",
+                  "effectsVolume",
+                  "fullScreen",
+                  "voicesVolume",
+                  "vibrationStrength"
+                ]
+              },
+              "value": {
+                "description": "A second text, at the right end of the line. Without it the first one stands in the middle.",
+                "type": "string"
+              }
+            },
+            "required": [
+              "text"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "itemsTop": {
+          "description": "Where the top of the first line is.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10000
+        }
+      },
+      "required": [
+        "heading",
+        "headingTop",
+        "noteTop",
+        "items",
+        "itemsTop"
+      ],
+      "additionalProperties": false
+    },
+    "titleLines": {
+      "description": "The texts of the lines that the game makes for the first menu.",
+      "type": "object",
+      "properties": {
+        "continueGame": {
+          "description": "Goes on with a game that was interrupted. {opponent} is replaced by the name of the guest.",
+          "type": "string"
+        },
+        "evening": {
+          "description": "Plays the next game of the evening. {opponent} is replaced by the name of the guest.",
+          "type": "string"
+        },
+        "freeGame": {
+          "description": "Begins a free game, once the evening is over.",
+          "type": "string"
+        },
+        "newEvening": {
+          "description": "Lets the evening begin again, once it is over.",
+          "type": "string"
+        },
+        "nextGuest": {
+          "description": "Goes on to the next guest, after a game of the evening was won. {opponent} is replaced by the name of the guest.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "continueGame",
+        "evening",
+        "freeGame",
+        "newEvening",
+        "nextGuest"
+      ],
+      "additionalProperties": false
+    },
+    "paused": {
+      "description": "The pause menu. {opponent} and {level} in its note are replaced by the guest and how well the computer plays now.",
+      "type": "object",
+      "properties": {
+        "heading": {
+          "description": "The large text.",
+          "type": "string"
+        },
+        "headingTop": {
+          "description": "Where the top of the heading is.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10000
+        },
+        "note": {
+          "description": "The text below the heading. Without it there is none.",
+          "type": "string"
+        },
+        "noteTop": {
+          "description": "Where the top of the text below the heading is.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10000
+        },
+        "items": {
+          "description": "The lines that can be chosen, from top to bottom.",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "text": {
+                "description": "The text.",
+                "type": "string"
+              },
+              "action": {
+                "description": "What it does when it is chosen. A line has either this or 'setting'.",
+                "enum": [
+                  "continue",
+                  "continueSaved",
+                  "evening",
+                  "newEvening",
+                  "freeGame",
+                  "guest",
+                  "playAgain",
+                  "lookAtCards",
+                  "changeLevel",
+                  "toggleCalm",
+                  "story",
+                  "rules",
+                  "moreRules",
+                  "settings",
+                  "giveUp",
+                  "toggleLines",
+                  "back",
+                  "mainMenu",
+                  "licenses",
+                  "quit"
+                ]
+              },
+              "setting": {
+                "description": "The setting that it shows and changes. A line has either this or 'action'.",
+                "enum": [
+                  "musicVolume",
+                  "effectsVolume",
+                  "fullScreen",
+                  "voicesVolume",
+                  "vibrationStrength"
+                ]
+              },
+              "value": {
+                "description": "A second text, at the right end of the line. Without it the first one stands in the middle.",
+                "type": "string"
+              }
+            },
+            "required": [
+              "text"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "itemsTop": {
+          "description": "Where the top of the first line is.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10000
+        }
+      },
+      "required": [
+        "heading",
+        "headingTop",
+        "noteTop",
+        "items",
+        "itemsTop"
+      ],
+      "additionalProperties": false
+    },
+    "levels": {
+      "description": "The names of the levels of the computer, for {level}.",
+      "type": "object",
+      "properties": {
+        "easy": {
+          "description": "The name of the level for beginners.",
+          "type": "string"
+        },
+        "normal": {
+          "description": "The name of the level for most players.",
+          "type": "string"
+        },
+        "hard": {
+          "description": "The name of the hardest level.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "easy",
+        "normal",
+        "hard"
+      ],
+      "additionalProperties": false
+    },
+    "neighbor": {
+      "description": "Chooses who lends cards, before a game that needs that. The lines with the guests come first.",
+      "type": "object",
+      "properties": {
+        "heading": {
+          "description": "The large text.",
+          "type": "string"
+        },
+        "headingTop": {
+          "description": "Where the top of the heading is.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10000
+        },
+        "note": {
+          "description": "The text below the heading. Without it there is none.",
+          "type": "string"
+        },
+        "noteTop": {
+          "description": "Where the top of the text below the heading is.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10000
+        },
+        "items": {
+          "description": "The lines that can be chosen, from top to bottom.",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "text": {
+                "description": "The text.",
+                "type": "string"
+              },
+              "action": {
+                "description": "What it does when it is chosen. A line has either this or 'setting'.",
+                "enum": [
+                  "continue",
+                  "continueSaved",
+                  "evening",
+                  "newEvening",
+                  "freeGame",
+                  "guest",
+                  "playAgain",
+                  "lookAtCards",
+                  "changeLevel",
+                  "toggleCalm",
+                  "story",
+                  "rules",
+                  "moreRules",
+                  "settings",
+                  "giveUp",
+                  "toggleLines",
+                  "back",
+                  "mainMenu",
+                  "licenses",
+                  "quit"
+                ]
+              },
+              "setting": {
+                "description": "The setting that it shows and changes. A line has either this or 'action'.",
+                "enum": [
+                  "musicVolume",
+                  "effectsVolume",
+                  "fullScreen",
+                  "voicesVolume",
+                  "vibrationStrength"
+                ]
+              },
+              "value": {
+                "description": "A second text, at the right end of the line. Without it the first one stands in the middle.",
+                "type": "string"
+              }
+            },
+            "required": [
+              "text"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "itemsTop": {
+          "description": "Where the top of the first line is.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10000
+        }
+      },
+      "required": [
+        "heading",
+        "headingTop",
+        "noteTop",
+        "items",
+        "itemsTop"
+      ],
+      "additionalProperties": false
+    },
+    "chooseOpponent": {
+      "description": "Chooses against whom a free game is played. The lines with the guests come first.",
+      "type": "object",
+      "properties": {
+        "heading": {
+          "description": "The large text.",
+          "type": "string"
+        },
+        "headingTop": {
+          "description": "Where the top of the heading is.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10000
+        },
+        "note": {
+          "description": "The text below the heading. Without it there is none.",
+          "type": "string"
+        },
+        "noteTop": {
+          "description": "Where the top of the text below the heading is.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10000
+        },
+        "items": {
+          "description": "The lines that can be chosen, from top to bottom.",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "text": {
+                "description": "The text.",
+                "type": "string"
+              },
+              "action": {
+                "description": "What it does when it is chosen. A line has either this or 'setting'.",
+                "enum": [
+                  "continue",
+                  "continueSaved",
+                  "evening",
+                  "newEvening",
+                  "freeGame",
+                  "guest",
+                  "playAgain",
+                  "lookAtCards",
+                  "changeLevel",
+                  "toggleCalm",
+                  "story",
+                  "rules",
+                  "moreRules",
+                  "settings",
+                  "giveUp",
+                  "toggleLines",
+                  "back",
+                  "mainMenu",
+                  "licenses",
+                  "quit"
+                ]
+              },
+              "setting": {
+                "description": "The setting that it shows and changes. A line has either this or 'action'.",
+                "enum": [
+                  "musicVolume",
+                  "effectsVolume",
+                  "fullScreen",
+                  "voicesVolume",
+                  "vibrationStrength"
+                ]
+              },
+              "value": {
+                "description": "A second text, at the right end of the line. Without it the first one stands in the middle.",
+                "type": "string"
+              }
+            },
+            "required": [
+              "text"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "itemsTop": {
+          "description": "Where the top of the first line is.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10000
+        }
+      },
+      "required": [
+        "heading",
+        "headingTop",
+        "noteTop",
+        "items",
+        "itemsTop"
+      ],
+      "additionalProperties": false
+    },
+    "chooseCards": {
+      "description": "Chooses whose cards are in the deck of a free game. The lines with the guests come first.",
+      "type": "object",
+      "properties": {
+        "heading": {
+          "description": "The large text.",
+          "type": "string"
+        },
+        "headingTop": {
+          "description": "Where the top of the heading is.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10000
+        },
+        "note": {
+          "description": "The text below the heading. Without it there is none.",
+          "type": "string"
+        },
+        "noteTop": {
+          "description": "Where the top of the text below the heading is.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10000
+        },
+        "items": {
+          "description": "The lines that can be chosen, from top to bottom.",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "text": {
+                "description": "The text.",
+                "type": "string"
+              },
+              "action": {
+                "description": "What it does when it is chosen. A line has either this or 'setting'.",
+                "enum": [
+                  "continue",
+                  "continueSaved",
+                  "evening",
+                  "newEvening",
+                  "freeGame",
+                  "guest",
+                  "playAgain",
+                  "lookAtCards",
+                  "changeLevel",
+                  "toggleCalm",
+                  "story",
+                  "rules",
+                  "moreRules",
+                  "settings",
+                  "giveUp",
+                  "toggleLines",
+                  "back",
+                  "mainMenu",
+                  "licenses",
+                  "quit"
+                ]
+              },
+              "setting": {
+                "description": "The setting that it shows and changes. A line has either this or 'action'.",
+                "enum": [
+                  "musicVolume",
+                  "effectsVolume",
+                  "fullScreen",
+                  "voicesVolume",
+                  "vibrationStrength"
+                ]
+              },
+              "value": {
+                "description": "A second text, at the right end of the line. Without it the first one stands in the middle.",
+                "type": "string"
+              }
+            },
+            "required": [
+              "text"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "itemsTop": {
+          "description": "Where the top of the first line is.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10000
+        }
+      },
+      "required": [
+        "heading",
+        "headingTop",
+        "noteTop",
+        "items",
+        "itemsTop"
+      ],
+      "additionalProperties": false
+    },
+    "won": {
+      "description": "The screen after the player won. {near} and {far} in its note are replaced by the honey of both, and {opponent} by the name of the guest.",
+      "type": "object",
+      "properties": {
+        "heading": {
+          "description": "The large text.",
+          "type": "string"
+        },
+        "headingTop": {
+          "description": "Where the top of the heading is.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10000
+        },
+        "note": {
+          "description": "The text below the heading. Without it there is none.",
+          "type": "string"
+        },
+        "noteTop": {
+          "description": "Where the top of the text below the heading is.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10000
+        },
+        "items": {
+          "description": "The lines that can be chosen, from top to bottom.",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "text": {
+                "description": "The text.",
+                "type": "string"
+              },
+              "action": {
+                "description": "What it does when it is chosen. A line has either this or 'setting'.",
+                "enum": [
+                  "continue",
+                  "continueSaved",
+                  "evening",
+                  "newEvening",
+                  "freeGame",
+                  "guest",
+                  "playAgain",
+                  "lookAtCards",
+                  "changeLevel",
+                  "toggleCalm",
+                  "story",
+                  "rules",
+                  "moreRules",
+                  "settings",
+                  "giveUp",
+                  "toggleLines",
+                  "back",
+                  "mainMenu",
+                  "licenses",
+                  "quit"
+                ]
+              },
+              "setting": {
+                "description": "The setting that it shows and changes. A line has either this or 'action'.",
+                "enum": [
+                  "musicVolume",
+                  "effectsVolume",
+                  "fullScreen",
+                  "voicesVolume",
+                  "vibrationStrength"
+                ]
+              },
+              "value": {
+                "description": "A second text, at the right end of the line. Without it the first one stands in the middle.",
+                "type": "string"
+              }
+            },
+            "required": [
+              "text"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "itemsTop": {
+          "description": "Where the top of the first line is.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10000
+        }
+      },
+      "required": [
+        "heading",
+        "headingTop",
+        "noteTop",
+        "items",
+        "itemsTop"
+      ],
+      "additionalProperties": false
+    },
+    "eveningWon": {
+      "description": "The screen after the last game of the evening was won, with the same names in braces.",
+      "type": "object",
+      "properties": {
+        "heading": {
+          "description": "The large text.",
+          "type": "string"
+        },
+        "headingTop": {
+          "description": "Where the top of the heading is.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10000
+        },
+        "note": {
+          "description": "The text below the heading. Without it there is none.",
+          "type": "string"
+        },
+        "noteTop": {
+          "description": "Where the top of the text below the heading is.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10000
+        },
+        "items": {
+          "description": "The lines that can be chosen, from top to bottom.",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "text": {
+                "description": "The text.",
+                "type": "string"
+              },
+              "action": {
+                "description": "What it does when it is chosen. A line has either this or 'setting'.",
+                "enum": [
+                  "continue",
+                  "continueSaved",
+                  "evening",
+                  "newEvening",
+                  "freeGame",
+                  "guest",
+                  "playAgain",
+                  "lookAtCards",
+                  "changeLevel",
+                  "toggleCalm",
+                  "story",
+                  "rules",
+                  "moreRules",
+                  "settings",
+                  "giveUp",
+                  "toggleLines",
+                  "back",
+                  "mainMenu",
+                  "licenses",
+                  "quit"
+                ]
+              },
+              "setting": {
+                "description": "The setting that it shows and changes. A line has either this or 'action'.",
+                "enum": [
+                  "musicVolume",
+                  "effectsVolume",
+                  "fullScreen",
+                  "voicesVolume",
+                  "vibrationStrength"
+                ]
+              },
+              "value": {
+                "description": "A second text, at the right end of the line. Without it the first one stands in the middle.",
+                "type": "string"
+              }
+            },
+            "required": [
+              "text"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "itemsTop": {
+          "description": "Where the top of the first line is.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10000
+        }
+      },
+      "required": [
+        "heading",
+        "headingTop",
+        "noteTop",
+        "items",
+        "itemsTop"
+      ],
+      "additionalProperties": false
+    },
+    "lost": {
+      "description": "The screen after the guest won, with the same names in braces. Its heading can have {opponent} too.",
+      "type": "object",
+      "properties": {
+        "heading": {
+          "description": "The large text.",
+          "type": "string"
+        },
+        "headingTop": {
+          "description": "Where the top of the heading is.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10000
+        },
+        "note": {
+          "description": "The text below the heading. Without it there is none.",
+          "type": "string"
+        },
+        "noteTop": {
+          "description": "Where the top of the text below the heading is.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10000
+        },
+        "items": {
+          "description": "The lines that can be chosen, from top to bottom.",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "text": {
+                "description": "The text.",
+                "type": "string"
+              },
+              "action": {
+                "description": "What it does when it is chosen. A line has either this or 'setting'.",
+                "enum": [
+                  "continue",
+                  "continueSaved",
+                  "evening",
+                  "newEvening",
+                  "freeGame",
+                  "guest",
+                  "playAgain",
+                  "lookAtCards",
+                  "changeLevel",
+                  "toggleCalm",
+                  "story",
+                  "rules",
+                  "moreRules",
+                  "settings",
+                  "giveUp",
+                  "toggleLines",
+                  "back",
+                  "mainMenu",
+                  "licenses",
+                  "quit"
+                ]
+              },
+              "setting": {
+                "description": "The setting that it shows and changes. A line has either this or 'action'.",
+                "enum": [
+                  "musicVolume",
+                  "effectsVolume",
+                  "fullScreen",
+                  "voicesVolume",
+                  "vibrationStrength"
+                ]
+              },
+              "value": {
+                "description": "A second text, at the right end of the line. Without it the first one stands in the middle.",
+                "type": "string"
+              }
+            },
+            "required": [
+              "text"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "itemsTop": {
+          "description": "Where the top of the first line is.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10000
+        }
+      },
+      "required": [
+        "heading",
+        "headingTop",
+        "noteTop",
+        "items",
+        "itemsTop"
+      ],
+      "additionalProperties": false
+    },
+    "nearWon": {
+      "description": "The screen after a game that the player in front won, when one person plays both sides. {near} and {far} in its note are replaced by the honey of both.",
+      "type": "object",
+      "properties": {
+        "heading": {
+          "description": "The large text.",
+          "type": "string"
+        },
+        "headingTop": {
+          "description": "Where the top of the heading is.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10000
+        },
+        "note": {
+          "description": "The text below the heading. Without it there is none.",
+          "type": "string"
+        },
+        "noteTop": {
+          "description": "Where the top of the text below the heading is.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10000
+        },
+        "items": {
+          "description": "The lines that can be chosen, from top to bottom.",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "text": {
+                "description": "The text.",
+                "type": "string"
+              },
+              "action": {
+                "description": "What it does when it is chosen. A line has either this or 'setting'.",
+                "enum": [
+                  "continue",
+                  "continueSaved",
+                  "evening",
+                  "newEvening",
+                  "freeGame",
+                  "guest",
+                  "playAgain",
+                  "lookAtCards",
+                  "changeLevel",
+                  "toggleCalm",
+                  "story",
+                  "rules",
+                  "moreRules",
+                  "settings",
+                  "giveUp",
+                  "toggleLines",
+                  "back",
+                  "mainMenu",
+                  "licenses",
+                  "quit"
+                ]
+              },
+              "setting": {
+                "description": "The setting that it shows and changes. A line has either this or 'action'.",
+                "enum": [
+                  "musicVolume",
+                  "effectsVolume",
+                  "fullScreen",
+                  "voicesVolume",
+                  "vibrationStrength"
+                ]
+              },
+              "value": {
+                "description": "A second text, at the right end of the line. Without it the first one stands in the middle.",
+                "type": "string"
+              }
+            },
+            "required": [
+              "text"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "itemsTop": {
+          "description": "Where the top of the first line is.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10000
+        }
+      },
+      "required": [
+        "heading",
+        "headingTop",
+        "noteTop",
+        "items",
+        "itemsTop"
+      ],
+      "additionalProperties": false
+    },
+    "farWon": {
+      "description": "The screen after a game that the player at the back won, when one person plays both sides. {near} and {far} in its note are replaced by the honey of both.",
+      "type": "object",
+      "properties": {
+        "heading": {
+          "description": "The large text.",
+          "type": "string"
+        },
+        "headingTop": {
+          "description": "Where the top of the heading is.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10000
+        },
+        "note": {
+          "description": "The text below the heading. Without it there is none.",
+          "type": "string"
+        },
+        "noteTop": {
+          "description": "Where the top of the text below the heading is.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10000
+        },
+        "items": {
+          "description": "The lines that can be chosen, from top to bottom.",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "text": {
+                "description": "The text.",
+                "type": "string"
+              },
+              "action": {
+                "description": "What it does when it is chosen. A line has either this or 'setting'.",
+                "enum": [
+                  "continue",
+                  "continueSaved",
+                  "evening",
+                  "newEvening",
+                  "freeGame",
+                  "guest",
+                  "playAgain",
+                  "lookAtCards",
+                  "changeLevel",
+                  "toggleCalm",
+                  "story",
+                  "rules",
+                  "moreRules",
+                  "settings",
+                  "giveUp",
+                  "toggleLines",
+                  "back",
+                  "mainMenu",
+                  "licenses",
+                  "quit"
+                ]
+              },
+              "setting": {
+                "description": "The setting that it shows and changes. A line has either this or 'action'.",
+                "enum": [
+                  "musicVolume",
+                  "effectsVolume",
+                  "fullScreen",
+                  "voicesVolume",
+                  "vibrationStrength"
+                ]
+              },
+              "value": {
+                "description": "A second text, at the right end of the line. Without it the first one stands in the middle.",
+                "type": "string"
+              }
+            },
+            "required": [
+              "text"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "itemsTop": {
+          "description": "Where the top of the first line is.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10000
+        }
+      },
+      "required": [
+        "heading",
+        "headingTop",
+        "noteTop",
+        "items",
+        "itemsTop"
+      ],
+      "additionalProperties": false
+    },
+    "cards": {
+      "description": "The page with cards. The game writes the list where its note would be.",
+      "type": "object",
+      "properties": {
+        "heading": {
+          "description": "The large text.",
+          "type": "string"
+        },
+        "headingTop": {
+          "description": "Where the top of the heading is.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10000
+        },
+        "note": {
+          "description": "The text below the heading. Without it there is none.",
+          "type": "string"
+        },
+        "noteTop": {
+          "description": "Where the top of the text below the heading is.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10000
+        },
+        "items": {
+          "description": "The lines that can be chosen, from top to bottom.",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "text": {
+                "description": "The text.",
+                "type": "string"
+              },
+              "action": {
+                "description": "What it does when it is chosen. A line has either this or 'setting'.",
+                "enum": [
+                  "continue",
+                  "continueSaved",
+                  "evening",
+                  "newEvening",
+                  "freeGame",
+                  "guest",
+                  "playAgain",
+                  "lookAtCards",
+                  "changeLevel",
+                  "toggleCalm",
+                  "story",
+                  "rules",
+                  "moreRules",
+                  "settings",
+                  "giveUp",
+                  "toggleLines",
+                  "back",
+                  "mainMenu",
+                  "licenses",
+                  "quit"
+                ]
+              },
+              "setting": {
+                "description": "The setting that it shows and changes. A line has either this or 'action'.",
+                "enum": [
+                  "musicVolume",
+                  "effectsVolume",
+                  "fullScreen",
+                  "voicesVolume",
+                  "vibrationStrength"
+                ]
+              },
+              "value": {
+                "description": "A second text, at the right end of the line. Without it the first one stands in the middle.",
+                "type": "string"
+              }
+            },
+            "required": [
+              "text"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "itemsTop": {
+          "description": "Where the top of the first line is.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10000
+        }
+      },
+      "required": [
+        "heading",
+        "headingTop",
+        "noteTop",
+        "items",
+        "itemsTop"
+      ],
+      "additionalProperties": false
+    },
+    "settings": {
+      "description": "The settings.",
+      "type": "object",
+      "properties": {
+        "heading": {
+          "description": "The large text.",
+          "type": "string"
+        },
+        "headingTop": {
+          "description": "Where the top of the heading is.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10000
+        },
+        "note": {
+          "description": "The text below the heading. Without it there is none.",
+          "type": "string"
+        },
+        "noteTop": {
+          "description": "Where the top of the text below the heading is.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10000
+        },
+        "items": {
+          "description": "The lines that can be chosen, from top to bottom.",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "text": {
+                "description": "The text.",
+                "type": "string"
+              },
+              "action": {
+                "description": "What it does when it is chosen. A line has either this or 'setting'.",
+                "enum": [
+                  "continue",
+                  "continueSaved",
+                  "evening",
+                  "newEvening",
+                  "freeGame",
+                  "guest",
+                  "playAgain",
+                  "lookAtCards",
+                  "changeLevel",
+                  "toggleCalm",
+                  "story",
+                  "rules",
+                  "moreRules",
+                  "settings",
+                  "giveUp",
+                  "toggleLines",
+                  "back",
+                  "mainMenu",
+                  "licenses",
+                  "quit"
+                ]
+              },
+              "setting": {
+                "description": "The setting that it shows and changes. A line has either this or 'action'.",
+                "enum": [
+                  "musicVolume",
+                  "effectsVolume",
+                  "fullScreen",
+                  "voicesVolume",
+                  "vibrationStrength"
+                ]
+              },
+              "value": {
+                "description": "A second text, at the right end of the line. Without it the first one stands in the middle.",
+                "type": "string"
+              }
+            },
+            "required": [
+              "text"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "itemsTop": {
+          "description": "Where the top of the first line is.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10000
+        }
+      },
+      "required": [
+        "heading",
+        "headingTop",
+        "noteTop",
+        "items",
+        "itemsTop"
+      ],
+      "additionalProperties": false
+    },
+    "rules": {
+      "description": "The first page of the rules, one line of its note after the other.",
+      "type": "object",
+      "properties": {
+        "heading": {
+          "description": "The large text.",
+          "type": "string"
+        },
+        "headingTop": {
+          "description": "Where the top of the heading is.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10000
+        },
+        "note": {
+          "description": "The text below the heading. Without it there is none.",
+          "type": "string"
+        },
+        "noteTop": {
+          "description": "Where the top of the text below the heading is.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10000
+        },
+        "items": {
+          "description": "The lines that can be chosen, from top to bottom.",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "text": {
+                "description": "The text.",
+                "type": "string"
+              },
+              "action": {
+                "description": "What it does when it is chosen. A line has either this or 'setting'.",
+                "enum": [
+                  "continue",
+                  "continueSaved",
+                  "evening",
+                  "newEvening",
+                  "freeGame",
+                  "guest",
+                  "playAgain",
+                  "lookAtCards",
+                  "changeLevel",
+                  "toggleCalm",
+                  "story",
+                  "rules",
+                  "moreRules",
+                  "settings",
+                  "giveUp",
+                  "toggleLines",
+                  "back",
+                  "mainMenu",
+                  "licenses",
+                  "quit"
+                ]
+              },
+              "setting": {
+                "description": "The setting that it shows and changes. A line has either this or 'action'.",
+                "enum": [
+                  "musicVolume",
+                  "effectsVolume",
+                  "fullScreen",
+                  "voicesVolume",
+                  "vibrationStrength"
+                ]
+              },
+              "value": {
+                "description": "A second text, at the right end of the line. Without it the first one stands in the middle.",
+                "type": "string"
+              }
+            },
+            "required": [
+              "text"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "itemsTop": {
+          "description": "Where the top of the first line is.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10000
+        }
+      },
+      "required": [
+        "heading",
+        "headingTop",
+        "noteTop",
+        "items",
+        "itemsTop"
+      ],
+      "additionalProperties": false
+    },
+    "moreRules": {
+      "description": "The second page of the rules.",
+      "type": "object",
+      "properties": {
+        "heading": {
+          "description": "The large text.",
+          "type": "string"
+        },
+        "headingTop": {
+          "description": "Where the top of the heading is.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10000
+        },
+        "note": {
+          "description": "The text below the heading. Without it there is none.",
+          "type": "string"
+        },
+        "noteTop": {
+          "description": "Where the top of the text below the heading is.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10000
+        },
+        "items": {
+          "description": "The lines that can be chosen, from top to bottom.",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "text": {
+                "description": "The text.",
+                "type": "string"
+              },
+              "action": {
+                "description": "What it does when it is chosen. A line has either this or 'setting'.",
+                "enum": [
+                  "continue",
+                  "continueSaved",
+                  "evening",
+                  "newEvening",
+                  "freeGame",
+                  "guest",
+                  "playAgain",
+                  "lookAtCards",
+                  "changeLevel",
+                  "toggleCalm",
+                  "story",
+                  "rules",
+                  "moreRules",
+                  "settings",
+                  "giveUp",
+                  "toggleLines",
+                  "back",
+                  "mainMenu",
+                  "licenses",
+                  "quit"
+                ]
+              },
+              "setting": {
+                "description": "The setting that it shows and changes. A line has either this or 'action'.",
+                "enum": [
+                  "musicVolume",
+                  "effectsVolume",
+                  "fullScreen",
+                  "voicesVolume",
+                  "vibrationStrength"
+                ]
+              },
+              "value": {
+                "description": "A second text, at the right end of the line. Without it the first one stands in the middle.",
+                "type": "string"
+              }
+            },
+            "required": [
+              "text"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "itemsTop": {
+          "description": "Where the top of the first line is.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10000
+        }
+      },
+      "required": [
+        "heading",
+        "headingTop",
+        "noteTop",
+        "items",
+        "itemsTop"
+      ],
+      "additionalProperties": false
+    },
+    "cardList": {
+      "description": "The words of the lists of cards.",
+      "type": "object",
+      "properties": {
+        "unseen": {
+          "description": "Stands over the cards that are still out.",
+          "type": "string"
+        },
+        "handOf": {
+          "description": "Stands over one hand. {side} is replaced by whose it is.",
+          "type": "string"
+        },
+        "notDrawn": {
+          "description": "Stands over the cards that nobody has drawn.",
+          "type": "string"
+        },
+        "nothing": {
+          "description": "Stands for a list without any card.",
+          "type": "string"
+        },
+        "toolLine": {
+          "description": "The digging cards of one tool. {tool} is its name, and {numbers} how deep each of the cards digs.",
+          "type": "string"
+        },
+        "others": {
+          "description": "Other cards of one kind. {count} is how many, and {card} their name.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "unseen",
+        "handOf",
+        "notDrawn",
+        "nothing",
+        "toolLine",
+        "others"
+      ],
+      "additionalProperties": false
+    },
+    "playerFiles": {
+      "description": "What the menus say when the player's files are damaged or cannot be saved.",
+      "type": "object",
+      "properties": {
+        "unreadable": {
+          "description": "Appears when something that was kept for the player is damaged.",
+          "type": "string"
+        },
+        "notSaved": {
+          "description": "Appears when something could not be saved.",
+          "type": "string"
+        },
+        "top": {
+          "description": "Where the top of the text is.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10000
+        },
+        "style": {
+          "description": "The size and color.",
+          "type": "object",
+          "properties": {
+            "lineHeight": {
+              "description": "The distance from one line to the next. The letters are a bit smaller.",
+              "type": "number",
+              "minimum": 0.1,
+              "maximum": 1000
+            },
+            "color": {
+              "description": "The color.",
+              "type": "string",
+              "pattern": "^#([0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+              "patternErrorMessage": "a color such as \"#2b2b2b\", or \"#2b2b2b80\" for one that is half see-through",
+              "format": "color-hex"
+            }
+          },
+          "required": [
+            "lineHeight",
+            "color"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "unreadable",
+        "notSaved",
+        "top",
+        "style"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "formatVersion",
+    "style",
+    "title",
+    "titleLines",
+    "paused",
+    "levels",
+    "neighbor",
+    "chooseOpponent",
+    "chooseCards",
+    "won",
+    "eveningWon",
+    "lost",
+    "nearWon",
+    "farWon",
+    "cards",
+    "settings",
+    "rules",
+    "moreRules",
+    "cardList",
+    "playerFiles"
+  ],
+  "additionalProperties": false
+}

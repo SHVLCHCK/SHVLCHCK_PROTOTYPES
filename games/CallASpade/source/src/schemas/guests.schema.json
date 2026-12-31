@@ -1,0 +1,115 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "guests",
+  "description": "The guests of the evening, their cards and how they play.",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "description": "The path from this file to its schema. The check command and code editors use it.",
+      "type": "string"
+    },
+    "formatVersion": {
+      "description": "The version of this file format. It changes only when older files stop working.",
+      "const": 1
+    },
+    "guests": {
+      "description": "The guests in the order of the evening.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "description": "The name of the guest, as a sentence begins with it.",
+            "type": "string"
+          },
+          "menuText": {
+            "description": "The line of the menu that chooses these cards.",
+            "type": "string"
+          },
+          "animations": {
+            "description": "The pictures of the guest.",
+            "type": "string",
+            "x-dataFile": ".json"
+          },
+          "takesJar": {
+            "description": "True when the guest takes a jar from the shelf for each game of the evening that the player loses against them.",
+            "type": "boolean"
+          },
+          "card": {
+            "description": "The card.",
+            "enum": [
+              "honeyCake",
+              "bees",
+              "hammer",
+              "spectacles",
+              "claw"
+            ]
+          },
+          "count": {
+            "description": "How many of them come into the deck.",
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 20
+          },
+          "needsNeighbor": {
+            "description": "True when the player chooses another guest before this game, who lends their cards too.",
+            "type": "boolean"
+          },
+          "weights": {
+            "description": "What is important to the guest when the computer plays for them. The level says how well they think.",
+            "type": "object",
+            "properties": {
+              "reachPercent": {
+                "description": "How much of a treasure counts, in percent, that whoever plays next could reach with one card. A high number means a guest who hates to leave a treasure. The level can lower it, down to nothing.",
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 100
+              },
+              "digPercent": {
+                "description": "How much the guest likes to dig holes deeper, even without taking anything yet, in percent of the treasure.",
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 100
+              },
+              "keepPercent": {
+                "description": "How much the guest likes to keep a special card or a heap for later, in percent of one honey.",
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 500
+              },
+              "deepPercent": {
+                "description": "How much more a deep treasure counts for the guest, in percent: its honey once it is owned, and the danger while it can be reached.",
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 500
+              }
+            },
+            "required": [
+              "reachPercent",
+              "digPercent",
+              "keepPercent",
+              "deepPercent"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "name",
+          "menuText",
+          "animations",
+          "takesJar",
+          "card",
+          "count",
+          "needsNeighbor",
+          "weights"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "formatVersion",
+    "guests"
+  ],
+  "additionalProperties": false
+}

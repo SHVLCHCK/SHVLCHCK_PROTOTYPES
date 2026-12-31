@@ -1,0 +1,28 @@
+{
+  "$schema": "../../../../../../schemas/conversation.schema.json",
+  "formatVersion": 1,
+  "beginnings": [
+    {
+      "goTo": "hello"
+    }
+  ],
+  "parts": {
+    "hello": {
+      "lines": [
+        {
+          "who": "Smith",
+          "says": "Off they go. Did you see that boar's face?"
+        },
+        {
+          "who": "Child",
+          "says": "The great mound! It moved under the grass, toward the mill!"
+        },
+        {
+          "who": "Grandmother",
+          "says": "It has gone for the grain. Rest your arms. We go tonight."
+        }
+      ],
+      "goTo": "end"
+    }
+  }
+}

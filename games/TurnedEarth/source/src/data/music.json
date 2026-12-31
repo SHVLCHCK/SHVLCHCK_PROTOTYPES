@@ -1,0 +1,23 @@
+{
+  "$schema": "../../../../../schemas/music.schema.json",
+  "formatVersion": 1,
+  "song": "songs/turned-earth.song",
+  "volume": 0.8,
+  "fadeInSeconds": 2,
+  "moods": [
+    { "name": "raiders", "state": "raiders", "beginsAfterSeconds": 0.5, "shortestSeconds": 5.2 },
+    { "name": "planning", "state": "planning" }
+  ],
+  "places": {
+    "menus": { "state": "menus" },
+    "battle": {},
+    "badgerBattle": { "states": { "raiders": "badger", "planning": "badger planning" } }
+  },
+  "tunes": [
+    { "name": "won", "tune": "victory" },
+    { "name": "lost", "tune": "gameOver" },
+    { "name": "badgerAppears", "tune": "bossAppears" },
+    { "name": "badgerStuck", "tune": "puzzleSolved" },
+    { "name": "holeClosed", "tune": "puzzleSolved" }
+  ]
+}

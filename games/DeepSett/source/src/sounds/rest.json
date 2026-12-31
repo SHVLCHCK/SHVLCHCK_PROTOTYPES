@@ -1,0 +1,10 @@
+{
+  "$schema": "../../../../../schemas/sound.schema.json",
+  "formatVersion": 1,
+  "seconds": 1.0,
+  "loudness": 0.45,
+  "tones": [
+    { "kind": "sine", "volume": 1, "seconds": 0.5, "notes": "C4 E4 G4 C5", "secondsPerNote": 0.16, "fadeIn": 0.02, "fadeOut": 0.45 },
+    { "kind": "noise", "volume": 0.12, "seconds": 0.9, "pitch": 700, "fadeIn": 0.2, "fadeOut": 0.5 }
+  ]
+}

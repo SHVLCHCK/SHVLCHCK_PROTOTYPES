@@ -1,0 +1,292 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "lighting",
+  "description": "How bright each place is, and how its lamps shine.",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "description": "The path from this file to its schema. The check command and code editors use it.",
+      "type": "string"
+    },
+    "formatVersion": {
+      "description": "The version of this file format. It changes only when older files stop working.",
+      "const": 1
+    },
+    "places": {
+      "description": "The light of each place, by its name in look.json.",
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "battle": {
+            "description": "The light while the battle goes on.",
+            "type": "object",
+            "properties": {
+              "light": {
+                "description": "The light where no lamp shines. White is a bright day, and a darker color is a darker night.",
+                "type": "string",
+                "pattern": "^#([0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+                "patternErrorMessage": "a color such as \"#2b2b2b\", or \"#2b2b2b80\" for one that is half see-through",
+                "format": "color-hex"
+              },
+              "tint": {
+                "description": "A color that everything is multiplied with at the end, also the light of the lamps. White changes nothing.",
+                "type": "string",
+                "pattern": "^#([0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+                "patternErrorMessage": "a color such as \"#2b2b2b\", or \"#2b2b2b80\" for one that is half see-through",
+                "format": "color-hex"
+              },
+              "colorfulness": {
+                "description": "How strong the colors are. 1 changes nothing, and 0 is gray.",
+                "type": "number",
+                "minimum": 0,
+                "maximum": 3
+              },
+              "contrast": {
+                "description": "How far bright and dark are apart. 1 changes nothing.",
+                "type": "number",
+                "minimum": 0,
+                "maximum": 3
+              },
+              "darkCorners": {
+                "description": "How much darker the corners of the picture are. 0 changes nothing.",
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "unknown": {
+                "description": "How bright the pattern over areas is that nobody has seen. No light falls on it. 1 is as bright as its picture.",
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "lamps": {
+                "description": "How strongly the lamps shine. 1 is as strong as 'lamps' says, and 0 turns them off, such as in the morning.",
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              }
+            },
+            "required": [
+              "light",
+              "tint",
+              "colorfulness",
+              "contrast",
+              "darkCorners",
+              "unknown",
+              "lamps"
+            ],
+            "additionalProperties": false
+          },
+          "won": {
+            "description": "The light after the villagers have won, such as the morning. It comes slowly.",
+            "type": "object",
+            "properties": {
+              "light": {
+                "description": "The light where no lamp shines. White is a bright day, and a darker color is a darker night.",
+                "type": "string",
+                "pattern": "^#([0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+                "patternErrorMessage": "a color such as \"#2b2b2b\", or \"#2b2b2b80\" for one that is half see-through",
+                "format": "color-hex"
+              },
+              "tint": {
+                "description": "A color that everything is multiplied with at the end, also the light of the lamps. White changes nothing.",
+                "type": "string",
+                "pattern": "^#([0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+                "patternErrorMessage": "a color such as \"#2b2b2b\", or \"#2b2b2b80\" for one that is half see-through",
+                "format": "color-hex"
+              },
+              "colorfulness": {
+                "description": "How strong the colors are. 1 changes nothing, and 0 is gray.",
+                "type": "number",
+                "minimum": 0,
+                "maximum": 3
+              },
+              "contrast": {
+                "description": "How far bright and dark are apart. 1 changes nothing.",
+                "type": "number",
+                "minimum": 0,
+                "maximum": 3
+              },
+              "darkCorners": {
+                "description": "How much darker the corners of the picture are. 0 changes nothing.",
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "unknown": {
+                "description": "How bright the pattern over areas is that nobody has seen. No light falls on it. 1 is as bright as its picture.",
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "lamps": {
+                "description": "How strongly the lamps shine. 1 is as strong as 'lamps' says, and 0 turns them off, such as in the morning.",
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              }
+            },
+            "required": [
+              "light",
+              "tint",
+              "colorfulness",
+              "contrast",
+              "darkCorners",
+              "unknown",
+              "lamps"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "battle",
+          "won"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "secondsToWonLight": {
+      "description": "How many seconds the light needs to change after the villagers have won.",
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 60
+    },
+    "peopleShine": {
+      "description": "How much of their own brightness people keep in the dark. 0 makes them as dark as the ground, and 1 as bright as by day.",
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "seenBeforeShines": {
+      "description": "The same for areas that were seen before, which are gray. It keeps them from looking like night.",
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "haloStrength": {
+      "description": "How strong the soft light around everything that shines is. 0 turns it off.",
+      "type": "number",
+      "minimum": 0,
+      "maximum": 5
+    },
+    "haloReach": {
+      "description": "How far that soft light reaches, in tiles.",
+      "type": "number",
+      "minimum": 0.05,
+      "maximum": 5
+    },
+    "lamps": {
+      "description": "The kinds of lamps. The name of each is the 'light' of a decoration in look.json, which also says where they are.",
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "color": {
+            "description": "The color of its light.",
+            "type": "string",
+            "pattern": "^#([0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+            "patternErrorMessage": "a color such as \"#2b2b2b\", or \"#2b2b2b80\" for one that is half see-through",
+            "format": "color-hex"
+          },
+          "strength": {
+            "description": "How bright its middle is. 1 is as bright as day.",
+            "type": "number",
+            "minimum": 0,
+            "maximum": 5
+          },
+          "reach": {
+            "description": "How far its light reaches to the left and the right, in tiles.",
+            "type": "number",
+            "minimum": 0.1,
+            "maximum": 30
+          },
+          "heightForWidth": {
+            "description": "How high its light is for its width. 1 is a circle, and less looks like light on the ground.",
+            "type": "number",
+            "minimum": 0.1,
+            "maximum": 2
+          },
+          "below": {
+            "description": "How far the middle of its light on the ground is below the lamp, in tiles.",
+            "type": "number",
+            "minimum": 0,
+            "maximum": 5
+          },
+          "halo": {
+            "description": "How strong the soft light around the lamp itself is.",
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "flicker": {
+            "description": "How much of its light goes away at most when it flickers. 0 is a steady light.",
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "changesPerSecond": {
+            "description": "How often it changes its brightness in a second when it flickers.",
+            "type": "number",
+            "minimum": 0.1,
+            "maximum": 5
+          }
+        },
+        "required": [
+          "color",
+          "strength",
+          "reach",
+          "heightForWidth",
+          "below",
+          "halo",
+          "flicker",
+          "changesPerSecond"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "burstFlash": {
+      "description": "The flash when the badger bursts up.",
+      "type": "object",
+      "properties": {
+        "color": {
+          "description": "The color.",
+          "type": "string",
+          "pattern": "^#([0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+          "patternErrorMessage": "a color such as \"#2b2b2b\", or \"#2b2b2b80\" for one that is half see-through",
+          "format": "color-hex"
+        },
+        "strength": {
+          "description": "How much of the place it covers at the beginning. 0 turns it off.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "seconds": {
+          "description": "How many seconds it takes to fade.",
+          "type": "number",
+          "minimum": 0.1,
+          "maximum": 5
+        }
+      },
+      "required": [
+        "color",
+        "strength",
+        "seconds"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "formatVersion",
+    "places",
+    "secondsToWonLight",
+    "peopleShine",
+    "seenBeforeShines",
+    "haloStrength",
+    "haloReach",
+    "lamps",
+    "burstFlash"
+  ],
+  "additionalProperties": false
+}

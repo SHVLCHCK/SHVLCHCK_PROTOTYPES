@@ -1,0 +1,82 @@
+{
+  "$schema": "../schemas/look.schema.json",
+  "formatVersion": 5,
+  "background": "#1c2320",
+  "wallHeight": 0.5,
+  "heightOnHeap": 0.25,
+  "heightOnMound": 0.4,
+  "treeOpacity": 0.4,
+  "waterPicturesPerSecond": 6,
+  "places": {
+    "orchard": { "pictures": "orchard", "usualGround": "grass", "stands": { "tree": "apple-tree" } },
+    "mill": { "pictures": "mill", "usualGround": "grass", "stands": { "tree": "tree" } },
+    "burrow": { "pictures": "burrow", "usualGround": "floor", "stands": { "tree": "tree" } }
+  },
+  "usualPlace": "orchard",
+  "battles": {
+    "battles/orchard.json": {
+      "place": "orchard",
+      "decorations": []
+    },
+    "battles/mill.json": {
+      "place": "mill",
+      "decorations": [
+        { "thing": "sails", "line": 5, "character": 10, "right": 0, "up": 0.2 },
+        { "thing": "lantern", "light": "lantern-light", "line": 10, "character": 10, "up": 0.6 },
+        { "thing": "lantern", "light": "lantern-light", "line": 10, "character": 12, "up": 0.6 },
+        { "thing": "lantern", "light": "lantern-light", "line": 7, "character": 14, "up": 0.6 },
+        { "thing": "window", "light": "window-light", "line": 10, "character": 8 },
+        { "thing": "window", "light": "window-light", "line": 5, "character": 8 },
+        { "thing": "window", "light": "window-light", "line": 5, "character": 12 }
+      ]
+    },
+    "battles/burrow.json": {
+      "place": "burrow",
+      "decorations": [
+        { "thing": "lantern", "light": "lantern-light", "line": 3, "character": 2, "up": 0.6 },
+        { "thing": "lantern", "light": "lantern-light", "line": 7, "character": 5, "up": 0.6 },
+        { "thing": "lantern", "light": "lantern-light", "line": 11, "character": 5, "up": 0.6 },
+        { "thing": "lantern", "light": "lantern-light", "line": 4, "character": 8, "up": 0.6 },
+        { "thing": "root", "line": 2, "character": 6, "up": 0.7 },
+        { "thing": "root", "line": 8, "character": 7, "up": 0.7 },
+        { "thing": "root", "line": 7, "character": 15, "up": 0.6 },
+        { "thing": "root", "line": 1, "character": 14, "up": 0.5 },
+        { "thing": "bones", "line": 8, "character": 12, "isFlat": true },
+        { "thing": "bones", "line": 4, "character": 18, "isFlat": true }
+      ]
+    }
+  },
+  "grounds": {
+    "road": { "laid": "road" },
+    "floor": { "laid": "floor" },
+    "grass": {},
+    "field": { "laid": "field" },
+    "rough": { "laid": "rough" },
+    "earth": { "laid": "earth" },
+    "water": { "laid": "water" },
+    "wall": { "isWall": true },
+    "tree": {},
+    "grain": { "laid": "floor" }
+  },
+  "pieces": {
+    "heroine": { "movements": "heroine" },
+    "smith": { "movements": "smith" },
+    "beekeeper": { "movements": "beekeeper", "throws": "bees" },
+    "baker": { "movements": "baker" },
+    "grandmother": { "movements": "grandmother" },
+    "rat": { "movements": "rat" },
+    "boar": { "movements": "boar" },
+    "toad": { "movements": "toad", "throws": "spit" },
+    "badger": { "movements": "badger" }
+  },
+  "figure": {
+    "feetHeight": 0.3,
+    "largeFeetHeight": 0.6,
+    "finishedBrightness": 0.55,
+    "signHeight": 1.75,
+    "arrivalSize": 0.55,
+    "tilesPerSecond": 9,
+    "thrownTilesPerSecond": 28,
+    "tilesHome": 0.9
+  }
+}

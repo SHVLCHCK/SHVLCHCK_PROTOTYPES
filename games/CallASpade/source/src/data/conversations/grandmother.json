@@ -1,0 +1,32 @@
+{
+  "$schema": "../../../../../../schemas/conversation.schema.json",
+  "formatVersion": 1,
+  "beginnings": [
+    { "needs": ["won"], "goTo": "won" },
+    { "needs": ["lost"], "goTo": "lost" },
+    { "goTo": "before" }
+  ],
+  "parts": {
+    "before": {
+      "lines": [
+        { "who": "Grandmother", "says": "My turn. I watched you all evening, and I have my spectacles." },
+        { "who": "Grandmother", "says": "They show your hand. Make it one you do not mind me seeing." }
+      ],
+      "goTo": "end"
+    },
+    "won": {
+      "lines": [
+        { "who": "Grandmother", "says": "There you are. Now you are ready for the guest with the claws." },
+        { "who": "Grandmother", "says": "Choose a neighbor, and their cards will come into the deck." }
+      ],
+      "goTo": "end"
+    },
+    "lost": {
+      "lines": [
+        { "who": "Grandmother", "says": "Not yet, my dear." },
+        { "who": "Grandmother", "says": "You were thinking about your own hand and not about mine." }
+      ],
+      "goTo": "end"
+    }
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "moods",
+  "description": "When the moods of music.json are true in Spadework.",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "description": "The path from this file to its schema. The check command and code editors use it.",
+      "type": "string"
+    },
+    "formatVersion": {
+      "description": "The version of this file format. It changes only when older files stop working.",
+      "const": 1
+    },
+    "enemyNear": {
+      "description": "How near a creature has to be for the mood 'enemyNear'.",
+      "type": "object",
+      "properties": {
+        "tilesToEachSide": {
+          "description": "To the left and to the right, in tiles.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1000
+        },
+        "tilesUpAndDown": {
+          "description": "Above and below, in tiles.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1000
+        }
+      },
+      "required": [
+        "tilesToEachSide",
+        "tilesUpAndDown"
+      ],
+      "additionalProperties": false
+    },
+    "nearlyBeatenHitsLeft": {
+      "description": "She is nearly beaten when she can take only this many hits, or fewer. 0 is never.",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 100
+    }
+  },
+  "required": [
+    "formatVersion",
+    "enemyNear",
+    "nearlyBeatenHitsLeft"
+  ],
+  "additionalProperties": false
+}

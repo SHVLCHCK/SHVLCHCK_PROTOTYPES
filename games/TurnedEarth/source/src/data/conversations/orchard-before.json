@@ -1,0 +1,48 @@
+{
+  "$schema": "../../../../../../schemas/conversation.schema.json",
+  "formatVersion": 1,
+  "beginnings": [
+    {
+      "goTo": "hello"
+    }
+  ],
+  "parts": {
+    "hello": {
+      "lines": [
+        {
+          "who": "Grandmother",
+          "says": "The well is full again, and five swarms of bees are home. I hoped for a quiet autumn."
+        },
+        {
+          "who": "Child",
+          "says": "Something is walking in the orchard! Big tracks, and lots of little ones!"
+        },
+        {
+          "who": "Grandmother",
+          "says": "The badger. A badger always comes back to its burrow."
+        },
+        {
+          "who": "Child",
+          "says": "Last time it wanted the Heartroot. Now it wants our harvest, for its winter."
+        },
+        {
+          "who": "Grandmother",
+          "says": "It lost because it was alone. So it has dug open the holes of rats, boars and toads, and it drives them ahead of it."
+        },
+        {
+          "who": "Smith",
+          "says": "Then you won't be alone either. I've got my hammer."
+        },
+        {
+          "who": "Beekeeper",
+          "says": "And I've got bees who remember who took their honey."
+        },
+        {
+          "who": "Child",
+          "says": "Dig a ditch and throw the earth into a heap! Nobody charges through a ditch."
+        }
+      ],
+      "goTo": "end"
+    }
+  }
+}

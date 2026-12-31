@@ -1,0 +1,29 @@
+{
+  "$schema": "../../../../../../schemas/conversation.schema.json",
+  "formatVersion": 1,
+  "beginnings": [
+    { "needs": ["badger-driven-off"], "goTo": "glad" },
+    { "needs": ["found-deep-key"], "goTo": "north" },
+    { "goTo": "east" }
+  ],
+  "parts": {
+    "glad": {
+      "lines": [
+        { "says": "The honeyguide sings, and the whole burrow rings with it." }
+      ],
+      "goTo": "end"
+    },
+    "north": {
+      "lines": [
+        { "says": "The bird chirps and looks north, where the ground trembles. Rest by a fire before you go." }
+      ],
+      "goTo": "end"
+    },
+    "east": {
+      "lines": [
+        { "says": "The bird will not go far into the dark. It chirps to the east, where something glints." }
+      ],
+      "goTo": "end"
+    }
+  }
+}

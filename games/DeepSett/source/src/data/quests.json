@@ -1,0 +1,32 @@
+{
+  "$schema": "../schemas/quests.schema.json",
+  "formatVersion": 1,
+  "main": {
+    "name": "The Heartroot",
+    "steps": [
+      { "doneWith": ["heard-the-story"], "says": "Talk to grandmother. She stands by the path, near the fire." },
+      { "doneWith": ["found-gate-key"], "says": "Ask the smith, by the blue house, for the key to the forest gate." },
+      { "doneWith": ["visited-forest-path"], "says": "Open the gate at the east end of the village, and dig through the earth behind it." },
+      { "doneWith": ["visited-old-grove"], "says": "Follow the forest path north to the old grove." },
+      { "doneWith": ["found-root-key"], "says": "The way down is locked. Look for the old key in the grove. The honeyguide may help." },
+      { "doneWith": ["visited-burrow"], "says": "Open the gate in the ring of stones, and climb down." },
+      { "doneWith": ["found-deep-key"], "says": "A root door is locked deep in the burrow. Find the key that fits it." },
+      { "doneWith": ["visited-badger-den"], "says": "Go deeper, to the badger's chamber." },
+      { "doneWith": ["badger-driven-off"], "says": "Drive off the giant honey badger. Dig a hole, and let it charge into it." },
+      { "doneWith": ["heard-the-end"], "says": "Go home and tell grandmother." }
+    ],
+    "finished": "The ground holds, and the bees are coming home."
+  },
+  "side": {
+    "name": "Grandmother's comb",
+    "startsWith": ["heard-of-the-comb"],
+    "steps": [
+      {
+        "doneWith": ["found-golden-comb"],
+        "says": "South of the forest path, earth covers the way to a hollow. Dig in and find the comb."
+      },
+      { "doneWith": ["grandmother-saw-the-comb"], "says": "Show grandmother the comb." }
+    ],
+    "finished": "Grandmother says the comb is yours now."
+  }
+}

@@ -1,0 +1,550 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "look",
+  "description": "The skies, the light, the markings of the roads, the dust and other colors. One unit is one meter.",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "description": "The path from this file to its schema. The check command and code editors use it.",
+      "type": "string"
+    },
+    "formatVersion": {
+      "description": "The version of this file format. It changes only when older files stop working.",
+      "const": 2
+    },
+    "skies": {
+      "description": "The skies with their light and haze, by the names that the tracks use.",
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "top": {
+            "description": "The color straight up.",
+            "type": "string",
+            "pattern": "^#([0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+            "patternErrorMessage": "a color such as \"#2b2b2b\", or \"#2b2b2b80\" for one that is half see-through",
+            "format": "color-hex"
+          },
+          "horizon": {
+            "description": "The color at the horizon. The haze has it too.",
+            "type": "string",
+            "pattern": "^#([0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+            "patternErrorMessage": "a color such as \"#2b2b2b\", or \"#2b2b2b80\" for one that is half see-through",
+            "format": "color-hex"
+          },
+          "below": {
+            "description": "The color below the horizon, where no land is.",
+            "type": "string",
+            "pattern": "^#([0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+            "patternErrorMessage": "a color such as \"#2b2b2b\", or \"#2b2b2b80\" for one that is half see-through",
+            "format": "color-hex"
+          },
+          "horizonDegrees": {
+            "description": "At how many degrees above the horizon half of its color is gone.",
+            "type": "number",
+            "minimum": 0.5,
+            "maximum": 80
+          },
+          "haze": {
+            "description": "The haze in the distance.",
+            "type": "object",
+            "properties": {
+              "start": {
+                "description": "How far away it begins.",
+                "type": "number",
+                "minimum": 0,
+                "maximum": 10000
+              },
+              "half": {
+                "description": "How much farther half of a thing's color is gone.",
+                "type": "number",
+                "minimum": 1,
+                "maximum": 100000
+              },
+              "most": {
+                "description": "How much of the color can be gone at most. 1 is all of it.",
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              }
+            },
+            "required": [
+              "start",
+              "half",
+              "most"
+            ],
+            "additionalProperties": false
+          },
+          "light": {
+            "description": "The light on everything.",
+            "type": "object",
+            "properties": {
+              "right": {
+                "description": "How far the light is to the right. Below 0, it comes from the left.",
+                "type": "number",
+                "minimum": -100,
+                "maximum": 100
+              },
+              "up": {
+                "description": "How far the light is up. The higher it is, the shorter the shadows are.",
+                "type": "number",
+                "minimum": 0.1,
+                "maximum": 100
+              },
+              "near": {
+                "description": "How far the light is to the near side. Below 0, it comes from the far side.",
+                "type": "number",
+                "minimum": -100,
+                "maximum": 100
+              },
+              "color": {
+                "description": "The color of the light.",
+                "type": "string",
+                "pattern": "^#([0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+                "patternErrorMessage": "a color such as \"#2b2b2b\", or \"#2b2b2b80\" for one that is half see-through",
+                "format": "color-hex"
+              },
+              "strength": {
+                "description": "How strong the light is.",
+                "type": "number",
+                "minimum": 0,
+                "maximum": 10
+              },
+              "ambientColor": {
+                "description": "The color of the light from everywhere. It is what colors the shadows.",
+                "type": "string",
+                "pattern": "^#([0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+                "patternErrorMessage": "a color such as \"#2b2b2b\", or \"#2b2b2b80\" for one that is half see-through",
+                "format": "color-hex"
+              },
+              "ambientStrength": {
+                "description": "How strong the light from everywhere is. With less of it, the shadows are darker.",
+                "type": "number",
+                "minimum": 0,
+                "maximum": 10
+              },
+              "shadowDistance": {
+                "description": "How far from the car shadows are drawn. A smaller distance makes their edges sharper.",
+                "type": "number",
+                "minimum": 1,
+                "maximum": 1000
+              }
+            },
+            "required": [
+              "right",
+              "up",
+              "near",
+              "color",
+              "strength",
+              "ambientColor",
+              "ambientStrength",
+              "shadowDistance"
+            ],
+            "additionalProperties": false
+          },
+          "clouds": {
+            "description": "The clouds.",
+            "type": "object",
+            "properties": {
+              "count": {
+                "description": "How many there are.",
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 200
+              },
+              "height": {
+                "description": "Their height above the land.",
+                "type": "number",
+                "minimum": 50,
+                "maximum": 5000
+              },
+              "distance": {
+                "description": "How far away the last ones are.",
+                "type": "number",
+                "minimum": 100,
+                "maximum": 20000
+              },
+              "width": {
+                "description": "How wide they are.",
+                "type": "number",
+                "minimum": 5,
+                "maximum": 3000
+              },
+              "top": {
+                "description": "Their color where the light is.",
+                "type": "string",
+                "pattern": "^#([0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+                "patternErrorMessage": "a color such as \"#2b2b2b\", or \"#2b2b2b80\" for one that is half see-through",
+                "format": "color-hex"
+              },
+              "bottom": {
+                "description": "The color of their lower side.",
+                "type": "string",
+                "pattern": "^#([0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+                "patternErrorMessage": "a color such as \"#2b2b2b\", or \"#2b2b2b80\" for one that is half see-through",
+                "format": "color-hex"
+              }
+            },
+            "required": [
+              "count",
+              "height",
+              "distance",
+              "width",
+              "top",
+              "bottom"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "top",
+          "horizon",
+          "below",
+          "horizonDegrees",
+          "haze",
+          "light",
+          "clouds"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "areaSky": {
+      "description": "The sky of the test area.",
+      "type": "string"
+    },
+    "backdrop": {
+      "description": "The country outside of the fence of each track.",
+      "type": "object",
+      "properties": {
+        "distance": {
+          "description": "How far it goes.",
+          "type": "number",
+          "minimum": 100,
+          "maximum": 20000
+        },
+        "hillHeight": {
+          "description": "How high the hills are.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 500
+        },
+        "hillSize": {
+          "description": "About how far it is from one hill to the next.",
+          "type": "number",
+          "minimum": 10,
+          "maximum": 5000
+        },
+        "mountainHeight": {
+          "description": "How high the mountains behind the hills are.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 3000
+        },
+        "mountainSize": {
+          "description": "About how far it is from one mountain to the next.",
+          "type": "number",
+          "minimum": 10,
+          "maximum": 10000
+        },
+        "mountainDistance": {
+          "description": "How far away the mountains begin.",
+          "type": "number",
+          "minimum": 10,
+          "maximum": 10000
+        },
+        "fields": {
+          "description": "The colors of the fields. They change from place to place.",
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^#([0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+            "patternErrorMessage": "a color such as \"#2b2b2b\", or \"#2b2b2b80\" for one that is half see-through",
+            "format": "color-hex"
+          }
+        },
+        "mountains": {
+          "description": "The color of the mountains.",
+          "type": "string",
+          "pattern": "^#([0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+          "patternErrorMessage": "a color such as \"#2b2b2b\", or \"#2b2b2b80\" for one that is half see-through",
+          "format": "color-hex"
+        }
+      },
+      "required": [
+        "distance",
+        "hillHeight",
+        "hillSize",
+        "mountainHeight",
+        "mountainSize",
+        "mountainDistance",
+        "fields",
+        "mountains"
+      ],
+      "additionalProperties": false
+    },
+    "markings": {
+      "description": "The markings on the roads.",
+      "type": "object",
+      "properties": {
+        "lines": {
+          "description": "The color of the lines.",
+          "type": "string",
+          "pattern": "^#([0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+          "patternErrorMessage": "a color such as \"#2b2b2b\", or \"#2b2b2b80\" for one that is half see-through",
+          "format": "color-hex"
+        },
+        "lineWidth": {
+          "description": "How wide the lines are.",
+          "type": "number",
+          "minimum": 0.02,
+          "maximum": 2
+        },
+        "lineDistance": {
+          "description": "How far the outer lines are from the edge.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 5
+        },
+        "dashPieces": {
+          "description": "How many pieces of the road each dash of the middle line is long. The length of a piece is in roads.json.",
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 50
+        },
+        "gapPieces": {
+          "description": "How many pieces are between two dashes.",
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 50
+        },
+        "wear": {
+          "description": "How much darker the road is where most wheels go.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "repairs": {
+          "description": "How many of all pieces have been repaired, as a share. The dark spots show how fast one drives.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "repairShade": {
+          "description": "How much darker a repaired piece is.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "startLineLight": {
+          "description": "The color of the light squares of the start line.",
+          "type": "string",
+          "pattern": "^#([0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+          "patternErrorMessage": "a color such as \"#2b2b2b\", or \"#2b2b2b80\" for one that is half see-through",
+          "format": "color-hex"
+        },
+        "startLineDark": {
+          "description": "The color of its dark squares.",
+          "type": "string",
+          "pattern": "^#([0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+          "patternErrorMessage": "a color such as \"#2b2b2b\", or \"#2b2b2b80\" for one that is half see-through",
+          "format": "color-hex"
+        }
+      },
+      "required": [
+        "lines",
+        "lineWidth",
+        "lineDistance",
+        "dashPieces",
+        "gapPieces",
+        "wear",
+        "repairs",
+        "repairShade",
+        "startLineLight",
+        "startLineDark"
+      ],
+      "additionalProperties": false
+    },
+    "fences": {
+      "description": "What can stand along the fence, by the names that the tracks use.",
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "bottom": {
+            "description": "The color of its lower side.",
+            "type": "string",
+            "pattern": "^#([0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+            "patternErrorMessage": "a color such as \"#2b2b2b\", or \"#2b2b2b80\" for one that is half see-through",
+            "format": "color-hex"
+          },
+          "top": {
+            "description": "The color of its upper side.",
+            "type": "string",
+            "pattern": "^#([0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+            "patternErrorMessage": "a color such as \"#2b2b2b\", or \"#2b2b2b80\" for one that is half see-through",
+            "format": "color-hex"
+          },
+          "bumps": {
+            "description": "How uneven its top is.",
+            "type": "number",
+            "minimum": 0,
+            "maximum": 3
+          }
+        },
+        "required": [
+          "bottom",
+          "top",
+          "bumps"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "dust": {
+      "description": "The dust and smoke behind the wheels.",
+      "type": "object",
+      "properties": {
+        "most": {
+          "description": "The most clouds of dust at once, for all cars together.",
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 5000
+        },
+        "perSecond": {
+          "description": "How many of them a wheel makes in one second at most.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 200
+        },
+        "smoke": {
+          "description": "The color of smoke from a tire that slides on a hard road.",
+          "type": "string",
+          "pattern": "^#([0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+          "patternErrorMessage": "a color such as \"#2b2b2b\", or \"#2b2b2b80\" for one that is half see-through",
+          "format": "color-hex"
+        },
+        "smokeSlip": {
+          "description": "How much a tire must slip to smoke, as a part of the speed.",
+          "type": "number",
+          "minimum": 0.01,
+          "maximum": 5
+        },
+        "fullSpeed": {
+          "description": "The speed at which there is the most dust, in meters per second.",
+          "type": "number",
+          "minimum": 1,
+          "maximum": 200
+        },
+        "seconds": {
+          "description": "How long a cloud lasts, in seconds.",
+          "type": "number",
+          "minimum": 0.05,
+          "maximum": 20
+        },
+        "size": {
+          "description": "How large a cloud is at first.",
+          "type": "number",
+          "minimum": 0.01,
+          "maximum": 20
+        },
+        "endSize": {
+          "description": "How large it is at the end.",
+          "type": "number",
+          "minimum": 0.01,
+          "maximum": 50
+        },
+        "rising": {
+          "description": "How fast it rises, in meters per second.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 20
+        },
+        "speedShare": {
+          "description": "How much of the car's speed it keeps.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "strength": {
+          "description": "How solid it is at first. 0 cannot be seen.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      },
+      "required": [
+        "most",
+        "perSecond",
+        "smoke",
+        "smokeSlip",
+        "fullSpeed",
+        "seconds",
+        "size",
+        "endSize",
+        "rising",
+        "speedShare",
+        "strength"
+      ],
+      "additionalProperties": false
+    },
+    "area": {
+      "description": "The colors of the test area.",
+      "type": "object",
+      "properties": {
+        "lightGround": {
+          "description": "The color of the light squares of the ground.",
+          "type": "string",
+          "pattern": "^#([0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+          "patternErrorMessage": "a color such as \"#2b2b2b\", or \"#2b2b2b80\" for one that is half see-through",
+          "format": "color-hex"
+        },
+        "darkGround": {
+          "description": "The color of the dark squares of the ground.",
+          "type": "string",
+          "pattern": "^#([0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+          "patternErrorMessage": "a color such as \"#2b2b2b\", or \"#2b2b2b80\" for one that is half see-through",
+          "format": "color-hex"
+        },
+        "lightRoughGround": {
+          "description": "The color of the light squares of rough ground.",
+          "type": "string",
+          "pattern": "^#([0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+          "patternErrorMessage": "a color such as \"#2b2b2b\", or \"#2b2b2b80\" for one that is half see-through",
+          "format": "color-hex"
+        },
+        "darkRoughGround": {
+          "description": "The color of the dark squares of rough ground.",
+          "type": "string",
+          "pattern": "^#([0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+          "patternErrorMessage": "a color such as \"#2b2b2b\", or \"#2b2b2b80\" for one that is half see-through",
+          "format": "color-hex"
+        },
+        "walls": {
+          "description": "The color of the walls and the fence.",
+          "type": "string",
+          "pattern": "^#([0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+          "patternErrorMessage": "a color such as \"#2b2b2b\", or \"#2b2b2b80\" for one that is half see-through",
+          "format": "color-hex"
+        }
+      },
+      "required": [
+        "lightGround",
+        "darkGround",
+        "lightRoughGround",
+        "darkRoughGround",
+        "walls"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "formatVersion",
+    "skies",
+    "areaSky",
+    "backdrop",
+    "markings",
+    "fences",
+    "dust",
+    "area"
+  ],
+  "additionalProperties": false
+}

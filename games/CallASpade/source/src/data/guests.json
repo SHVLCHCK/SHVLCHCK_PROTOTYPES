@@ -1,0 +1,31 @@
+{
+  "$schema": "../schemas/guests.schema.json",
+  "formatVersion": 1,
+  "guests": [
+    {
+      "name": "The baker", "animations": "animations/baker.json", "takesJar": false,
+      "menuText": "The baker's honey cakes", "card": "honeyCake", "count": 3, "needsNeighbor": false,
+      "weights": { "reachPercent": 15, "digPercent": 0, "keepPercent": 0, "deepPercent": 0 }
+    },
+    {
+      "name": "The beekeeper", "animations": "animations/beekeeper.json", "takesJar": false,
+      "menuText": "The beekeeper's bees", "card": "bees", "count": 3, "needsNeighbor": false,
+      "weights": { "reachPercent": 100, "digPercent": 0, "keepPercent": 0, "deepPercent": 0 }
+    },
+    {
+      "name": "The smith", "animations": "animations/smith.json", "takesJar": false,
+      "menuText": "The smith's hammers", "card": "hammer", "count": 3, "needsNeighbor": false,
+      "weights": { "reachPercent": 30, "digPercent": 40, "keepPercent": 0, "deepPercent": 0 }
+    },
+    {
+      "name": "Grandmother", "animations": "animations/grandmother.json", "takesJar": false,
+      "menuText": "Grandmother's spectacles", "card": "spectacles", "count": 3, "needsNeighbor": false,
+      "weights": { "reachPercent": 55, "digPercent": 0, "keepPercent": 60, "deepPercent": 0 }
+    },
+    {
+      "name": "The badger", "animations": "animations/badger.json", "takesJar": true,
+      "menuText": "The badger's claws", "card": "claw", "count": 3, "needsNeighbor": true,
+      "weights": { "reachPercent": 45, "digPercent": 0, "keepPercent": 0, "deepPercent": 150 }
+    }
+  ]
+}

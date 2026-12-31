@@ -1,0 +1,12 @@
+{
+  "$schema": "../../../../../schemas/sound.schema.json",
+  "formatVersion": 1,
+  "seconds": 1.1,
+  "loudness": 0.45,
+  "tones": [
+    { "kind": "triangle", "volume": 1, "start": 0, "seconds": 0.2, "pitch": 523, "endPitch": 523, "fadeIn": 0.005, "fadeOut": 0.15 },
+    { "kind": "triangle", "volume": 1, "start": 0.16, "seconds": 0.2, "pitch": 659, "endPitch": 659, "fadeIn": 0.005, "fadeOut": 0.15 },
+    { "kind": "triangle", "volume": 1, "start": 0.32, "seconds": 0.2, "pitch": 784, "endPitch": 784, "fadeIn": 0.005, "fadeOut": 0.15 },
+    { "kind": "triangle", "volume": 1, "start": 0.48, "seconds": 0.6, "pitch": 1047, "endPitch": 1047, "fadeIn": 0.005, "fadeOut": 0.5 }
+  ]
+}

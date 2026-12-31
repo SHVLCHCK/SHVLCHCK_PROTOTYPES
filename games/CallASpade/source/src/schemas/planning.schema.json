@@ -1,0 +1,298 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "planning",
+  "description": "How the computer thinks, and how it shows what it plays.",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "description": "The path from this file to its schema. The check command and code editors use it.",
+      "type": "string"
+    },
+    "formatVersion": {
+      "description": "The version of this file format. It changes only when older files stop working.",
+      "const": 1
+    },
+    "level": {
+      "description": "How well the computer plays when the game starts. The player can change it in the pause menu.",
+      "enum": [
+        "easy",
+        "normal",
+        "hard"
+      ]
+    },
+    "levels": {
+      "description": "How the computer thinks on each level. It never gets other rules or better cards, and never sees what is hidden.",
+      "type": "object",
+      "properties": {
+        "easy": {
+          "description": "The level for beginners. The computer takes what it can get now.",
+          "type": "object",
+          "properties": {
+            "search": {
+              "description": "How much it compares.",
+              "type": "object",
+              "properties": {
+                "plansKept": {
+                  "description": "How many beginnings of a turn are kept after each move.",
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 1000
+                },
+                "plansAnswered": {
+                  "description": "For how many whole turns the best answer of the other side is imagined. 0 does not think about an answer.",
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 1000
+                },
+                "answersKept": {
+                  "description": "How many beginnings of an answer are kept after each move. Without answers it does not matter.",
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 1000
+                },
+                "mostSituations": {
+                  "description": "How many situations are looked at in one turn at the most, which is how long it thinks.",
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 10000000
+                },
+                "almostEqual": {
+                  "description": "How far the score of a plan may be below the best one, so that chance can still choose it. 0 always takes the best one.",
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 1000000
+                }
+              },
+              "required": [
+                "plansKept",
+                "plansAnswered",
+                "answersKept",
+                "mostSituations",
+                "almostEqual"
+              ],
+              "additionalProperties": false
+            },
+            "guesses": {
+              "description": "In how many guesses of the player's hand it tries each turn. The limit of the search is for all of them together. Without answers, one is enough.",
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100
+            },
+            "carePercent": {
+              "description": "How much of each guest's care about a treasure that whoever plays next could reach counts, in percent. 0 does not think about it.",
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 100
+            }
+          },
+          "required": [
+            "search",
+            "guesses",
+            "carePercent"
+          ],
+          "additionalProperties": false
+        },
+        "normal": {
+          "description": "The level for most players. The computer also avoids leaving a treasure that one card can reach.",
+          "type": "object",
+          "properties": {
+            "search": {
+              "description": "How much it compares.",
+              "type": "object",
+              "properties": {
+                "plansKept": {
+                  "description": "How many beginnings of a turn are kept after each move.",
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 1000
+                },
+                "plansAnswered": {
+                  "description": "For how many whole turns the best answer of the other side is imagined. 0 does not think about an answer.",
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 1000
+                },
+                "answersKept": {
+                  "description": "How many beginnings of an answer are kept after each move. Without answers it does not matter.",
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 1000
+                },
+                "mostSituations": {
+                  "description": "How many situations are looked at in one turn at the most, which is how long it thinks.",
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 10000000
+                },
+                "almostEqual": {
+                  "description": "How far the score of a plan may be below the best one, so that chance can still choose it. 0 always takes the best one.",
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 1000000
+                }
+              },
+              "required": [
+                "plansKept",
+                "plansAnswered",
+                "answersKept",
+                "mostSituations",
+                "almostEqual"
+              ],
+              "additionalProperties": false
+            },
+            "guesses": {
+              "description": "In how many guesses of the player's hand it tries each turn. The limit of the search is for all of them together. Without answers, one is enough.",
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100
+            },
+            "carePercent": {
+              "description": "How much of each guest's care about a treasure that whoever plays next could reach counts, in percent. 0 does not think about it.",
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 100
+            }
+          },
+          "required": [
+            "search",
+            "guesses",
+            "carePercent"
+          ],
+          "additionalProperties": false
+        },
+        "hard": {
+          "description": "The hardest level. The computer guesses hands that the player could have, and thinks about the best answer of each.",
+          "type": "object",
+          "properties": {
+            "search": {
+              "description": "How much it compares.",
+              "type": "object",
+              "properties": {
+                "plansKept": {
+                  "description": "How many beginnings of a turn are kept after each move.",
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 1000
+                },
+                "plansAnswered": {
+                  "description": "For how many whole turns the best answer of the other side is imagined. 0 does not think about an answer.",
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 1000
+                },
+                "answersKept": {
+                  "description": "How many beginnings of an answer are kept after each move. Without answers it does not matter.",
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 1000
+                },
+                "mostSituations": {
+                  "description": "How many situations are looked at in one turn at the most, which is how long it thinks.",
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 10000000
+                },
+                "almostEqual": {
+                  "description": "How far the score of a plan may be below the best one, so that chance can still choose it. 0 always takes the best one.",
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 1000000
+                }
+              },
+              "required": [
+                "plansKept",
+                "plansAnswered",
+                "answersKept",
+                "mostSituations",
+                "almostEqual"
+              ],
+              "additionalProperties": false
+            },
+            "guesses": {
+              "description": "In how many guesses of the player's hand it tries each turn. The limit of the search is for all of them together. Without answers, one is enough.",
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100
+            },
+            "carePercent": {
+              "description": "How much of each guest's care about a treasure that whoever plays next could reach counts, in percent. 0 does not think about it.",
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 100
+            }
+          },
+          "required": [
+            "search",
+            "guesses",
+            "carePercent"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "easy",
+        "normal",
+        "hard"
+      ],
+      "additionalProperties": false
+    },
+    "honey": {
+      "description": "What one honey is worth that the computer has more than the player. All other numbers are compared with it.",
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 10000
+    },
+    "won": {
+      "description": "What it is worth to win the game.",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000000
+    },
+    "situationsPerStep": {
+      "description": "How many situations it looks at in one step of the game, of which there are 120 in a second. More makes it think for a shorter time, but too many make the picture stutter.",
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 100000
+    },
+    "pace": {
+      "description": "How long the player sees each part of the computer's turn.",
+      "type": "object",
+      "properties": {
+        "thinkSeconds": {
+          "description": "How long the computer waits at least before it shows a card, in seconds. It has nothing to do with how long it calculates.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 30
+        },
+        "showSeconds": {
+          "description": "How long its card is shown above the hole before it is played, in seconds.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 30
+        },
+        "nextSeconds": {
+          "description": "How long it waits after a card when another one follows in the same turn, in seconds.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 30
+        }
+      },
+      "required": [
+        "thinkSeconds",
+        "showSeconds",
+        "nextSeconds"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "formatVersion",
+    "level",
+    "levels",
+    "honey",
+    "won",
+    "situationsPerStep",
+    "pace"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,36 @@
+{
+  "$schema": "../schemas/figure.schema.json",
+  "formatVersion": 1,
+  "frame": { "width": 44, "height": 44, "feetX": 22, "feetY": 36 },
+  "sides": "four",
+  "slant": 0.8,
+  "lineDepth": 2,
+  "farSideShade": 0,
+  "parts": [
+    { "name": "drop", "at": [0, 14, 0],
+      "shape": {
+        "layers": [
+          { "material": "spit", "blend": 2, "balls": [{ "at": [1, 0, 0], "size": [4.4, 3.6, 3.6] }, { "at": [-4, 0.4, 0], "size": [3, 2.2, 2.2] }] }
+        ],
+        "pixels": []
+      }
+    },
+    { "name": "drop-2", "at": [-9, 14.6, 0],
+      "shape": {
+        "layers": [
+          { "material": "spit", "balls": [{ "at": [0, 0, 0], "size": [1.7, 1.5, 1.5] }] }
+        ],
+        "pixels": []
+      }
+    }
+  ],
+  "motions": {
+    "fly": {
+      "frames": 8, "framesPerSecond": 24, "repeats": true, "moments": [],
+      "moves": {
+        "drop": { "keys": [{ "at": 0, "move": [0, 0, 0], "lean": 0 }, { "at": 4, "move": [0, 1, 0], "lean": 20 }] },
+        "drop-2": { "keys": [{ "at": 0, "move": [0, 0, 0] }, { "at": 4, "move": [-2, -1.4, 0] }] }
+      }
+    }
+  }
+}

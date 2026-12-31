@@ -1,0 +1,36 @@
+{
+  "$schema": "../../../../../../schemas/conversation.schema.json",
+  "formatVersion": 1,
+  "beginnings": [
+    { "needs": ["badger-driven-off"], "goTo": "glad" },
+    { "needs": ["smith-gave-the-key"], "goTo": "gate" },
+    { "needs": ["heard-the-story"], "goTo": "smith" },
+    { "goTo": "grandmother" }
+  ],
+  "parts": {
+    "glad": {
+      "lines": [
+        { "says": "The honeyguide sings as if it never meant to stop." }
+      ],
+      "goTo": "end"
+    },
+    "gate": {
+      "lines": [
+        { "says": "The bird flies east to the forest gate and waits there. Come on, it seems to say." }
+      ],
+      "goTo": "end"
+    },
+    "smith": {
+      "lines": [
+        { "says": "The bird flutters to the blue house and chirps. The smith is beside it." }
+      ],
+      "goTo": "end"
+    },
+    "grandmother": {
+      "lines": [
+        { "says": "The little bird hops toward the old woman by the fire, looks back at you, and hops again." }
+      ],
+      "goTo": "end"
+    }
+  }
+}

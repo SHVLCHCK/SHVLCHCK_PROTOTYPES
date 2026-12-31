@@ -1,0 +1,68 @@
+{
+  "$schema": "../../schemas/scene.schema.json",
+  "formatVersion": 1,
+  "title": "The first night of snow",
+  "beginnings": [{ "goTo": "snow" }],
+  "parts": {
+    "snow": {
+      "lines": [
+        {
+          "before": [
+            { "changePlace": "empty den in the snow" },
+            { "wait": 0.8 },
+            { "enter": "heroine" },
+            { "wait": 0.4 }
+          ],
+          "says": "The first night of snow. The burrow is empty, and it is colder in there than outside."
+        }
+      ],
+      "ways": [
+        { "needs": ["the-village-knows"], "goTo": "many-steps" },
+        { "goTo": "one-pair" }
+      ]
+    },
+    "many-steps": {
+      "lines": [
+        { "says": "There are steps in front of it already, small ones and large ones. Somebody has swept the floor. Somebody has left a bun." }
+      ],
+      "goTo": "jar"
+    },
+    "one-pair": {
+      "lines": [
+        { "says": "She has told nobody where she is going. There is only one line of steps behind her." }
+      ],
+      "goTo": "jar"
+    },
+    "jar": {
+      "lines": [
+        { "says": "The old jars still stand along the wall. It has left them in a perfect line." },
+        { "who": "heroine", "feeling": "sad", "says": "One full jar. The dark honey." },
+        {
+          "before": [{ "wait": 0.8 }],
+          "who": "heroine",
+          "feeling": "sad",
+          "says": "Please."
+        },
+        {
+          "before": [{ "wait": 1 }, { "changePlace": "well with a little water" }],
+          "says": "Every winter there is a jar. Every spring she fetches it, and it is still full."
+        },
+        {
+          "before": [{ "wait": 0.6 }],
+          "says": "Then comes a spring when it is empty. Rats, says the smith."
+        },
+        { "who": "heroine", "feeling": "happy", "says": "Rats do not put the lid back on." },
+        {
+          "before": [
+            { "leave": "heroine" },
+            { "changePlace": "shaft with her jar" },
+            { "wait": 0.8 }
+          ],
+          "says": "And deep in the wall of the well, behind good wax, another jar waits. Somebody will hear it."
+        }
+      ],
+      "goTo": "end"
+    }
+  },
+  "ending": "deep-water"
+}

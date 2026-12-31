@@ -1,0 +1,56 @@
+{
+  "$schema": "../../schemas/area.schema.json",
+  "formatVersion": 1,
+  "name": "Hollow",
+  "place": "forest",
+  "exits": {
+    "to-path": { "leadsTo": "areas/forest-path.json", "place": "from-hollow" }
+  },
+  "places": {
+    "from-path": { "facing": "down" }
+  },
+  "buried": { "hollow-hoard": "golden-comb" },
+  "chests": { "hollow-chest": "honey-cake" },
+  "map": {
+    "legend": {
+      ".": { "shape": "empty" },
+      "S": { "shape": "empty", "mark": "start" },
+      "#": { "shape": "solid" },
+      "~": { "shape": "solid", "mark": "water" },
+      ",": { "shape": "empty", "mark": "soft-ground" },
+      ":": { "shape": "empty", "mark": "path" },
+      "T": { "shape": "solid", "mark": "tree" },
+      "P": { "shape": "solid", "mark": "pine" },
+      "u": { "shape": "solid", "mark": "bush" },
+      "m": { "shape": "empty", "mark": "mushrooms" },
+      "e": { "shape": "empty", "mark": "fern" },
+      "r": { "shape": "empty", "mark": "rat" },
+      "M": { "shape": "solid", "mark": "earth-heap" },
+      ">": { "shape": "empty", "mark": "to-path" },
+      "A": { "shape": "empty", "mark": "from-path" },
+      "K": { "shape": "empty", "mark": "hollow-hoard" },
+      "J": { "shape": "solid", "mark": "hollow-chest" }
+    },
+    "rows": [
+      "###########>############",
+      "###########:############",
+      "#TPTTPTP...:...PTPTTPTP#",
+      "#PTPTTPT...A...TPTPTTPT#",
+      "#TP........S.....e...TP#",
+      "#TT.m..............m.TT#",
+      "#PT...u.~~...........PT#",
+      "#TP.....~.......u....TP#",
+      "#PT..................PT#",
+      "#TP......m...........TP#",
+      "#TT....e..........r..TT#",
+      "#PT..r........m......PT#",
+      "#TP..................TP#",
+      "#PTPTTPTPTTMTPTTPTPTTPT#",
+      "#TPTPTT..........PTPTTP#",
+      "#TTPTPT.J..,,K...TPTPTT#",
+      "#PTTPTP....,,,...TTPTPT#",
+      "#TPTTPT.TTPTPTTP.PTTPTP#",
+      "########################"
+    ]
+  }
+}

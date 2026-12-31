@@ -1,0 +1,72 @@
+{
+  "$schema": "../../schemas/track.schema.json",
+  "formatVersion": 2,
+  "name": "Meadow Loop",
+  "start": { "after": "gate", "meters": 120 },
+  "checkpoints": 8,
+  "road": {
+    "surface": "asphalt",
+    "edgeSurface": "curb",
+    "groundSurface": "grass",
+    "points": [
+      { "name": "gate", "x": -260, "z": 120, "height": 0, "width": 14, "radius": 70 },
+      { "name": "poplars", "x": -290, "z": -90, "height": 2, "width": 13, "radius": 75 },
+      { "name": "barn", "x": -90, "z": -200, "height": 5, "width": 13, "radius": 90 },
+      { "name": "dip", "x": 90, "z": -110, "height": 1, "width": 13, "radius": 100 },
+      { "name": "pond", "x": 280, "z": -180, "height": 3, "width": 13, "radius": 65 },
+      { "name": "willow", "x": 330, "z": 40, "height": 6, "width": 14, "radius": 70 },
+      { "name": "bridge", "x": 130, "z": 130, "height": 1, "width": 14, "radius": 120 }
+    ],
+    "stretches": [
+      { "from": "pond", "to": "willow", "leftWall": true }
+    ],
+    "hills": [
+      { "x": 0, "z": 0, "radius": 130, "height": 14 },
+      { "x": -190, "z": -20, "radius": 70, "height": 6 },
+      { "x": 220, "z": -40, "radius": 70, "height": 8 },
+      { "x": 90, "z": -230, "radius": 90, "height": 10 }
+    ],
+    "buildings": [
+      {
+        "height": 7,
+        "surface": "brick",
+        "outline": [ { "x": -80, "z": -165 }, { "x": -58, "z": -165 }, { "x": -58, "z": -150 }, { "x": -80, "z": -150 } ]
+      },
+      {
+        "height": 5,
+        "surface": "plaster",
+        "outline": [
+          { "x": -50, "z": 150 }, { "x": -20, "z": 150 }, { "x": -20, "z": 175 }, { "x": -34, "z": 175 }, { "x": -34, "z": 162 },
+          { "x": -50, "z": 162 }
+        ]
+      }
+    ]
+  },
+  "scenery": {
+    "sky": "fresh-morning",
+    "fence": "hedge",
+    "seed": 7,
+    "cornerSigns": { "kind": "arrow-sign", "mostRadius": 80, "count": 3, "gap": 12, "distance": 5 },
+    "rows": [
+      { "kinds": [ "post" ], "side": "both", "gap": 24, "distance": 0.7 },
+      { "kinds": [ "poplar" ], "side": "left", "from": "gate", "to": "poplars", "gap": 11, "distance": 13 },
+      { "kinds": [ "poplar" ], "side": "right", "from": "bridge", "to": "gate", "gap": 14, "distance": 16 },
+      { "kinds": [ "oak" ], "side": "right", "from": "barn", "to": "dip", "gap": 19, "distance": 14 }
+    ],
+    "groups": [
+      { "kinds": [ "oak", "oak", "bush" ], "count": 260, "from": 14, "to": 120, "together": 9, "spread": 26 },
+      { "kinds": [ "hay-bale" ], "count": 50, "from": 12, "to": 60, "together": 5, "spread": 14 },
+      { "kinds": [ "bush" ], "count": 130, "from": 6, "to": 50, "together": 3, "spread": 6 },
+      { "kinds": [ "rock" ], "count": 60, "from": 3, "to": 50 },
+      { "kinds": [ "grass" ], "count": 5200, "from": 0.3, "to": 14, "together": 7, "spread": 3 },
+      { "kinds": [ "poppies", "daisies" ], "count": 1100, "from": 0.6, "to": 18, "together": 11, "spread": 4 },
+      { "kinds": [ "oak", "oak", "poplar" ], "count": 700, "from": 8, "to": 700, "together": 12, "spread": 45, "isOutside": true }
+    ],
+    "things": [
+      { "kind": "windmill", "x": 30, "z": 20, "degreesAround": 40 },
+      { "kind": "digger", "x": 262, "z": -120, "degreesAround": 60 },
+      { "kind": "works-sign", "x": 250, "z": -140 },
+      { "kind": "barrier", "x": 256, "z": -128, "degreesAround": 60 }
+    ]
+  }
+}

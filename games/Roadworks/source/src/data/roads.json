@@ -1,0 +1,83 @@
+{
+  "$schema": "../schemas/roads.schema.json",
+  "formatVersion": 1,
+  "building": {
+    "pieceLength": 2,
+    "edgeWidth": 1,
+    "leastInnerRadius": 4,
+    "leastGap": 6,
+    "steepestSlope": 0.25,
+    "wallHeight": 0.9,
+    "wallThickness": 0.4,
+    "wallSurface": "concrete",
+    "wallDepth": 3,
+    "fieldSize": 8,
+    "landMargin": 60,
+    "hillDistance": 40,
+    "fenceHeight": 2.5,
+    "fenceSurface": "concrete"
+  },
+  "surfaces": {
+    "asphalt": {
+      "material": { "friction": 1, "rollingResistance": 0.01, "bounciness": 0.1 },
+      "lightColor": "#7b7e83",
+      "darkColor": "#696c72",
+      "hasLines": true
+    },
+    "cobbles": {
+      "material": { "friction": 0.9, "rollingResistance": 0.02, "bounciness": 0.1 },
+      "lightColor": "#988d80",
+      "darkColor": "#7f7569",
+      "patchShade": 0.22
+    },
+    "gravel": {
+      "material": { "friction": 0.75, "rollingResistance": 0.05, "bounciness": 0.1 },
+      "lightColor": "#bda983",
+      "darkColor": "#a08c69",
+      "dustColor": "#d3c19c",
+      "patchShade": 0.1
+    },
+    "curb": {
+      "material": { "friction": 0.9, "rollingResistance": 0.02, "bounciness": 0.1 },
+      "lightColor": "#eeeae2",
+      "darkColor": "#c94f43"
+    },
+    "gutter": {
+      "material": { "friction": 0.9, "rollingResistance": 0.02, "bounciness": 0.1 },
+      "lightColor": "#cdc7bb",
+      "darkColor": "#b3ac9f"
+    },
+    "grass": {
+      "material": { "friction": 0.65, "rollingResistance": 0.12, "bounciness": 0.1 },
+      "lightColor": "#9ab865",
+      "darkColor": "#79a050",
+      "dustColor": "#b9a77c"
+    },
+    "paving": {
+      "material": { "friction": 0.85, "rollingResistance": 0.03, "bounciness": 0.1 },
+      "lightColor": "#d2c6b0",
+      "darkColor": "#a99b84",
+      "dustColor": "#c9bda6"
+    },
+    "concrete": {
+      "material": { "friction": 0.3, "rollingResistance": 0.05, "bounciness": 0.3 },
+      "lightColor": "#d3d5d8",
+      "darkColor": "#c2c5c9"
+    },
+    "plaster": {
+      "material": { "friction": 0.3, "rollingResistance": 0.05, "bounciness": 0.3 },
+      "lightColor": "#e3d3b4",
+      "darkColor": "#d8c7a6"
+    },
+    "brick": {
+      "material": { "friction": 0.3, "rollingResistance": 0.05, "bounciness": 0.3 },
+      "lightColor": "#b9806a",
+      "darkColor": "#ad745f"
+    },
+    "slate": {
+      "material": { "friction": 0.3, "rollingResistance": 0.05, "bounciness": 0.3 },
+      "lightColor": "#8c97a5",
+      "darkColor": "#808b99"
+    }
+  }
+}

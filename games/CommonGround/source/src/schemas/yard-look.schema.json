@@ -1,0 +1,472 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "yard-look",
+  "description": "How the yard looks and sounds.",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "description": "The path from this file to its schema. The check command and code editors use it.",
+      "type": "string"
+    },
+    "formatVersion": {
+      "description": "The version of this file format. It changes only when older files stop working.",
+      "const": 1
+    },
+    "battle": {
+      "description": "How the battle looks. The names of 'things' are in ground/ground.json.",
+      "type": "object",
+      "properties": {
+        "viewTilesWide": {
+          "description": "How many tiles the picture shows from left to right at least.",
+          "type": "number",
+          "minimum": 4,
+          "maximum": 100
+        },
+        "viewTilesHigh": {
+          "description": "How many tiles it shows from top to bottom.",
+          "type": "number",
+          "minimum": 4,
+          "maximum": 100
+        },
+        "mapTilesUp": {
+          "description": "How far the map is above the middle of the picture, in tiles, such as for more text below it.",
+          "type": "number",
+          "minimum": -20,
+          "maximum": 20
+        },
+        "things": {
+          "description": "What stands or lies on the tiles, by their characters in the file of the battle. The names are in the file of the ground. A closed tile without one is a wall.",
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "figures": {
+          "description": "Everybody who fights, by their names in the file of the fighters.",
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "description": "The name on the screen.",
+                "type": "string"
+              },
+              "look": {
+                "description": "The pictures.",
+                "type": "object",
+                "properties": {
+                  "animations": {
+                    "description": "The files with its animations.",
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "shadowTilesWide": {
+                    "description": "How wide its shadow is, in tiles.",
+                    "type": "number",
+                    "minimum": 0.1,
+                    "maximum": 20
+                  },
+                  "shadowTilesDown": {
+                    "description": "How far the middle of the shadow is below the middle of its feet, in tiles.",
+                    "type": "number",
+                    "minimum": -5,
+                    "maximum": 5
+                  },
+                  "moves": {
+                    "description": "For somebody with movements of its own, such as a boss: for each of its moves, by name, the movement for each part of the move. When there are more parts than movements, the last one stays. Leave it out for those who only warn, attack, rest and are dazed.",
+                    "type": "object",
+                    "additionalProperties": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    }
+                  },
+                  "withoutShadow": {
+                    "description": "The movements without a shadow, such as those below the ground. Leave it out when all have one.",
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "required": [
+                  "animations",
+                  "shadowTilesWide",
+                  "shadowTilesDown"
+                ],
+                "additionalProperties": false
+              },
+              "signsTilesUp": {
+                "description": "How far the squares for the health are above the feet, in tiles.",
+                "type": "number",
+                "minimum": 0,
+                "maximum": 10
+              },
+              "act": {
+                "description": "The movement of an action.",
+                "type": "string"
+              },
+              "hurt": {
+                "description": "The movement of somebody who loses health.",
+                "type": "string"
+              },
+              "out": {
+                "description": "The movement of somebody who is out.",
+                "type": "string"
+              }
+            },
+            "required": [
+              "name",
+              "look",
+              "signsTilesUp",
+              "act",
+              "hurt",
+              "out"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "conditions": {
+          "description": "The conditions, by their names in the file of the fighters.",
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "color": {
+                "description": "The color of its square above the head.",
+                "type": "string",
+                "pattern": "^#([0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+                "patternErrorMessage": "a color such as \"#2b2b2b\", or \"#2b2b2b80\" for one that is half see-through",
+                "format": "color-hex"
+              },
+              "text": {
+                "description": "What it does, after a name, such as 'is slowed down'.",
+                "type": "string"
+              }
+            },
+            "required": [
+              "color",
+              "text"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "seconds": {
+          "description": "How long everything takes.",
+          "type": "object",
+          "properties": {
+            "tile": {
+              "description": "Going one tile.",
+              "type": "number",
+              "minimum": 0.01,
+              "maximum": 5
+            },
+            "fastTile": {
+              "description": "Being pushed or charging one tile.",
+              "type": "number",
+              "minimum": 0.01,
+              "maximum": 5
+            },
+            "act": {
+              "description": "The whole movement of an action.",
+              "type": "number",
+              "minimum": 0.01,
+              "maximum": 5
+            },
+            "toHit": {
+              "description": "From its beginning until it hits.",
+              "type": "number",
+              "minimum": 0.01,
+              "maximum": 5
+            },
+            "change": {
+              "description": "Losing or getting health, or a new condition.",
+              "type": "number",
+              "minimum": 0.01,
+              "maximum": 5
+            },
+            "leave": {
+              "description": "Leaving the map, and coming to it.",
+              "type": "number",
+              "minimum": 0.01,
+              "maximum": 5
+            },
+            "turn": {
+              "description": "The break between two turns.",
+              "type": "number",
+              "minimum": 0.01,
+              "maximum": 5
+            }
+          },
+          "required": [
+            "tile",
+            "fastTile",
+            "act",
+            "toHit",
+            "change",
+            "leave",
+            "turn"
+          ],
+          "additionalProperties": false
+        },
+        "colors": {
+          "description": "The colors of the signs on the ground and above the heads.",
+          "type": "object",
+          "properties": {
+            "place": {
+              "description": "Where the chosen one can go.",
+              "type": "string",
+              "pattern": "^#([0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+              "patternErrorMessage": "a color such as \"#2b2b2b\", or \"#2b2b2b80\" for one that is half see-through",
+              "format": "color-hex"
+            },
+            "way": {
+              "description": "The way there.",
+              "type": "string",
+              "pattern": "^#([0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+              "patternErrorMessage": "a color such as \"#2b2b2b\", or \"#2b2b2b80\" for one that is half see-through",
+              "format": "color-hex"
+            },
+            "pointer": {
+              "description": "The edge of the tile that is pointed at.",
+              "type": "string",
+              "pattern": "^#([0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+              "patternErrorMessage": "a color such as \"#2b2b2b\", or \"#2b2b2b80\" for one that is half see-through",
+              "format": "color-hex"
+            },
+            "chosen": {
+              "description": "The edge around the chosen one.",
+              "type": "string",
+              "pattern": "^#([0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+              "patternErrorMessage": "a color such as \"#2b2b2b\", or \"#2b2b2b80\" for one that is half see-through",
+              "format": "color-hex"
+            },
+            "target": {
+              "description": "The edge around whoever the action can get at.",
+              "type": "string",
+              "pattern": "^#([0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+              "patternErrorMessage": "a color such as \"#2b2b2b\", or \"#2b2b2b80\" for one that is half see-through",
+              "format": "color-hex"
+            },
+            "foreseen": {
+              "description": "The edge where somebody would be pushed to, and the health that would be lost.",
+              "type": "string",
+              "pattern": "^#([0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+              "patternErrorMessage": "a color such as \"#2b2b2b\", or \"#2b2b2b80\" for one that is half see-through",
+              "format": "color-hex"
+            },
+            "heroHealth": {
+              "description": "Health of the side of the player.",
+              "type": "string",
+              "pattern": "^#([0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+              "patternErrorMessage": "a color such as \"#2b2b2b\", or \"#2b2b2b80\" for one that is half see-through",
+              "format": "color-hex"
+            },
+            "enemyHealth": {
+              "description": "Health of the others.",
+              "type": "string",
+              "pattern": "^#([0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+              "patternErrorMessage": "a color such as \"#2b2b2b\", or \"#2b2b2b80\" for one that is half see-through",
+              "format": "color-hex"
+            },
+            "lostHealth": {
+              "description": "Health that is lost.",
+              "type": "string",
+              "pattern": "^#([0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+              "patternErrorMessage": "a color such as \"#2b2b2b\", or \"#2b2b2b80\" for one that is half see-through",
+              "format": "color-hex"
+            }
+          },
+          "required": [
+            "place",
+            "way",
+            "pointer",
+            "chosen",
+            "target",
+            "foreseen",
+            "heroHealth",
+            "enemyHealth",
+            "lostHealth"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "viewTilesWide",
+        "viewTilesHigh",
+        "mapTilesUp",
+        "things",
+        "figures",
+        "conditions",
+        "seconds",
+        "colors"
+      ],
+      "additionalProperties": false
+    },
+    "pointing": {
+      "description": "How the tile moves that is pointed at while a direction is held.",
+      "type": "object",
+      "properties": {
+        "secondsBeforeRepeat": {
+          "description": "How long a direction is held until the chosen tile moves on by itself, in seconds.",
+          "type": "number",
+          "minimum": 0.02,
+          "maximum": 5
+        },
+        "secondsBetweenRepeats": {
+          "description": "How long each tile takes after that, in seconds.",
+          "type": "number",
+          "minimum": 0.02,
+          "maximum": 5
+        }
+      },
+      "required": [
+        "secondsBeforeRepeat",
+        "secondsBetweenRepeats"
+      ],
+      "additionalProperties": false
+    },
+    "sounds": {
+      "description": "The sounds.",
+      "type": "object",
+      "properties": {
+        "battle": {
+          "description": "The sounds during the battle.",
+          "type": "object",
+          "properties": {
+            "actions": {
+              "description": "When an action begins, by its name.",
+              "type": "object",
+              "additionalProperties": {
+                "type": "string"
+              }
+            },
+            "events": {
+              "description": "When something happens to somebody, by what it is, such as 'lostHealth'.",
+              "type": "object",
+              "additionalProperties": {
+                "type": "string"
+              }
+            }
+          },
+          "required": [
+            "actions",
+            "events"
+          ],
+          "additionalProperties": false
+        },
+        "won": {
+          "description": "When the battle is won.",
+          "type": "string",
+          "x-dataFile": ".wav"
+        },
+        "lost": {
+          "description": "When it is lost.",
+          "type": "string",
+          "x-dataFile": ".wav"
+        }
+      },
+      "required": [
+        "battle",
+        "won",
+        "lost"
+      ],
+      "additionalProperties": false
+    },
+    "texts": {
+      "description": "The texts.",
+      "type": "object",
+      "properties": {
+        "welcome": {
+          "description": "Before the first battle.",
+          "type": "string"
+        },
+        "ends": {
+          "description": "After a battle, by how it ended.",
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "choice": {
+          "description": "How to choose a level. {level} is its name.",
+          "type": "string"
+        },
+        "levels": {
+          "description": "The names of the levels.",
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "top": {
+          "description": "The line at the top. {round} and {last} are numbers, and {turn} is one of the next two.",
+          "type": "string"
+        },
+        "ownTurn": {
+          "description": "When it is the player's turn.",
+          "type": "string"
+        },
+        "otherTurn": {
+          "description": "When it is the turn of the others.",
+          "type": "string"
+        },
+        "help": {
+          "description": "The keys, below everything.",
+          "type": "string"
+        },
+        "actions": {
+          "description": "The names of the actions.",
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "usesLeft": {
+          "description": "After the name of an action that can be used only a few times. {count} is how often.",
+          "type": "string"
+        },
+        "foreseen": {
+          "description": "What a confirmation would do: 'go', 'finish', 'choose', 'nobody' when nobody is chosen, and for each effect 'loses', 'gets', 'out', 'pushed' and 'nothing'. {name} is who, and {count} how much.",
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "refusals": {
+          "description": "Why something cannot be done, by the name of the reason, such as 'outOfReach'.",
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "welcome",
+        "ends",
+        "choice",
+        "levels",
+        "top",
+        "ownTurn",
+        "otherTurn",
+        "help",
+        "actions",
+        "usesLeft",
+        "foreseen",
+        "refusals"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "formatVersion",
+    "battle",
+    "pointing",
+    "sounds",
+    "texts"
+  ],
+  "additionalProperties": false
+}

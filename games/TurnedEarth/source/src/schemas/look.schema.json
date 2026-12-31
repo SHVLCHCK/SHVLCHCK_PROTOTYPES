@@ -1,0 +1,277 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "look",
+  "description": "Which pictures the battles use, and where.",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "description": "The path from this file to its schema. The check command and code editors use it.",
+      "type": "string"
+    },
+    "formatVersion": {
+      "description": "The version of this file format. It changes only when older files stop working.",
+      "const": 5
+    },
+    "background": {
+      "description": "The color around the map.",
+      "type": "string",
+      "pattern": "^#([0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+      "patternErrorMessage": "a color such as \"#2b2b2b\", or \"#2b2b2b80\" for one that is half see-through",
+      "format": "color-hex"
+    },
+    "wallHeight": {
+      "description": "How high walls are, in tiles. Low walls hide less of who is behind them.",
+      "type": "number",
+      "minimum": 0.125,
+      "maximum": 1
+    },
+    "heightOnHeap": {
+      "description": "How much higher somebody stands on a heap, in tiles.",
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "heightOnMound": {
+      "description": "How much higher somebody stands on the mound of the badger, in tiles.",
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "treeOpacity": {
+      "description": "How much a tree covers when somebody or a mark is behind it. 1 hides them.",
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "waterPicturesPerSecond": {
+      "description": "How many pictures of moving water show in a second.",
+      "type": "number",
+      "minimum": 0,
+      "maximum": 60
+    },
+    "places": {
+      "description": "How the ground, the walls and the trees look, by a name that 'battles' uses.",
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "pictures": {
+            "description": "The name of the place in world/grounds.json.",
+            "type": "string"
+          },
+          "usualGround": {
+            "description": "The kind of ground that is everywhere below the others. It is one of 'grounds'.",
+            "type": "string"
+          },
+          "stands": {
+            "description": "What stands on every tile of a kind of ground, such as a tree. Both names count: that of the ground, and that in world/things.json.",
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "pictures",
+          "usualGround",
+          "stands"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "usualPlace": {
+      "description": "The place of every battle that is not in 'battles'.",
+      "type": "string"
+    },
+    "battles": {
+      "description": "Where the battles are, by the name of their file.",
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "place": {
+            "description": "One of 'places'.",
+            "type": "string"
+          },
+          "decorations": {
+            "description": "What stands or hangs there only for its look. Put it on walls, or let it lie flat, because it changes nothing in the rules.",
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "thing": {
+                  "description": "Its name in world/things.json.",
+                  "type": "string"
+                },
+                "light": {
+                  "description": "The part of it that shines, such as the glass of a lantern. It is another name in world/things.json, and lighting.json says how it shines.",
+                  "type": "string"
+                },
+                "line": {
+                  "description": "The line of its tile in the drawing of the map. The upper one is 1.",
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 200
+                },
+                "character": {
+                  "description": "The character in that line. The left one is 1.",
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 200
+                },
+                "right": {
+                  "description": "How far it is moved to the right, in tiles. Left out, it is not.",
+                  "type": "number",
+                  "minimum": -4,
+                  "maximum": 4
+                },
+                "up": {
+                  "description": "How far it is moved up, in tiles. Left out, it is not.",
+                  "type": "number",
+                  "minimum": -4,
+                  "maximum": 4
+                },
+                "isFlat": {
+                  "description": "Whether it lies flat on the ground, below everybody. Left out, it stands.",
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "thing",
+                "line",
+                "character"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "place",
+          "decorations"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "grounds": {
+      "description": "The picture of each kind of ground, by its name in ground.json.",
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "laid": {
+            "description": "The name of its picture among the 'marks' of every place in world/grounds.json. Left out, only the usual ground shows.",
+            "type": "string"
+          },
+          "isWall": {
+            "description": "Whether it is drawn as a wall. Left out, it is not.",
+            "type": "boolean"
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      }
+    },
+    "pieces": {
+      "description": "The pictures of each kind of piece, by its name in pieces.json.",
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "movements": {
+            "description": "The file with its movements, in the folder animations and without .json.",
+            "type": "string"
+          },
+          "throws": {
+            "description": "The file of what it throws, such as bees. Left out, it throws nothing.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "movements"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "figure": {
+      "description": "How everybody is drawn.",
+      "type": "object",
+      "properties": {
+        "feetHeight": {
+          "description": "How far the feet are above the lower edge of the tile, in tiles.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "largeFeetHeight": {
+          "description": "The same for somebody who covers four tiles.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "finishedBrightness": {
+          "description": "How bright those are who can do nothing more in this turn.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "signHeight": {
+          "description": "How far the signs are above the lower edge of the tile, in tiles.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 4
+        },
+        "arrivalSize": {
+          "description": "How large whoever comes out of a hole next is in the sign above it. 1 is as large as they are.",
+          "type": "number",
+          "minimum": 0.1,
+          "maximum": 1
+        },
+        "tilesPerSecond": {
+          "description": "How fast somebody goes in the picture, in tiles per second. It never makes the player wait.",
+          "type": "number",
+          "minimum": 1,
+          "maximum": 1000
+        },
+        "thrownTilesPerSecond": {
+          "description": "How fast something flies that is thrown, in tiles per second.",
+          "type": "number",
+          "minimum": 1,
+          "maximum": 1000
+        },
+        "tilesHome": {
+          "description": "How far a villager who goes home still walks before they are gone, in tiles.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 3
+        }
+      },
+      "required": [
+        "feetHeight",
+        "largeFeetHeight",
+        "finishedBrightness",
+        "signHeight",
+        "arrivalSize",
+        "tilesPerSecond",
+        "thrownTilesPerSecond",
+        "tilesHome"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "formatVersion",
+    "background",
+    "wallHeight",
+    "heightOnHeap",
+    "heightOnMound",
+    "treeOpacity",
+    "waterPicturesPerSecond",
+    "places",
+    "usualPlace",
+    "battles",
+    "grounds",
+    "pieces",
+    "figure"
+  ],
+  "additionalProperties": false
+}

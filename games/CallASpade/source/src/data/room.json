@@ -1,0 +1,15 @@
+{
+  "$schema": "../schemas/room.schema.json",
+  "formatVersion": 1,
+  "picture": "art/room.png",
+  "originX": 640,
+  "originY": 428,
+  "pixelsInView": 360,
+  "fire": { "animations": "animations/fire.json", "x": -204, "y": 2, "halo": 0.7 },
+  "candle": { "animations": "animations/candle.json", "x": -138, "y": 95, "halo": 0.8 },
+  "snow": { "animations": "animations/snow.json", "x": 104, "y": 34, "halo": 0 },
+  "jars": { "animations": "animations/jar.json", "x": 206, "y": 10, "spacing": 23, "count": 5, "halo": 0.22 },
+  "light": { "amount": 0.35, "changesPerSecond": 3, "roomShare": 0.45, "tableShare": 0.3 },
+  "evening": { "tint": "#fff4e4", "colorfulness": 1.06, "contrast": 1, "darkCorners": 0.18, "haloStrength": 1, "haloReach": 0.9 },
+  "guest": { "y": 6, "reactionSeconds": 1.6 }
+}

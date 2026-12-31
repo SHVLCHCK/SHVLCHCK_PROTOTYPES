@@ -1,0 +1,217 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "battle",
+  "description": "The map of a battle, who stands where at first, and who comes later.",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "description": "The path from this file to its schema. The check command and code editors use it.",
+      "type": "string"
+    },
+    "formatVersion": {
+      "description": "The version of this file format. It changes only when older files stop working.",
+      "const": 2
+    },
+    "title": {
+      "description": "The name of the battle.",
+      "type": "string"
+    },
+    "hidesAreas": {
+      "description": "True when each side sees only what is near its own people, and remembers what it has seen before. False shows everything to both.",
+      "type": "boolean"
+    },
+    "legend": {
+      "description": "What each character of the drawing in 'rows' is. A name here is one character.",
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "ground": {
+            "description": "The ground of the tile. It is a name from ground.json.",
+            "type": "string"
+          },
+          "piece": {
+            "description": "Who stands on the tile at first. It is a name from pieces.json. For somebody larger than one tile, this is the lower left one. Leave it out when nobody stands there.",
+            "type": "string"
+          },
+          "side": {
+            "description": "Whose side they are on. It is needed when 'piece' is there.",
+            "enum": [
+              "villagers",
+              "raiders"
+            ]
+          },
+          "hole": {
+            "description": "The name of a hole on the tile, for 'arrivals'. Any name is fine, but only one tile of the map can have it. Leave it out when there is no hole.",
+            "type": "string"
+          },
+          "levels": {
+            "description": "The levels of the computer on which they are there, such as hard. Leave it out for all levels.",
+            "type": "array",
+            "items": {
+              "enum": [
+                "easy",
+                "normal",
+                "hard"
+              ]
+            }
+          }
+        },
+        "required": [
+          "ground"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "rows": {
+      "description": "The map as a drawing made of text, with one text for each row of tiles, from the top to the bottom. Each character is a tile that 'legend' explains. All rows need the same number of characters. To move somebody, move their character.",
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "arrivals": {
+      "description": "Who comes out of the holes, and when. Leave it out when nobody does.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "hole": {
+            "description": "The name of the hole. It is the 'hole' of a character in 'legend'.",
+            "type": "string"
+          },
+          "round": {
+            "description": "The round at whose beginning they come out. The hole shows them one round before. When somebody stands on the hole, they come as soon as it is free. One hole lets out one in a round.",
+            "type": "integer",
+            "minimum": 2,
+            "maximum": 1000
+          },
+          "piece": {
+            "description": "Who it is. It is a name from pieces.json.",
+            "type": "string"
+          },
+          "side": {
+            "description": "Whose side they are on.",
+            "enum": [
+              "villagers",
+              "raiders"
+            ]
+          },
+          "levels": {
+            "description": "The levels of the computer on which they come, such as hard. Leave it out for all levels.",
+            "type": "array",
+            "items": {
+              "enum": [
+                "easy",
+                "normal",
+                "hard"
+              ]
+            }
+          }
+        },
+        "required": [
+          "hole",
+          "round",
+          "piece",
+          "side"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "goal": {
+      "description": "What the battle is about. Without it, it goes on until one side has nobody left, which is for tests.",
+      "type": "object",
+      "properties": {
+        "kind": {
+          "description": "driveOffRaiders: the villagers win when no raider is left. keepTheGrain: they win when every hole is closed, or when grain is still there after the last round.",
+          "enum": [
+            "driveOffRaiders",
+            "keepTheGrain"
+          ]
+        },
+        "lastRound": {
+          "description": "The battle is over after this round.",
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000
+        },
+        "protects": {
+          "description": "The name of somebody in pieces.json. When they are out, the battle is lost. Leave it out for nobody.",
+          "type": "string"
+        },
+        "sacks": {
+          "description": "How many sacks of grain there are, for keepTheGrain.",
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000
+        },
+        "text": {
+          "description": "What the player reads about the goal. {holes} is how many holes are still open, and {sacks} how many sacks of grain are left.",
+          "type": "string"
+        },
+        "wonText": {
+          "description": "A sentence more for the screen after the villagers have won. Leave it out for none.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "lastRound",
+        "text"
+      ],
+      "additionalProperties": false
+    },
+    "moundLeaves": {
+      "description": "A mound that moves away under the grass when the villagers have won. Leave it out when there is none.",
+      "type": "object",
+      "properties": {
+        "fromLine": {
+          "description": "The line of 'rows' where it begins, counted from 1.",
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000
+        },
+        "fromCharacter": {
+          "description": "The character of that line where it begins, counted from 1.",
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000
+        },
+        "toLine": {
+          "description": "The line of 'rows' where it goes.",
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000
+        },
+        "toCharacter": {
+          "description": "The character of that line where it goes.",
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000
+        },
+        "seconds": {
+          "description": "How long it takes, in seconds.",
+          "type": "number",
+          "minimum": 0.10000000149011612,
+          "maximum": 30
+        }
+      },
+      "required": [
+        "fromLine",
+        "fromCharacter",
+        "toLine",
+        "toCharacter",
+        "seconds"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "formatVersion",
+    "title",
+    "hidesAreas",
+    "legend",
+    "rows"
+  ],
+  "additionalProperties": false
+}

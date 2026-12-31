@@ -1,0 +1,129 @@
+{
+  "$schema": "../schemas/hud.schema.json",
+  "formatVersion": 1,
+  "font": "fonts/plain.json",
+  "designWidth": 1280,
+  "designHeight": 720,
+  "panelColor": "#14100ed0",
+  "turnColor": "#3d5c8ce8",
+  "panelMargin": 12,
+  "near": {
+    "x": 20, "y": 700, "width": 300, "growsUp": true,
+    "text": "{side}: {honey} honey\n{turn}",
+    "style": { "lineHeight": 28, "color": "#ffffff" }
+  },
+  "far": {
+    "x": 20, "y": 20, "width": 300, "growsUp": false,
+    "text": "{side}: {honey} honey\n{turn}",
+    "style": { "lineHeight": 28, "color": "#ffffff" }
+  },
+  "piles": {
+    "x": 1080, "y": 206, "width": 180, "growsUp": false,
+    "text": "{cards} cards and\n{treasures} treasures left",
+    "style": { "lineHeight": 22, "color": "#e8e0d2" }
+  },
+  "news": {
+    "x": 1010, "y": 700, "width": 250, "growsUp": true,
+    "text": "{text}",
+    "style": { "lineHeight": 24, "color": "#ffffff" }
+  },
+  "notice": {
+    "x": 340, "y": 20, "width": 600, "growsUp": false,
+    "text": "{text}",
+    "style": { "lineHeight": 24, "color": "#ffd257" }
+  },
+  "lesson": {
+    "spaceBelow": 8,
+    "text": "{text}",
+    "style": { "lineHeight": 24, "color": "#ffffff" }
+  },
+  "plans": {
+    "panel": {
+      "x": 20, "y": 116, "width": 420, "growsUp": false,
+      "text": "{text}",
+      "style": { "lineHeight": 18, "color": "#ffd257" }
+    },
+    "chosen": "> {cards}: {score} (honey {honey}, reach {reach}, end {end}, own {character})",
+    "notChosen": "- {cards}: {score} (honey {honey}, reach {reach}, end {end}, own {character})",
+    "answer": "   answer: {cards} ({count} of {guesses})",
+    "and": ", then ",
+    "none": "The computer has made no plan yet."
+  },
+  "preview": {
+    "tableZ": 1.28,
+    "width": 200,
+    "style": { "lineHeight": 26, "color": "#ffffff" },
+    "plain": "#2c2622",
+    "takes": "#1f6fb5",
+    "cavesIn": "#b5481f",
+    "refused": "#55505a"
+  },
+  "depths": {
+    "centerX": 640, "y": 486, "size": 58, "space": 10,
+    "style": { "lineHeight": 36, "color": "#ffffff" },
+    "idleShare": 0.9
+  },
+  "buttons": {
+    "menu": { "text": "Menu (Esc)", "x": 1010, "y": 20, "width": 250, "height": 44 },
+    "cards": { "text": "Cards left (C)", "x": 1010, "y": 74, "width": 250, "height": 44 },
+    "hide": { "text": "Hide other hand (H)", "x": 1010, "y": 128, "width": 250, "height": 44 },
+    "style": { "lineHeight": 24, "color": "#ffffff" },
+    "color": "#4a382be0",
+    "pointedColor": "#7a5b42f0"
+  },
+  "texts": {
+    "goesOn": "The game goes on where you left it.",
+    "near": "Front",
+    "far": "Back",
+    "you": "You",
+    "computer": "Computer",
+    "showHand": "Show other hand (H)",
+    "turn": "Play a card",
+    "onceMore": "Play one more card",
+    "thinks": "Thinking",
+    "plays": "Plays a card",
+    "digging": "The {tool} digs {number} deep.",
+    "shovel": "shovel",
+    "pick": "pick",
+    "hoe": "hoe",
+    "heap": "A heap: the treasure lies {number} deeper than before.",
+    "honeyCake": "A honey cake: the treasure is worth {number} more honey.",
+    "bees": "Bees: the other player cannot use this hole in the next turn.",
+    "hammer": "The hammer: digs {number} deep in all holes at once.",
+    "spectacles": "Spectacles: you see the other hand for this turn, and play one more card.",
+    "claw": "The claw: digs {least} to {most} deep, as you choose.",
+    "cardNames": {
+      "digging": "{tool} {number}",
+      "heap": "heap",
+      "honeyCake": "honey cake",
+      "bees": "bees",
+      "hammer": "hammer",
+      "spectacles": "spectacles",
+      "claw": "claw {number}"
+    },
+    "inHole": "{card} in hole {hole}",
+    "digs": "{dug} of {depth}",
+    "takes": "Yours! +{honey} honey",
+    "computerTakes": "Taken! +{honey} honey",
+    "cavesIn": "Caves in! {other}: +{honey} honey",
+    "throwsBack": "Now {depth} deep",
+    "sweetens": "Worth {honey} honey",
+    "closes": "Closed for one turn",
+    "shows": "Shows the other hand",
+    "computerSees": "Looks at your hand",
+    "asksDepth": "You choose how deep",
+    "oneMoreCard": "One more card",
+    "lastCard": "The game ends",
+    "closedByBees": "Closed by bees",
+    "noTreasure": "Nothing left here",
+    "begin": "Drag a card into a hole. Reach the treasure exactly to get it. Too deep, and the other player gets it.",
+    "hasTaken": "{side} found {treasure}: {honey} honey.",
+    "hasCavedIn": "Too deep! {other} got {treasure}: {honey} honey.",
+    "hasPlayed": "{side} played: {card}",
+    "wasSkipped": "{side} had nothing to play and lost the turn.",
+    "mostNews": 3,
+    "dataWasReadAgain": "The data files were read again.",
+    "duelBeganAgain": "The cards or treasures have changed, so a new game began.",
+    "noticeSeconds": 3
+  }
+}

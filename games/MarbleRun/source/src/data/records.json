@@ -1,0 +1,7 @@
+{
+  "$schema": "../../../../../schemas/records.schema.json",
+  "formatVersion": 1,
+  "lists": [
+    { "name": "times", "better": "less", "kind": "time", "count": 1 }
+  ]
+}

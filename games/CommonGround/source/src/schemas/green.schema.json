@@ -1,0 +1,426 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "green",
+  "description": "The green: the heroine, who comes, and the map.",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "description": "The path from this file to its schema. The check command and code editors use it.",
+      "type": "string"
+    },
+    "formatVersion": {
+      "description": "The version of this file format. It changes only when older files stop working.",
+      "const": 1
+    },
+    "walk": {
+      "description": "How the heroine walks.",
+      "type": "object",
+      "properties": {
+        "box": {
+          "description": "The box around the feet that walls stop. The picture is higher, so the head can cover what is behind.",
+          "type": "object",
+          "properties": {
+            "tilesWide": {
+              "description": "How wide it is, in tiles.",
+              "type": "number",
+              "minimum": 0.1,
+              "maximum": 20
+            },
+            "tilesHigh": {
+              "description": "How far it goes from the lower to the upper side on the picture, in tiles.",
+              "type": "number",
+              "minimum": 0.1,
+              "maximum": 20
+            }
+          },
+          "required": [
+            "tilesWide",
+            "tilesHigh"
+          ],
+          "additionalProperties": false
+        },
+        "tilesPerSecond": {
+          "description": "The speed, in tiles per second. It is the same in every direction.",
+          "type": "number",
+          "minimum": 0.1,
+          "maximum": 100
+        },
+        "slowShare": {
+          "description": "How much of the speed is left while the player holds the key for walking slowly. 1 is all of it. A stick that is pushed only a little is slow without it.",
+          "type": "number",
+          "minimum": 0.05,
+          "maximum": 1
+        },
+        "secondsToFullSpeed": {
+          "description": "How long it takes to get from standing to the full speed. With 0 it happens at once.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 5
+        },
+        "secondsToStop": {
+          "description": "How long it takes to stop from the full speed. With 0 it happens at once.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 5
+        },
+        "secondsToTurn": {
+          "description": "How long it takes to get rid of the full speed when the player steers to the other side. With 0 it happens at once.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 5
+        },
+        "cornerHelp": {
+          "description": "The help for getting around a corner that is only just in the way.",
+          "type": "object",
+          "properties": {
+            "tilesAside": {
+              "description": "How far somebody goes aside for it by themselves, in tiles. 0 turns the help off.",
+              "type": "number",
+              "minimum": 0,
+              "maximum": 2
+            },
+            "mostLean": {
+              "description": "How far a stick may lean to the side while the player still walks straight, as a part of the way ahead. 0 is not at all, and 1 is a diagonal.",
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            }
+          },
+          "required": [
+            "tilesAside",
+            "mostLean"
+          ],
+          "additionalProperties": false
+        },
+        "leanToTurn": {
+          "description": "How much farther than to the side that is seen now the player must steer to another one before it is seen. 1 is no farther. More keeps the picture from flickering when a stick points diagonally.",
+          "type": "number",
+          "minimum": 1,
+          "maximum": 10
+        }
+      },
+      "required": [
+        "box",
+        "tilesPerSecond",
+        "slowShare",
+        "secondsToFullSpeed",
+        "secondsToStop",
+        "secondsToTurn",
+        "cornerHelp",
+        "leanToTurn"
+      ],
+      "additionalProperties": false
+    },
+    "heroine": {
+      "description": "What the heroine can take, and what happens when she is hit.",
+      "type": "object",
+      "properties": {
+        "health": {
+          "description": "How much health there is at the beginning.",
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000000
+        },
+        "whenHit": {
+          "description": "What a hit does, apart from taking health.",
+          "type": "object",
+          "properties": {
+            "dazedSeconds": {
+              "description": "How long somebody can do nothing after a hit, in seconds.",
+              "type": "number",
+              "minimum": 0,
+              "maximum": 60
+            },
+            "stopsMove": {
+              "description": "Whether a hit stops the move of this fighter. If not, a hit during a move only takes health: no push and no daze.",
+              "type": "boolean"
+            },
+            "pushShare": {
+              "description": "How much of a push counts. 1 is all of it, and somebody heavy has less. Leave it out for 1.",
+              "type": "number",
+              "minimum": 0,
+              "maximum": 10
+            },
+            "safeSeconds": {
+              "description": "How long nothing can hit again after a hit, in seconds. It counts from the hit, so it must be longer than 'dazedSeconds' to help. Leave it out for not at all.",
+              "type": "number",
+              "minimum": 0,
+              "maximum": 60
+            }
+          },
+          "required": [
+            "dazedSeconds",
+            "stopsMove"
+          ],
+          "additionalProperties": false
+        },
+        "beatenSeconds": {
+          "description": "How long somebody who was beaten can still be seen, in seconds, such as for falling over. Nothing can hit them anymore.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 60
+        },
+        "rememberSeconds": {
+          "description": "How long a move that is asked for too early is remembered, in seconds, such as a press shortly before the end of a swing. About 0.2 feels right for a player. Leave it out for not at all.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "onlyHitWhenOpen": {
+          "description": "Whether blows count only during a 'rest' with 'isOpen'. At all other times they bounce off. Leave it out when blows always count.",
+          "type": "boolean"
+        },
+        "touch": {
+          "description": "What it does to whoever touches the body, such as that of a beetle. Leave it out when touching hurts nobody.",
+          "type": "object",
+          "properties": {
+            "damage": {
+              "description": "How much health it takes. 0 only pushes.",
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1000000
+            },
+            "push": {
+              "description": "How far it pushes somebody away. Leave it out for not at all.",
+              "type": "object",
+              "properties": {
+                "tiles": {
+                  "description": "How far it pushes, in tiles, when no wall is in the way.",
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000
+                },
+                "seconds": {
+                  "description": "How long the push takes, in seconds. It begins fast and gets slower.",
+                  "type": "number",
+                  "minimum": 0.01,
+                  "maximum": 60
+                },
+                "tilesHigh": {
+                  "description": "How high the push throws somebody as well, in tiles, in a game that is seen from the side. Leave it out for a third of 'tiles'. Seen from above, it does nothing.",
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000
+                }
+              },
+              "required": [
+                "tiles",
+                "seconds"
+              ],
+              "additionalProperties": false
+            },
+            "dazedSeconds": {
+              "description": "How long it dazes somebody, in seconds. Leave it out for the 'dazedSeconds' of the one who is hit.",
+              "type": "number",
+              "minimum": 0,
+              "maximum": 60
+            }
+          },
+          "required": [
+            "damage"
+          ],
+          "additionalProperties": false
+        },
+        "canBeJumpedOn": {
+          "description": "Whether somebody with 'jumpsOn' can jump on top of it, in a game that is seen from the side. Then the jump counts, and the touch does not. Leave it out for no.",
+          "type": "boolean"
+        },
+        "jumpsOn": {
+          "description": "What happens when this fighter falls on top of somebody with 'canBeJumpedOn', in a game that is seen from the side. Leave it out for nothing.",
+          "type": "object",
+          "properties": {
+            "damage": {
+              "description": "How much health it takes from the one below.",
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1000000
+            },
+            "bounceTilesHigh": {
+              "description": "How high the one who jumped bounces, in tiles. The fight says it in 'BounceTilesHigh', and the game does it.",
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1000
+            }
+          },
+          "required": [
+            "damage",
+            "bounceTilesHigh"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "health",
+        "whenHit",
+        "beatenSeconds"
+      ],
+      "additionalProperties": false
+    },
+    "startsWith": {
+      "description": "Which of the 'difficulties' in waves.json is chosen at first.",
+      "type": "string"
+    },
+    "crowd": {
+      "description": "The rats, for a player who tries a crowd instead of a round.",
+      "type": "object",
+      "properties": {
+        "enemy": {
+          "description": "The kind of enemy.",
+          "type": "string"
+        },
+        "sizes": {
+          "description": "The numbers that the player can choose, from the smallest to the largest.",
+          "type": "array",
+          "items": {
+            "type": "integer"
+          }
+        },
+        "arrivesAt": {
+          "description": "The mark of the map where new ones come.",
+          "type": "string"
+        },
+        "tilesFromHero": {
+          "description": "How far from the hero they appear at least, in tiles.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "arriveInSecond": {
+          "description": "How many new ones come in a second at most, while there are too few.",
+          "type": "number",
+          "minimum": 1,
+          "maximum": 1000
+        }
+      },
+      "required": [
+        "enemy",
+        "sizes",
+        "arrivesAt",
+        "tilesFromHero",
+        "arriveInSecond"
+      ],
+      "additionalProperties": false
+    },
+    "residents": {
+      "description": "The enemies who live on the green when a crowd is there.",
+      "type": "object",
+      "properties": {
+        "kinds": {
+          "description": "Which kinds they are. Each needs an enemy and at least one mark on the map with this name.",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "secondsUntilNew": {
+          "description": "How long a home is empty after somebody was driven off, in seconds.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 600
+        },
+        "tilesFromHero": {
+          "description": "How far away the hero has to be then, in tiles.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        }
+      },
+      "required": [
+        "kinds",
+        "secondsUntilNew",
+        "tilesFromHero"
+      ],
+      "additionalProperties": false
+    },
+    "holes": {
+      "description": "The holes, which catch the badger.",
+      "type": "object",
+      "properties": {
+        "begins": {
+          "description": "The move that begins when somebody dashes into a hole. Whoever does not know it runs over the hole.",
+          "type": "string"
+        },
+        "tilesInFront": {
+          "description": "How far in front of its middle somebody steps into a hole, in tiles.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10
+        },
+        "withinTiles": {
+          "description": "How near the hole has to be to that place, in tiles.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10
+        }
+      },
+      "required": [
+        "begins",
+        "tilesInFront",
+        "withinTiles"
+      ],
+      "additionalProperties": false
+    },
+    "map": {
+      "description": "The map. The mark 'heroine' is where she begins, rats come from the marks 'arrival', each mark 'hole' is a hole, and each mark with the name of a resident is a home. The waves can use all marks. A solid tile without a mark is a wall. The marks of grounds and things are in ground/ground.json.",
+      "type": "object",
+      "properties": {
+        "legend": {
+          "description": "What each character of the drawing in 'rows' is. A name here is one character that a US keyboard has, but not a space, a double quote or a backslash.",
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "shape": {
+                "description": "The ground of the tile. A ledge holds only what comes from above. A slope is named after the way that it goes up. A steep one is one tile long. A gentle one is two tiles long, so its low half and its high half stand side by side.",
+                "enum": [
+                  "empty",
+                  "solid",
+                  "ledge",
+                  "steepUpRight",
+                  "steepUpLeft",
+                  "gentleUpRightLow",
+                  "gentleUpRightHigh",
+                  "gentleUpLeftLow",
+                  "gentleUpLeftHigh"
+                ]
+              },
+              "mark": {
+                "description": "A name for what is at the tile. The game decides which names it knows and what they mean. Leave it out for a tile that is only ground or empty.",
+                "type": "string",
+                "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+                "patternErrorMessage": "lowercase letters, digits and single hyphens, such as start"
+              }
+            },
+            "required": [
+              "shape"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "rows": {
+          "description": "The map as a drawing made of text, with one text for each row of tiles, from the top to the bottom. Each character is a tile that 'legend' explains. All rows need the same number of characters.",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "legend",
+        "rows"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "formatVersion",
+    "walk",
+    "heroine",
+    "startsWith",
+    "crowd",
+    "residents",
+    "holes",
+    "map"
+  ],
+  "additionalProperties": false
+}

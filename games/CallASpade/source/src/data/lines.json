@@ -1,0 +1,64 @@
+{
+  "$schema": "../schemas/lines.schema.json",
+  "formatVersion": 1,
+  "text": { "lineHeight": 24, "color": "#2c2018" },
+  "panel": "#f4e9d2f0",
+  "width": 210,
+  "margin": 12,
+  "seconds": 3.5,
+  "cardsBetween": 3,
+  "sharePercent": 65,
+  "guests": {
+    "The baker": {
+      "x": 34, "y": 96,
+      "takes": ["Into my apron it goes.", "Still warm. Lovely."],
+      "cavedIn": ["Oh, my whole tray!", "Too long in the oven."],
+      "playerTakes": ["Well, somebody is hungry.", "That one was mine, I think."],
+      "playerCavedIn": ["Careful, dear. It crumbles.", "Thank you kindly."],
+      "heap": ["Back in the earth with you."],
+      "ownCard": ["Sweeten the pot!", "One cake, fresh."],
+      "playerCard": ["My own cake, used against me!"]
+    },
+    "The beekeeper": {
+      "x": 34, "y": 96,
+      "takes": ["One for the hive.", "Counted and kept."],
+      "cavedIn": ["I miscounted.", "That was one too many."],
+      "playerTakes": ["I counted that one as mine.", "Hm. Noted."],
+      "playerCavedIn": ["One, two... down it goes.", "Gently next time."],
+      "heap": ["Earth back. I like it full."],
+      "ownCard": ["Off you go, girls.", "Do not mind the buzzing."],
+      "playerCard": ["Those are my bees!"]
+    },
+    "The smith": {
+      "x": 38, "y": 98,
+      "takes": ["Good.", "Mine."],
+      "cavedIn": ["Bah.", "Too hard."],
+      "playerTakes": ["Hm.", "Nice blow."],
+      "playerCavedIn": ["Too hard.", "Mine now."],
+      "heap": ["Fill it."],
+      "ownCard": ["Stand back.", "All four."],
+      "playerCard": ["That is my hammer."]
+    },
+    "Grandmother": {
+      "x": 34, "y": 94,
+      "takes": ["A tidy little find.", "That goes in my drawer."],
+      "cavedIn": ["Oh, my old knees.", "Even I dig too deep."],
+      "playerTakes": ["Well done, child.", "You saw it coming."],
+      "playerCavedIn": ["Deeper is not better.", "I will keep it warm for you."],
+      "heap": ["Fill it back, gently."],
+      "ownCard": ["Let me have a look.", "My spectacles, please."],
+      "playerCard": ["Spying on your grandmother?"]
+    },
+    "The badger": {
+      "x": 52, "y": 100,
+      "takes": ["MINE.", "All of it is mine."],
+      "cavedIn": ["The ground cheated!", "That was on purpose."],
+      "playerTakes": ["Give it back.", "Beginner's luck!"],
+      "playerCavedIn": ["Ha! Too greedy.", "Thank you for digging."],
+      "heap": ["Who put that there?"],
+      "ownCard": ["Claws out.", "Watch and learn."],
+      "playerCard": ["Those are MY claws!"],
+      "jars": ["Your shelf looks a bit empty.", "I brought room for more jars."]
+    }
+  }
+}

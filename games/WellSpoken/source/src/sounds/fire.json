@@ -1,0 +1,16 @@
+{
+  "$schema": "../../../../../schemas/sound.schema.json",
+  "formatVersion": 1,
+  "seconds": 4,
+  "loudness": 0.35,
+  "repeats": true,
+  "tones": [
+    { "kind": "noise", "volume": 0.25, "start": 0, "seconds": 4, "pitch": 350, "fadeIn": 0, "fadeOut": 0 },
+    { "kind": "noise", "volume": 1, "start": 0.3, "seconds": 0.03, "pitch": 4200, "endPitch": 2000, "fadeIn": 0.001, "fadeOut": 0.028 },
+    { "kind": "noise", "volume": 0.7, "start": 0.9, "seconds": 0.02, "pitch": 3600, "endPitch": 1600, "fadeIn": 0.001, "fadeOut": 0.018 },
+    { "kind": "noise", "volume": 1, "start": 1.7, "seconds": 0.04, "pitch": 5000, "endPitch": 2200, "fadeIn": 0.001, "fadeOut": 0.038 },
+    { "kind": "noise", "volume": 0.6, "start": 2.2, "seconds": 0.02, "pitch": 3900, "endPitch": 1700, "fadeIn": 0.001, "fadeOut": 0.018 },
+    { "kind": "noise", "volume": 0.9, "start": 2.9, "seconds": 0.03, "pitch": 4600, "endPitch": 2100, "fadeIn": 0.001, "fadeOut": 0.028 },
+    { "kind": "noise", "volume": 0.5, "start": 3.5, "seconds": 0.02, "pitch": 3400, "endPitch": 1500, "fadeIn": 0.001, "fadeOut": 0.018 }
+  ]
+}

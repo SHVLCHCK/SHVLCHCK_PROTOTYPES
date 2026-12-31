@@ -1,0 +1,39 @@
+{
+  "$schema": "../../schemas/battle.schema.json",
+  "formatVersion": 2,
+  "title": "Test map like the den",
+  "hidesAreas": true,
+  "legend": {
+    ".": { "ground": "grass" },
+    ":": { "ground": "rough" },
+    "=": { "ground": "road" },
+    "#": { "ground": "wall" },
+    "H": { "ground": "grass", "piece": "heroine", "side": "villagers" },
+    "S": { "ground": "grass", "piece": "smith", "side": "villagers" },
+    "K": { "ground": "grass", "piece": "beekeeper", "side": "villagers" },
+    "B": { "ground": "grass", "piece": "baker", "side": "villagers" },
+    "G": { "ground": "grass", "piece": "grandmother", "side": "villagers" },
+    "D": { "ground": "grass", "piece": "badger", "side": "raiders" },
+    "r": { "ground": "grass", "piece": "rat", "side": "raiders" },
+    "t": { "ground": "grass", "piece": "toad", "side": "raiders" },
+    "1": { "ground": "rough", "hole": "on the left" },
+    "2": { "ground": "rough", "hole": "on the right" }
+  },
+  "rows": [
+    "####################",
+    "######........######",
+    "###....:::.......###",
+    "##1..............2##",
+    "##......D..........#",
+    "#..................#",
+    "#...r....#....r....#",
+    "#.......##.........#",
+    "#.........t........#",
+    "##...........::....#",
+    "##.::.............##",
+    "###....S...H.....###",
+    "####..K..G..B...####",
+    "########.==.########",
+    "########====########"
+  ]
+}

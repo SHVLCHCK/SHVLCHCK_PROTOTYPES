@@ -1,0 +1,263 @@
+{
+  "$schema": "../schemas/menus.schema.json",
+  "formatVersion": 4,
+  "style": {
+    "font": "fonts/plain.json",
+    "designWidth": 1280,
+    "designHeight": 720,
+    "shade": "#10141fc0",
+    "heading": {
+      "lineHeight": 110,
+      "color": "#ffffff"
+    },
+    "note": {
+      "lineHeight": 36,
+      "color": "#c9d1e6"
+    },
+    "item": {
+      "lineHeight": 42,
+      "color": "#c9d1e6"
+    },
+    "selectedColor": "#ffffff",
+    "selectedRowColor": "#4a5f99cc",
+    "rowWidth": 680,
+    "rowHeight": 56,
+    "rowMargin": 24,
+    "slider": {
+      "width": 240,
+      "height": 16,
+      "rightSpace": 100,
+      "emptyColor": "#ffffff30",
+      "fullColor": "#ffd257"
+    },
+    "volumeStep": 10,
+    "on": "On",
+    "off": "Off"
+  },
+  "title": {
+    "heading": "Turned Earth",
+    "headingTop": 80,
+    "note": "The autumn after Deep Sett",
+    "noteTop": 200,
+    "itemsTop": 280,
+    "items": [
+      {
+        "text": "Continue",
+        "action": "continueSaved"
+      },
+      {
+        "text": "New game",
+        "action": "newGame"
+      },
+      {
+        "text": "Choose a battle",
+        "action": "battles"
+      },
+      {
+        "text": "Settings",
+        "action": "settings"
+      },
+      {
+        "text": "Licenses",
+        "action": "licenses"
+      },
+      {
+        "text": "Quit",
+        "action": "quit"
+      }
+    ]
+  },
+  "difficulty": {
+    "heading": "New game",
+    "headingTop": 110,
+    "note": "How well should the computer play?\nYou can change it later in the pause menu.",
+    "noteTop": 240,
+    "itemsTop": 350,
+    "items": [
+      {
+        "text": "Easy",
+        "action": "easy"
+      },
+      {
+        "text": "Normal",
+        "action": "normal"
+      },
+      {
+        "text": "Hard",
+        "action": "hard"
+      },
+      {
+        "text": "Back",
+        "action": "back"
+      }
+    ]
+  },
+  "battles": {
+    "heading": "Choose a battle",
+    "headingTop": 110,
+    "noteTop": 240,
+    "itemsTop": 300,
+    "items": [
+      {
+        "text": "Back",
+        "action": "back"
+      }
+    ]
+  },
+  "settings": {
+    "heading": "Settings",
+    "headingTop": 110,
+    "noteTop": 240,
+    "itemsTop": 300,
+    "items": [
+      {
+        "text": "Sounds",
+        "setting": "effectsVolume"
+      },
+      {
+        "text": "Music",
+        "setting": "musicVolume"
+      },
+      {
+        "text": "Full screen",
+        "setting": "fullScreen"
+      },
+      {
+        "text": "Calm effects",
+        "action": "toggleCalm"
+      },
+      {
+        "text": "Back",
+        "action": "back"
+      }
+    ]
+  },
+  "paused": {
+    "heading": "Paused",
+    "headingTop": 40,
+    "note": "{battle}\nThe computer plays: {level}",
+    "noteTop": 165,
+    "itemsTop": 250,
+    "items": [
+      {
+        "text": "Continue",
+        "action": "continue"
+      },
+      {
+        "text": "Begin this battle again",
+        "action": "beginAgain"
+      },
+      {
+        "text": "Change how the computer plays",
+        "action": "changeLevel"
+      },
+      {
+        "text": "Choose a battle",
+        "action": "battles"
+      },
+      {
+        "text": "Settings",
+        "action": "settings"
+      },
+      {
+        "text": "Back to the title",
+        "action": "title"
+      },
+      {
+        "text": "Licenses",
+        "action": "licenses"
+      },
+      {
+        "text": "Quit",
+        "action": "quit"
+      }
+    ]
+  },
+  "levels": {
+    "easy": "easy",
+    "normal": "normal",
+    "hard": "hard"
+  },
+  "villagersWon": {
+    "heading": "The villagers won",
+    "headingTop": 110,
+    "note": "{reason}\nRounds: {rounds}",
+    "noteTop": 240,
+    "itemsTop": 400,
+    "items": [
+      {
+        "text": "Next battle",
+        "action": "nextBattle"
+      },
+      {
+        "text": "Play again",
+        "action": "beginAgain"
+      },
+      {
+        "text": "Back to the title",
+        "action": "title"
+      },
+      {
+        "text": "Quit",
+        "action": "quit"
+      }
+    ]
+  },
+  "raidersWon": {
+    "heading": "The raiders won",
+    "headingTop": 110,
+    "note": "{reason}\nRounds: {rounds}",
+    "noteTop": 240,
+    "itemsTop": 420,
+    "items": [
+      {
+        "text": "Play again",
+        "action": "beginAgain"
+      },
+      {
+        "text": "Back to the title",
+        "action": "title"
+      },
+      {
+        "text": "Quit",
+        "action": "quit"
+      }
+    ]
+  },
+  "ending": {
+    "heading": "The End",
+    "headingTop": 110,
+    "note": "{reason}\\nRounds: {rounds}\\n\\nThank you for playing.",
+    "noteTop": 240,
+    "itemsTop": 480,
+    "items": [
+      {
+        "text": "Back to the title",
+        "action": "title"
+      },
+      {
+        "text": "Quit",
+        "action": "quit"
+      }
+    ]
+  },
+  "endings": {
+    "raidersDrivenOff": "All raiders are driven off.",
+    "villagersGone": "All villagers are out.",
+    "protectedIsOut": "{who} is out, so the battle is lost.",
+    "roundsRanOut": "It was not done after {last} rounds.",
+    "holesClosed": "All three holes are filled with earth.",
+    "grainKept": "The grain lasted for {last} rounds.",
+    "grainGone": "The grain is gone."
+  },
+  "levelAfterBeginning": "Who comes changes when the battle begins again.",
+  "playerFiles": {
+    "unreadable": "A saved file is damaged, so a new one was started.",
+    "notSaved": "Your game could not be saved.",
+    "top": 670,
+    "style": {
+      "lineHeight": 30,
+      "color": "#ffb3a3"
+    }
+  }
+}

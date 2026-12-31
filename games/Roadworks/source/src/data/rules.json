@@ -1,0 +1,8 @@
+{
+  "$schema": "../schemas/rules.schema.json",
+  "formatVersion": 1,
+  "startDistance": 12,
+  "checkpointReach": 5,
+  "wrongWaySpeed": 3,
+  "wrongWaySeconds": 1
+}

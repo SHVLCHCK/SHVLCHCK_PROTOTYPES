@@ -1,0 +1,40 @@
+{
+  "$schema": "../schemas/look.schema.json",
+  "formatVersion": 1,
+  "background": "#17151d",
+  "width": 17.4,
+  "font": "fonts/plain.json",
+  "speakers": { "left": -8.5, "top": 4.75, "width": 4.2, "rowHeight": 0.5, "gap": 0.08 },
+  "lines": { "left": -4, "top": 4.75, "width": 7.4, "rowHeight": 0.92, "gap": 0.1 },
+  "choices": { "left": 3.7, "top": 4.75, "width": 4.8, "rowHeight": 0.46, "gap": 0.08 },
+  "buttons": {
+    "textHeight": 0.36,
+    "textMargin": 0.15,
+    "textColor": "#f2efe6",
+    "headingColor": "#b9b1c4",
+    "color": "#2f2a3c",
+    "onColor": "#2f7d62",
+    "frameColor": "#ffd257",
+    "frameWidth": 0.05
+  },
+  "face": { "x": -7.55, "y": -3.85, "size": 1.8, "darkColor": "#201a26" },
+  "words": { "left": -6.2, "top": -3.1, "width": 14.6, "lineHeight": 0.72, "color": "#f2efe6" },
+  "mistake": { "left": -8.5, "top": 4.8, "width": 17, "lineHeight": 0.42, "color": "#ff9b8a" },
+  "texts": {
+    "speakers": "Who",
+    "lines": "What they say",
+    "allLines": "All of these, one after another",
+    "feelings": "Feeling",
+    "noFeeling": "none",
+    "pitch": "Pitch: {percent} percent",
+    "speed": "Speed: {percent} percent",
+    "less": "Less",
+    "more": "More",
+    "echo": "Echo",
+    "modes": "What you hear",
+    "wordsAndMurmurs": "Words",
+    "onlyMurmurs": "Only murmurs",
+    "silent": "No voices",
+    "music": "Music"
+  }
+}

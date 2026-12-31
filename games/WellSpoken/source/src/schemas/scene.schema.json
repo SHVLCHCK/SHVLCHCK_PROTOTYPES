@@ -1,0 +1,308 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "scene",
+  "description": "A scene of a story.",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "description": "The path from this file to its schema. The check command and code editors use it.",
+      "type": "string"
+    },
+    "formatVersion": {
+      "description": "The version of this file format. It changes only when older files stop working.",
+      "const": 1
+    },
+    "title": {
+      "description": "The name of the scene, for the saved game.",
+      "type": "string"
+    },
+    "beginnings": {
+      "description": "Where the scene can begin. The first one whose facts are right counts. The last one has no 'needs' and no 'unless'.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "needs": {
+            "description": "The facts that must all be set for this way to be open.",
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+              "patternErrorMessage": "lowercase letters and digits, with hyphens between words, such as met-the-baker"
+            }
+          },
+          "unless": {
+            "description": "The facts that close this way. It is open while none of them is set.",
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+              "patternErrorMessage": "lowercase letters and digits, with hyphens between words, such as met-the-baker"
+            }
+          },
+          "goTo": {
+            "description": "The name of the part that comes next, or 'end' to stop talking.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "goTo"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "parts": {
+      "description": "The parts of the scene, by names of your own, such as 'hello'. A name has only lowercase letters, digits and hyphens. 'end' is no part, but the end of the scene.",
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "sets": {
+            "description": "The facts that are set as soon as this part begins.",
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+              "patternErrorMessage": "lowercase letters and digits, with hyphens between words, such as heard-the-first-jar"
+            }
+          },
+          "lines": {
+            "description": "What is said, one line after the other.",
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "before": {
+                  "description": "What happens on the stage before the line, one after the other.",
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "open": {
+                        "description": "The jar that is opened now, by the name in cast.json. The player pulls its wax off, or holds the button for reading. A jar that opens by itself in cast.json needs nobody. An open jar breaks when it leaves.",
+                        "type": "string"
+                      },
+                      "seal": {
+                        "description": "The open jar that is closed again, by the name in cast.json.",
+                        "type": "string"
+                      },
+                      "playStinger": {
+                        "description": "A short tune of the song, such as when the water comes back, by its name in music.json.",
+                        "type": "string"
+                      },
+                      "enter": {
+                        "description": "Who comes in, by the name in the cast.",
+                        "type": "string"
+                      },
+                      "at": {
+                        "description": "Where somebody who comes in stands. Only with 'enter'. Without it, they stand where the cast says.",
+                        "enum": [
+                          "farLeft",
+                          "left",
+                          "middle",
+                          "right",
+                          "farRight"
+                        ]
+                      },
+                      "leave": {
+                        "description": "Who goes away.",
+                        "type": "string"
+                      },
+                      "who": {
+                        "description": "Who looks at somebody or feels something. Only with 'lookAt' or 'feels', and needed there.",
+                        "type": "string"
+                      },
+                      "lookAt": {
+                        "description": "At whom they look, until the next line begins. Without a direction, everybody looks at whoever speaks.",
+                        "type": "string"
+                      },
+                      "feels": {
+                        "description": "What their face shows, by the name of the face, until the next line begins and a moment longer. The voice stays as it is. The feeling of a line shows on the face of who speaks without a direction.",
+                        "type": "string"
+                      },
+                      "changePlace": {
+                        "description": "The place that is seen from now on, by its name. Everybody who is there comes along.",
+                        "type": "string"
+                      },
+                      "wait": {
+                        "description": "How long nothing else happens, in seconds. The button ends it.",
+                        "type": "number",
+                        "minimum": 0.05,
+                        "maximum": 10
+                      },
+                      "playSound": {
+                        "description": "The sound that is heard, by its name.",
+                        "type": "string"
+                      }
+                    },
+                    "required": [],
+                    "additionalProperties": false
+                  }
+                },
+                "who": {
+                  "description": "Who speaks, by the name in the cast. Without it, nobody speaks and the text only tells something.",
+                  "type": "string",
+                  "x-voice": true
+                },
+                "voice": {
+                  "description": "Another voice than the usual one of who speaks, by its name.",
+                  "type": "string",
+                  "x-voice": true
+                },
+                "feeling": {
+                  "description": "How it is said, by the name of a feeling. The face shows it too. Without it, the voice is as usual.",
+                  "type": "string"
+                },
+                "says": {
+                  "description": "The words. They have to fit into the box.",
+                  "type": "string",
+                  "pattern": "\\S",
+                  "patternErrorMessage": "text that is not blank",
+                  "x-spoken": true
+                }
+              },
+              "required": [
+                "says"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "choices": {
+            "description": "What the player can choose after the last line: up to three choices. At least one has no 'needs' and no 'unless'. A part has exactly one of 'choices', 'goTo' and 'ways'.",
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "text": {
+                  "description": "The answer. It has to fit in one line.",
+                  "type": "string",
+                  "pattern": "\\S",
+                  "patternErrorMessage": "text that is not blank"
+                },
+                "needs": {
+                  "description": "The facts that must all be set for this way to be open.",
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+                    "patternErrorMessage": "lowercase letters and digits, with hyphens between words, such as met-the-baker"
+                  }
+                },
+                "unless": {
+                  "description": "The facts that close this way. It is open while none of them is set.",
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+                    "patternErrorMessage": "lowercase letters and digits, with hyphens between words, such as met-the-baker"
+                  }
+                },
+                "goTo": {
+                  "description": "The name of the part that comes next, or 'end' to stop talking.",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "text",
+                "goTo"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "goTo": {
+            "description": "The name of the part that follows without a choice, or 'end' for the end of the scene. A part has exactly one of 'choices', 'goTo' and 'ways'.",
+            "type": "string"
+          },
+          "ways": {
+            "description": "Where the scene goes on when facts decide it and not the player. The first one whose facts are right counts. The last one has no 'needs' and no 'unless'. A part has exactly one of 'choices', 'goTo' and 'ways'.",
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "needs": {
+                  "description": "The facts that must all be set for this way to be open.",
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+                    "patternErrorMessage": "lowercase letters and digits, with hyphens between words, such as met-the-baker"
+                  }
+                },
+                "unless": {
+                  "description": "The facts that close this way. It is open while none of them is set.",
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+                    "patternErrorMessage": "lowercase letters and digits, with hyphens between words, such as met-the-baker"
+                  }
+                },
+                "goTo": {
+                  "description": "The name of the part that comes next, or 'end' to stop talking.",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "goTo"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "lines"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "next": {
+      "description": "The scene that follows. The first one whose facts are right counts. The last one has no 'needs' and no 'unless'. A scene has either this or 'ending'.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "needs": {
+            "description": "The facts that must all be set for this way to be open.",
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+              "patternErrorMessage": "lowercase letters and digits, with hyphens between words, such as heard-the-first-jar"
+            }
+          },
+          "unless": {
+            "description": "The facts that close this way. It is open while none of them is set.",
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+              "patternErrorMessage": "lowercase letters and digits, with hyphens between words, such as heard-the-first-jar"
+            }
+          },
+          "scene": {
+            "description": "The file of the scene. It has to be in the file with all scenes too.",
+            "type": "string",
+            "x-dataFile": ".json"
+          }
+        },
+        "required": [
+          "scene"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "ending": {
+      "description": "The name of the ending, when the story is over after this scene. A scene has either this or 'next'.",
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+      "patternErrorMessage": "lowercase letters and digits, with hyphens between words, such as heard-the-first-jar"
+    }
+  },
+  "required": [
+    "formatVersion",
+    "title",
+    "beginnings",
+    "parts"
+  ],
+  "additionalProperties": false
+}

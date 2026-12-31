@@ -1,0 +1,20 @@
+{
+  "$schema": "../../../../../schemas/finds.schema.json",
+  "formatVersion": 1,
+  "things": {
+    "honey-cake": { "name": "Honey cake", "about": "Still warm. The baker made it for the beekeeper.", "canBeSeveral": true },
+    "gate-key": { "name": "Gate key", "about": "It opens the gate to the garden." }
+  },
+  "chests": {
+    "lane-chest": {
+      "holds": { "gate-key": 1 },
+      "needsFacts": ["won-green", "won-hillside", "won-yard"],
+      "lockedSays": "The chest will not open yet. Win on the green, on the hillside and in the yard first."
+    }
+  },
+  "doors": {
+    "lane-gate": { "needsThing": "gate-key", "lockedSays": "The gate is locked. The key is in the chest by the well." }
+  },
+  "gifts": { "baker-gave-a-cake": "honey-cake" },
+  "takes": { "shared-the-cake": "honey-cake" }
+}

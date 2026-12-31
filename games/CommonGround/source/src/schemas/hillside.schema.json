@@ -1,0 +1,225 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "hillside",
+  "description": "The hillside: what the hero can take, and the map.",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "description": "The path from this file to its schema. The check command and code editors use it.",
+      "type": "string"
+    },
+    "formatVersion": {
+      "description": "The version of this file format. It changes only when older files stop working.",
+      "const": 1
+    },
+    "hero": {
+      "description": "What the hero can take, and what happens when she is hit or jumps on somebody.",
+      "type": "object",
+      "properties": {
+        "health": {
+          "description": "How much health there is at the beginning.",
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000000
+        },
+        "whenHit": {
+          "description": "What a hit does, apart from taking health.",
+          "type": "object",
+          "properties": {
+            "dazedSeconds": {
+              "description": "How long somebody can do nothing after a hit, in seconds.",
+              "type": "number",
+              "minimum": 0,
+              "maximum": 60
+            },
+            "stopsMove": {
+              "description": "Whether a hit stops the move of this fighter. If not, a hit during a move only takes health: no push and no daze.",
+              "type": "boolean"
+            },
+            "pushShare": {
+              "description": "How much of a push counts. 1 is all of it, and somebody heavy has less. Leave it out for 1.",
+              "type": "number",
+              "minimum": 0,
+              "maximum": 10
+            },
+            "safeSeconds": {
+              "description": "How long nothing can hit again after a hit, in seconds. It counts from the hit, so it must be longer than 'dazedSeconds' to help. Leave it out for not at all.",
+              "type": "number",
+              "minimum": 0,
+              "maximum": 60
+            }
+          },
+          "required": [
+            "dazedSeconds",
+            "stopsMove"
+          ],
+          "additionalProperties": false
+        },
+        "beatenSeconds": {
+          "description": "How long somebody who was beaten can still be seen, in seconds, such as for falling over. Nothing can hit them anymore.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 60
+        },
+        "rememberSeconds": {
+          "description": "How long a move that is asked for too early is remembered, in seconds, such as a press shortly before the end of a swing. About 0.2 feels right for a player. Leave it out for not at all.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "onlyHitWhenOpen": {
+          "description": "Whether blows count only during a 'rest' with 'isOpen'. At all other times they bounce off. Leave it out when blows always count.",
+          "type": "boolean"
+        },
+        "touch": {
+          "description": "What it does to whoever touches the body, such as that of a beetle. Leave it out when touching hurts nobody.",
+          "type": "object",
+          "properties": {
+            "damage": {
+              "description": "How much health it takes. 0 only pushes.",
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1000000
+            },
+            "push": {
+              "description": "How far it pushes somebody away. Leave it out for not at all.",
+              "type": "object",
+              "properties": {
+                "tiles": {
+                  "description": "How far it pushes, in tiles, when no wall is in the way.",
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000
+                },
+                "seconds": {
+                  "description": "How long the push takes, in seconds. It begins fast and gets slower.",
+                  "type": "number",
+                  "minimum": 0.01,
+                  "maximum": 60
+                },
+                "tilesHigh": {
+                  "description": "How high the push throws somebody as well, in tiles, in a game that is seen from the side. Leave it out for a third of 'tiles'. Seen from above, it does nothing.",
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000
+                }
+              },
+              "required": [
+                "tiles",
+                "seconds"
+              ],
+              "additionalProperties": false
+            },
+            "dazedSeconds": {
+              "description": "How long it dazes somebody, in seconds. Leave it out for the 'dazedSeconds' of the one who is hit.",
+              "type": "number",
+              "minimum": 0,
+              "maximum": 60
+            }
+          },
+          "required": [
+            "damage"
+          ],
+          "additionalProperties": false
+        },
+        "canBeJumpedOn": {
+          "description": "Whether somebody with 'jumpsOn' can jump on top of it, in a game that is seen from the side. Then the jump counts, and the touch does not. Leave it out for no.",
+          "type": "boolean"
+        },
+        "jumpsOn": {
+          "description": "What happens when this fighter falls on top of somebody with 'canBeJumpedOn', in a game that is seen from the side. Leave it out for nothing.",
+          "type": "object",
+          "properties": {
+            "damage": {
+              "description": "How much health it takes from the one below.",
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1000000
+            },
+            "bounceTilesHigh": {
+              "description": "How high the one who jumped bounces, in tiles. The fight says it in 'BounceTilesHigh', and the game does it.",
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1000
+            }
+          },
+          "required": [
+            "damage",
+            "bounceTilesHigh"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "health",
+        "whenHit",
+        "beatenSeconds"
+      ],
+      "additionalProperties": false
+    },
+    "bounceTilesHighWithJump": {
+      "description": "How high she bounces from an enemy while the player holds the jump, in tiles.",
+      "type": "number",
+      "minimum": 0,
+      "maximum": 20
+    },
+    "map": {
+      "description": "The map. The hero begins at the mark 'hero' and wants to reach 'goal'. After she was at 'resting-place', she begins again there. Each mark with the name of an enemy is its home. The marks of the things are in side/ground.json.",
+      "type": "object",
+      "properties": {
+        "legend": {
+          "description": "What each character of the drawing in 'rows' is. A name here is one character that a US keyboard has, but not a space, a double quote or a backslash.",
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "shape": {
+                "description": "The ground of the tile. A ledge holds only what comes from above. A slope is named after the way that it goes up. A steep one is one tile long. A gentle one is two tiles long, so its low half and its high half stand side by side.",
+                "enum": [
+                  "empty",
+                  "solid",
+                  "ledge",
+                  "steepUpRight",
+                  "steepUpLeft",
+                  "gentleUpRightLow",
+                  "gentleUpRightHigh",
+                  "gentleUpLeftLow",
+                  "gentleUpLeftHigh"
+                ]
+              },
+              "mark": {
+                "description": "A name for what is at the tile. The game decides which names it knows and what they mean. Leave it out for a tile that is only ground or empty.",
+                "type": "string",
+                "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+                "patternErrorMessage": "lowercase letters, digits and single hyphens, such as start"
+              }
+            },
+            "required": [
+              "shape"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "rows": {
+          "description": "The map as a drawing made of text, with one text for each row of tiles, from the top to the bottom. Each character is a tile that 'legend' explains. All rows need the same number of characters.",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "legend",
+        "rows"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "formatVersion",
+    "hero",
+    "bounceTilesHighWithJump",
+    "map"
+  ],
+  "additionalProperties": false
+}

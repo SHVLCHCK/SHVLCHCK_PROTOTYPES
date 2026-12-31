@@ -1,0 +1,119 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "lesson",
+  "description": "The prepared first game and its sentences.",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "description": "The path from this file to its schema. The check command and code editors use it.",
+      "type": "string"
+    },
+    "formatVersion": {
+      "description": "The version of this file format. It changes only when older files stop working.",
+      "const": 1
+    },
+    "seed": {
+      "description": "The number from which the cards and treasures that are not listed here are shuffled.",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 999999
+    },
+    "yourHand": {
+      "description": "The cards that the player holds at first, such as \"shovel 4\", \"heap\" or \"honeyCake\". They, the guest's cards and the next ones can all be empty, and then all are shuffled.",
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "theirHand": {
+      "description": "The cards that the guest holds at first.",
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "nextCards": {
+      "description": "The cards that are drawn next, one after the other.",
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "treasures": {
+      "description": "The names of the first treasures, from the first hole on. The first four lie on the table at once.",
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "prepared": {
+      "description": "What the news say at the beginning. It tells openly that this game is prepared.",
+      "type": "string"
+    },
+    "sentences": {
+      "description": "One short sentence for each rule.",
+      "type": "object",
+      "properties": {
+        "turn": {
+          "description": "How a turn goes.",
+          "type": "string"
+        },
+        "exact": {
+          "description": "Reaching a treasure exactly.",
+          "type": "string"
+        },
+        "tooDeep": {
+          "description": "Digging too deep.",
+          "type": "string"
+        },
+        "sameTool": {
+          "description": "The same tool as before.",
+          "type": "string"
+        },
+        "heap": {
+          "description": "The heap.",
+          "type": "string"
+        },
+        "honeyCake": {
+          "description": "The honey cake.",
+          "type": "string"
+        },
+        "drawing": {
+          "description": "Drawing new cards, and hidden hands.",
+          "type": "string"
+        },
+        "nextTreasure": {
+          "description": "The next treasure comes to an empty place.",
+          "type": "string"
+        },
+        "lastCards": {
+          "description": "How the game ends.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "turn",
+        "exact",
+        "tooDeep",
+        "sameTool",
+        "heap",
+        "honeyCake",
+        "drawing",
+        "nextTreasure",
+        "lastCards"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "formatVersion",
+    "seed",
+    "yourHand",
+    "theirHand",
+    "nextCards",
+    "treasures",
+    "prepared",
+    "sentences"
+  ],
+  "additionalProperties": false
+}

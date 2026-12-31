@@ -1,0 +1,85 @@
+{
+  "$schema": "../../schemas/green-look.schema.json",
+  "formatVersion": 1,
+  "viewTilesWide": 20,
+  "viewTilesHigh": 11.25,
+  "camera": {
+    "waitingArea": { "width": 0, "up": 0, "down": 0 },
+    "lookAhead": { "distance": 0, "secondsBehind": 0 },
+    "heightAboveFeet": 0.75,
+    "secondsBehind": 0.12,
+    "secondsBehindInHeight": 0.12,
+    "edgeSpace": 3
+  },
+  "heroine": {
+    "figure": { "animations": ["figures/hero.json", "figures/hero-actions.json"], "shadowTilesWide": 0.8125, "shadowTilesDown": 0.15625 },
+    "runsFrom": 3,
+    "secondsOfWhite": 0.08,
+    "secondsOfBlink": 0.07,
+    "opacityOfBlink": 0.45
+  },
+  "enemies": {
+    "rat": { "animations": ["figures/rat.json"], "shadowTilesWide": 0.75, "shadowTilesDown": 0.1875 },
+    "boar": { "animations": ["figures/boar.json"], "shadowTilesWide": 1.375, "shadowTilesDown": 0.28125 },
+    "toad": { "animations": ["figures/toad.json"], "shadowTilesWide": 1, "shadowTilesDown": 0.21875 },
+    "badger": {
+      "animations": ["figures/badger.json", "figures/mound.json"],
+      "shadowTilesWide": 3,
+      "shadowTilesDown": 0.5625,
+      "moves": {
+        "roar": ["roar"],
+        "badger-charge": ["warn", "attack", "rest"],
+        "dig": ["dig-in", "move", "shake", "burst-up", "rest"],
+        "dig-and-stink": ["dig-in", "move", "shake", "burst-up", "burst-up", "rest"],
+        "stuck": ["stuck", "heave"]
+      },
+      "withoutShadow": ["move", "shake"]
+    }
+  },
+  "attacks": {
+    "warning": "#ff5a14e0",
+    "warningEdge": "#fff6d8",
+    "pixelsPerTile": 32,
+    "shots": { "spit": { "edge": "#5b2a66", "middle": "#c46bd6", "tilesUp": 0.3125 } },
+    "clouds": { "stink": { "edge": "#dff07a", "middle": "#8fae2ca0" } }
+  },
+  "secondsOfWhite": 0.08,
+  "texts": {
+    "welcome": "The village trains here. Nobody is really hurt.",
+    "over": "The green has driven you off.",
+    "won": "You drove off the badger. The green is yours!",
+    "choice": "{game}.  Another choice: {fewer} and {more}.  Begin: {swing}.",
+    "rounds": { "easy": "A round, easy", "normal": "A round, normal", "hard": "A round, hard" },
+    "crowd": "A crowd of {count} rats, without an end",
+    "waveCount": "Wave {wave} of {waves}   Left: {left}",
+    "crowdCount": "Rats: {count}   Driven off: {beaten}",
+    "help": "Swing: {swing}.  Roll: {roll}.  Pause: {pause}.",
+    "crowdHelp": "Swing: {swing}.  Roll: {roll}.  More rats: {more}.  Fewer rats: {fewer}.  Pause: {pause}.",
+    "hints": { "badger": "Its skin is too thick for a shovel. Stand behind a hole, let it charge into it, and swing: {swing}." }
+  },
+  "waveSound": "sounds/wave.wav",
+  "heartSound": "sounds/pick-up.wav",
+  "wonSound": "sounds/arrive.wav",
+  "sounds": {
+    "moves": {
+      "swing": "sounds/swing.wav",
+      "roll": "sounds/roll.wav",
+      "leap": "sounds/warn.wav",
+      "charge": "sounds/warn.wav",
+      "spit": "sounds/warn.wav",
+      "against-the-wall": "sounds/thud.wav",
+      "roar": "sounds/badger-roar.wav",
+      "badger-charge": "sounds/badger-charge.wav",
+      "dig": "sounds/badger-dig.wav",
+      "dig-and-stink": "sounds/badger-dig.wav",
+      "stuck": "sounds/badger-stuck.wav"
+    },
+    "enemyHit": "sounds/hit.wav",
+    "enemyDrivenOff": "sounds/beaten-enemy.wav",
+    "heroHit": "sounds/hurt.wav",
+    "heroDrivenOff": "sounds/beaten.wav",
+    "shotFired": "sounds/spit.wav",
+    "shotSweptAway": "sounds/sweep.wav",
+    "pitchRange": 0.08
+  }
+}

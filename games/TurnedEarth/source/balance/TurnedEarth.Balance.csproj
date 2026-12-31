@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Plays battles of Turned Earth without a window and says how fair they are. The game itself does not need it. docs/balance.md says how to start it. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>Shvlchck.Games.TurnedEarth.Balance</RootNamespace>
+    <Optimize>true</Optimize>
+
+    <!-- Each core gets memory of its own, or else they would wait for each other most of the time. -->
+    <ServerGarbageCollection>true</ServerGarbageCollection>
+    <ConcurrentGarbageCollection>false</ConcurrentGarbageCollection>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Include="data/**" CopyToOutputDirectory="PreserveNewest" />
+    <ProjectReference Include="../../../../tools/Shvlchck.Measuring/Shvlchck.Measuring.csproj" />
+    <ProjectReference Include="../src/TurnedEarth.csproj" />
+    <InternalsVisibleTo Include="Shvlchck.TurnedEarth.Tests" />
+  </ItemGroup>
+
+</Project>

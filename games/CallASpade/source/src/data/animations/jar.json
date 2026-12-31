@@ -1,0 +1,15 @@
+{
+  "$schema": "../../../../../../schemas/animations.schema.json",
+  "formatVersion": 1,
+  "picture": "art/jar.png",
+  "pixelsPerUnit": 1,
+  "frame": { "width": 18, "height": 27, "originX": 9, "originY": 26 },
+  "animations": {
+    "standing": {
+      "framesPerSecond": 1,
+      "repeats": true,
+      "moments": [],
+      "cells": [0]
+    }
+  }
+}

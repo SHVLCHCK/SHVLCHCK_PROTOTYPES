@@ -1,0 +1,426 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "area",
+  "description": "The area to try the car in. X goes to the right, and Z to the near side.",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "description": "The path from this file to its schema. The check command and code editors use it.",
+      "type": "string"
+    },
+    "formatVersion": {
+      "description": "The version of this file format. It changes only when older files stop working.",
+      "const": 1
+    },
+    "fields": {
+      "description": "How many fields the ground has on each side.",
+      "type": "integer",
+      "minimum": 2,
+      "maximum": 400
+    },
+    "fieldSize": {
+      "description": "The width of a field. Hills are made of flat fields, so smaller ones make them rounder.",
+      "type": "number",
+      "minimum": 0.5,
+      "maximum": 100
+    },
+    "fieldsPerSquare": {
+      "description": "How many fields wide the squares of light and dark gray are.",
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 100
+    },
+    "start": {
+      "description": "Where the car starts.",
+      "type": "object",
+      "properties": {
+        "x": {
+          "description": "Its place to the right.",
+          "type": "number",
+          "minimum": -10000,
+          "maximum": 10000
+        },
+        "z": {
+          "description": "Its place to the near side.",
+          "type": "number",
+          "minimum": -10000,
+          "maximum": 10000
+        },
+        "degreesAround": {
+          "description": "How many degrees the car is turned to the left. With 0 it points to the far side.",
+          "type": "number",
+          "minimum": -360,
+          "maximum": 360
+        }
+      },
+      "required": [
+        "x",
+        "z",
+        "degreesAround"
+      ],
+      "additionalProperties": false
+    },
+    "hills": {
+      "description": "Round hills.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "x": {
+            "description": "Its middle to the right.",
+            "type": "number",
+            "minimum": -10000,
+            "maximum": 10000
+          },
+          "z": {
+            "description": "Its middle to the near side.",
+            "type": "number",
+            "minimum": -10000,
+            "maximum": 10000
+          },
+          "radius": {
+            "description": "How far it reaches.",
+            "type": "number",
+            "minimum": 1,
+            "maximum": 10000
+          },
+          "height": {
+            "description": "How high it is. Below 0, it is a hollow.",
+            "type": "number",
+            "minimum": -100,
+            "maximum": 100
+          }
+        },
+        "required": [
+          "x",
+          "z",
+          "radius",
+          "height"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "bankedCurves": {
+      "description": "Curves whose outer side is higher. Each one is half a ring on the far side of its middle.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "x": {
+            "description": "The middle of the ring to the right.",
+            "type": "number",
+            "minimum": -10000,
+            "maximum": 10000
+          },
+          "z": {
+            "description": "The middle of the ring to the near side.",
+            "type": "number",
+            "minimum": -10000,
+            "maximum": 10000
+          },
+          "innerRadius": {
+            "description": "Where the ground begins to rise.",
+            "type": "number",
+            "minimum": 1,
+            "maximum": 10000
+          },
+          "outerRadius": {
+            "description": "Where it is highest.",
+            "type": "number",
+            "minimum": 1,
+            "maximum": 10000
+          },
+          "height": {
+            "description": "Its height there.",
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "fallWidth": {
+            "description": "How far the ground needs outside of the ring to come down again.",
+            "type": "number",
+            "minimum": 1,
+            "maximum": 10000
+          },
+          "endLength": {
+            "description": "How far the curve needs at both ends to reach its full height.",
+            "type": "number",
+            "minimum": 1,
+            "maximum": 10000
+          }
+        },
+        "required": [
+          "x",
+          "z",
+          "innerRadius",
+          "outerRadius",
+          "height",
+          "fallWidth",
+          "endLength"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "ramps": {
+      "description": "Ramps to jump from. They rise toward the far side.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "x": {
+            "description": "Its middle to the right.",
+            "type": "number",
+            "minimum": -10000,
+            "maximum": 10000
+          },
+          "z": {
+            "description": "Its near end, where it begins to rise.",
+            "type": "number",
+            "minimum": -10000,
+            "maximum": 10000
+          },
+          "width": {
+            "description": "Its width.",
+            "type": "number",
+            "minimum": 1,
+            "maximum": 1000
+          },
+          "length": {
+            "description": "Its length.",
+            "type": "number",
+            "minimum": 1,
+            "maximum": 1000
+          },
+          "height": {
+            "description": "Its height at the far end.",
+            "type": "number",
+            "minimum": 0.1,
+            "maximum": 100
+          }
+        },
+        "required": [
+          "x",
+          "z",
+          "width",
+          "length",
+          "height"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "roughPlaces": {
+      "description": "Places with rough ground.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "x": {
+            "description": "Its middle to the right.",
+            "type": "number",
+            "minimum": -10000,
+            "maximum": 10000
+          },
+          "z": {
+            "description": "Its middle to the near side.",
+            "type": "number",
+            "minimum": -10000,
+            "maximum": 10000
+          },
+          "width": {
+            "description": "Its width.",
+            "type": "number",
+            "minimum": 1,
+            "maximum": 10000
+          },
+          "length": {
+            "description": "Its length.",
+            "type": "number",
+            "minimum": 1,
+            "maximum": 10000
+          },
+          "bumpHeight": {
+            "description": "How high the bumps are.",
+            "type": "number",
+            "minimum": 0,
+            "maximum": 10
+          }
+        },
+        "required": [
+          "x",
+          "z",
+          "width",
+          "length",
+          "bumpHeight"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "walls": {
+      "description": "Walls on the ground.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "x": {
+            "description": "Its middle to the right.",
+            "type": "number",
+            "minimum": -10000,
+            "maximum": 10000
+          },
+          "z": {
+            "description": "Its middle to the near side.",
+            "type": "number",
+            "minimum": -10000,
+            "maximum": 10000
+          },
+          "length": {
+            "description": "How long it is.",
+            "type": "number",
+            "minimum": 0.1,
+            "maximum": 10000
+          },
+          "thickness": {
+            "description": "How thick it is.",
+            "type": "number",
+            "minimum": 0.1,
+            "maximum": 1000
+          },
+          "height": {
+            "description": "How high it is above the ground at height 0.",
+            "type": "number",
+            "minimum": 0.1,
+            "maximum": 100
+          },
+          "degreesAround": {
+            "description": "How many degrees it is turned to the left, seen from above. With 0 it goes from left to right.",
+            "type": "number",
+            "minimum": -360,
+            "maximum": 360
+          }
+        },
+        "required": [
+          "x",
+          "z",
+          "length",
+          "thickness",
+          "height",
+          "degreesAround"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "fenceHeight": {
+      "description": "The height of the fence around the area.",
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 100
+    },
+    "smoothGround": {
+      "description": "What the smooth ground is made of.",
+      "type": "object",
+      "properties": {
+        "friction": {
+          "description": "How well a ball grips the surface. A ball that lands or is pushed without rolling slides until this has made it roll. 0 is perfect ice, and 0.5 to 1 is normal.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10
+        },
+        "rollingResistance": {
+          "description": "What slows a rolling ball down. It is also the steepest slope on which a ball stays where it is: 0.05 is one that rises 5 units over a distance of 100. With 0 a ball rolls forever.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "bounciness": {
+          "description": "How much of its speed a ball keeps when it bounces off. 0 does not bounce, and 1 bounces back as fast as it came.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      },
+      "required": [
+        "friction",
+        "rollingResistance",
+        "bounciness"
+      ],
+      "additionalProperties": false
+    },
+    "roughGround": {
+      "description": "What the rough ground is made of.",
+      "type": "object",
+      "properties": {
+        "friction": {
+          "description": "How well a ball grips the surface. A ball that lands or is pushed without rolling slides until this has made it roll. 0 is perfect ice, and 0.5 to 1 is normal.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10
+        },
+        "rollingResistance": {
+          "description": "What slows a rolling ball down. It is also the steepest slope on which a ball stays where it is: 0.05 is one that rises 5 units over a distance of 100. With 0 a ball rolls forever.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "bounciness": {
+          "description": "How much of its speed a ball keeps when it bounces off. 0 does not bounce, and 1 bounces back as fast as it came.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      },
+      "required": [
+        "friction",
+        "rollingResistance",
+        "bounciness"
+      ],
+      "additionalProperties": false
+    },
+    "wallMaterial": {
+      "description": "What the walls and the fence are made of.",
+      "type": "object",
+      "properties": {
+        "friction": {
+          "description": "How well a ball grips the surface. A ball that lands or is pushed without rolling slides until this has made it roll. 0 is perfect ice, and 0.5 to 1 is normal.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10
+        },
+        "rollingResistance": {
+          "description": "What slows a rolling ball down. It is also the steepest slope on which a ball stays where it is: 0.05 is one that rises 5 units over a distance of 100. With 0 a ball rolls forever.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "bounciness": {
+          "description": "How much of its speed a ball keeps when it bounces off. 0 does not bounce, and 1 bounces back as fast as it came.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      },
+      "required": [
+        "friction",
+        "rollingResistance",
+        "bounciness"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "formatVersion",
+    "fields",
+    "fieldSize",
+    "fieldsPerSquare",
+    "start",
+    "hills",
+    "bankedCurves",
+    "ramps",
+    "roughPlaces",
+    "walls",
+    "fenceHeight",
+    "smoothGround",
+    "roughGround",
+    "wallMaterial"
+  ],
+  "additionalProperties": false
+}

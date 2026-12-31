@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "travel",
+  "description": "How the hero goes from one area to another, and rests at campfires.",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "description": "The path from this file to its schema. The check command and code editors use it.",
+      "type": "string"
+    },
+    "formatVersion": {
+      "description": "The version of this file format. It changes only when older files stop working.",
+      "const": 1
+    },
+    "fade": {
+      "description": "How the picture disappears and comes back between two areas.",
+      "type": "object",
+      "properties": {
+        "color": {
+          "description": "The color that covers the picture.",
+          "type": "string",
+          "pattern": "^#([0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+          "patternErrorMessage": "a color such as \"#2b2b2b\", or \"#2b2b2b80\" for one that is half see-through",
+          "format": "color-hex"
+        },
+        "secondsToCover": {
+          "description": "How long it takes to cover the picture, in seconds.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 5
+        },
+        "secondsCovered": {
+          "description": "How long the picture stays covered, in seconds. The next area is made ready meanwhile.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 5
+        },
+        "secondsToUncover": {
+          "description": "How long it takes until the next area shows, in seconds.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 5
+        }
+      },
+      "required": [
+        "color",
+        "secondsToCover",
+        "secondsCovered",
+        "secondsToUncover"
+      ],
+      "additionalProperties": false
+    },
+    "restsWithinTiles": {
+      "description": "How far from a campfire she can rest, in tiles between the edge of its tile and the box at her feet.",
+      "type": "number",
+      "minimum": 0.05,
+      "maximum": 5
+    }
+  },
+  "required": [
+    "formatVersion",
+    "fade",
+    "restsWithinTiles"
+  ],
+  "additionalProperties": false
+}

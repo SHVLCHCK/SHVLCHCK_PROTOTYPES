@@ -1,0 +1,7 @@
+{
+  "$schema": "../schemas/rules.schema.json",
+  "formatVersion": 2,
+  "courses": ["courses/first-roll.json", "courses/moving-ground.json", "courses/the-edge.json"],
+  "secondsBeforeGoingOn": 0.5,
+  "zoneHeight": 3
+}

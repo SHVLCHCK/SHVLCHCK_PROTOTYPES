@@ -1,0 +1,19 @@
+{
+  "$schema": "../schemas/stage.schema.json",
+  "formatVersion": 1,
+  "designWidth": 1280,
+  "designHeight": 720,
+  "unitsPerPixel": 2,
+  "titlePlace": "well",
+  "spots": { "farLeft": 170, "left": 330, "middle": 640, "right": 950, "farRight": 1110 },
+  "secondsOfPlaceChange": 0.25,
+  "brightnessOfListeners": 0.72,
+  "haloStrength": 1,
+  "haloReach": 0.08,
+  "viewSway": 7,
+  "secondsOfViewSway": 0.9,
+  "speedOfPeople": 0.95,
+  "secondsOfViewTravel": 0.9,
+  "secondsOfLightChange": 0.8,
+  "secondsOfThingChange": 0.4
+}

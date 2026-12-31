@@ -1,0 +1,797 @@
+{
+  "$schema": "../schemas/places.schema.json",
+  "formatVersion": 1,
+  "lights": {
+    "spring morning": { "light": "#fff6e8", "tint": "#fffaf0", "colorfulness": 1.05, "darkCorners": 0.1 },
+    "near the rim": { "light": "#dcd6d0", "tint": "#fff8ee", "darkCorners": 0.2 },
+    "near the rim in winter": { "light": "#bcc4d8", "tint": "#f2f5ff", "darkCorners": 0.25 },
+    "evening": { "light": "#e2b3a2", "tint": "#ffeedd", "colorfulness": 0.95, "darkCorners": 0.25 },
+    "night": { "light": "#7a88bc", "tint": "#e6ecff", "colorfulness": 0.9, "darkCorners": 0.35 },
+    "day in the well": { "light": "#b5aca6", "tint": "#fff6ea", "darkCorners": 0.3 },
+    "deep in the well": { "light": "#8f8688", "tint": "#fff2e4", "darkCorners": 0.4 },
+    "deeper in the well": { "light": "#857d88", "tint": "#fff0e0", "darkCorners": 0.45 },
+    "bottom of the well": { "light": "#777285", "tint": "#fff0e0", "darkCorners": 0.5 },
+    "long after": { "light": "#a9b3c0", "tint": "#f0f4ff", "colorfulness": 0.8, "darkCorners": 0.4 },
+    "evening inside": { "light": "#a98577", "tint": "#ffeeda", "darkCorners": 0.3 },
+    "night inside": { "light": "#6d6a8e", "tint": "#fff0e2", "darkCorners": 0.4 },
+    "snow inside": { "light": "#98a0b8", "tint": "#f8f8ff", "darkCorners": 0.25 },
+    "candle in the den": { "light": "#90817a", "tint": "#fff0de", "darkCorners": 0.35 },
+    "snow in the den": { "light": "#8890a8", "tint": "#f8f6ff", "darkCorners": 0.35 },
+    "empty den": { "light": "#8290ac", "tint": "#ecf2ff", "colorfulness": 0.75, "darkCorners": 0.4 }
+  },
+  "air": {
+    "pollen": {
+      "look": {
+        "color": "#fff3c8c0",
+        "size": 1.5,
+        "seconds": 7,
+        "spread": 0,
+        "speed": 5,
+        "upwardSpeed": 3,
+        "gravity": 0,
+        "rising": 2,
+        "bendDegrees": 60,
+        "fade": "late",
+        "appearShare": 0.2,
+        "perSecond": 4
+      },
+      "from": { "left": -420, "bottom": 60, "width": 840, "height": 260 },
+      "wind": 5
+    },
+    "fireflies": {
+      "look": {
+        "color": "#e8f08a",
+        "size": 2,
+        "seconds": 5,
+        "spread": 0,
+        "speed": 9,
+        "upwardSpeed": 4,
+        "gravity": 0,
+        "bendDegrees": 120,
+        "fade": "late",
+        "appearShare": 0.3,
+        "shine": 1,
+        "halo": 0.5,
+        "perSecond": 2.5
+      },
+      "from": { "left": -420, "bottom": 90, "width": 840, "height": 130 }
+    },
+    "dust": {
+      "look": {
+        "color": "#e8d8c090",
+        "size": 1.5,
+        "seconds": 7,
+        "spread": 0,
+        "speed": 3,
+        "upwardSpeed": 1,
+        "gravity": 0,
+        "rising": -5,
+        "bendDegrees": 40,
+        "fade": "late",
+        "appearShare": 0.2,
+        "perSecond": 5
+      },
+      "from": { "left": -300, "bottom": 120, "width": 600, "height": 260 }
+    },
+    "drops": {
+      "look": {
+        "color": "#cfe4f0d0",
+        "size": 1.5,
+        "seconds": 1.6,
+        "spread": 0,
+        "speed": 0,
+        "upwardSpeed": 0,
+        "gravity": 260,
+        "leastShare": 0.8,
+        "shine": 0.3,
+        "perSecond": 1.2
+      },
+      "from": { "left": -260, "bottom": 370, "width": 520, "height": 20 },
+      "length": 3
+    },
+    "rain": {
+      "look": {
+        "color": "#b8cbe8a0",
+        "size": 1,
+        "seconds": 0.9,
+        "spread": 0,
+        "speed": 0,
+        "upwardSpeed": 0,
+        "gravity": 40,
+        "rising": -330,
+        "leastShare": 0.9,
+        "shine": 0.2,
+        "perSecond": 130
+      },
+      "from": { "left": -200, "bottom": 380, "width": 460, "height": 30 },
+      "length": 9,
+      "wind": -40,
+      "isOutside": true
+    },
+    "snow": {
+      "look": {
+        "color": "#ffffffe0",
+        "size": 2,
+        "endSize": 2,
+        "seconds": 9,
+        "spread": 0,
+        "speed": 7,
+        "upwardSpeed": 0,
+        "gravity": 0,
+        "rising": -26,
+        "leastShare": 0.8,
+        "bendDegrees": 50,
+        "shine": 0.4,
+        "perSecond": 26
+      },
+      "from": { "left": -240, "bottom": 380, "width": 520, "height": 30 },
+      "wind": -6,
+      "isOutside": true
+    },
+    "sparks": {
+      "look": {
+        "color": "#ffb84a",
+        "endColor": "#d0502a",
+        "size": 1.5,
+        "endSize": 1,
+        "seconds": 1.8,
+        "spread": 0,
+        "speed": 7,
+        "upwardSpeed": 20,
+        "gravity": 0,
+        "rising": 16,
+        "bendDegrees": 120,
+        "fade": "late",
+        "shine": 1,
+        "halo": 0.35,
+        "perSecond": 4
+      },
+      "from": { "left": -266, "bottom": 140, "width": 36, "height": 8 }
+    }
+  },
+  "places": {
+    "well": { "picture": "village", "light": "spring morning", "music": "village", "steps": "step-grass", "air": ["pollen"] },
+    "well in the evening": {
+      "picture": "village",
+      "light": "evening", "music": "village", "steps": "step-grass",
+      "things": [
+        {
+          "thing": "lit window left",
+          "shine": 1,
+          "halo": 0.3,
+          "lamp": { "color": "#ffb060", "reach": 170, "strength": 0.45 }
+        },
+        {
+          "thing": "lit window right",
+          "shine": 1,
+          "halo": 0.3,
+          "lamp": { "color": "#ffb060", "reach": 170, "strength": 0.45 }
+        },
+        { "thing": "lit window far", "shine": 1, "halo": 0.25 }
+      ]
+    },
+    "well at night": {
+      "picture": "village",
+      "light": "night", "music": "village", "steps": "step-grass",
+      "things": [
+        { "thing": "moon", "shine": 1, "halo": 0.35 },
+        { "thing": "stars", "shine": 0.9 },
+        {
+          "thing": "lit window left",
+          "shine": 1,
+          "halo": 0.3,
+          "lamp": { "color": "#ffb060", "reach": 170, "strength": 0.45 }
+        },
+        {
+          "thing": "lit window right",
+          "shine": 1,
+          "halo": 0.3,
+          "lamp": { "color": "#ffb060", "reach": 170, "strength": 0.45 }
+        },
+        { "thing": "lit window far", "shine": 1, "halo": 0.25 }
+      ],
+      "air": ["fireflies"]
+    },
+    "well with a little water": {
+      "picture": "village",
+      "light": "spring morning", "music": "village", "steps": "step-grass",
+      "things": [{ "thing": "a little water", "shine": 0.2 }],
+      "air": ["pollen"]
+    },
+    "full well": {
+      "picture": "village",
+      "light": "spring morning", "music": "village", "steps": "step-grass",
+      "things": [{ "thing": "much water", "shine": 0.3 }],
+      "air": ["pollen"]
+    },
+    "full well at night": {
+      "picture": "village",
+      "light": "night", "music": "village", "steps": "step-grass",
+      "things": [
+        { "thing": "moon", "shine": 1, "halo": 0.35 },
+        { "thing": "stars", "shine": 0.9 },
+        {
+          "thing": "lit window left",
+          "shine": 1,
+          "halo": 0.3,
+          "lamp": { "color": "#ffb060", "reach": 170, "strength": 0.45 }
+        },
+        {
+          "thing": "lit window right",
+          "shine": 1,
+          "halo": 0.3,
+          "lamp": { "color": "#ffb060", "reach": 170, "strength": 0.45 }
+        },
+        { "thing": "lit window far", "shine": 1, "halo": 0.25 },
+        { "thing": "much water", "shine": 0.3 }
+      ],
+      "air": ["fireflies"]
+    },
+    "well at last": {
+      "picture": "village",
+      "light": "spring morning", "music": "village", "steps": "step-grass",
+      "things": [{ "thing": "a little water", "shine": 0.2 }],
+      "air": ["pollen"],
+      "instead": [{ "needs": ["the-badger-knows"], "place": "full well" }]
+    },
+    "well at last in the evening": {
+      "picture": "village",
+      "light": "evening", "music": "village", "steps": "step-grass",
+      "things": [
+        {
+          "thing": "lit window left",
+          "shine": 1,
+          "halo": 0.3,
+          "lamp": { "color": "#ffb060", "reach": 170, "strength": 0.45 }
+        },
+        {
+          "thing": "lit window right",
+          "shine": 1,
+          "halo": 0.3,
+          "lamp": { "color": "#ffb060", "reach": 170, "strength": 0.45 }
+        },
+        { "thing": "lit window far", "shine": 1, "halo": 0.25 },
+        { "thing": "a little water", "shine": 0.2 }
+      ],
+      "instead": [{ "needs": ["the-badger-knows"], "place": "full well in the evening" }]
+    },
+    "full well in the evening": {
+      "picture": "village",
+      "light": "evening", "music": "village", "steps": "step-grass",
+      "things": [
+        {
+          "thing": "lit window left",
+          "shine": 1,
+          "halo": 0.3,
+          "lamp": { "color": "#ffb060", "reach": 170, "strength": 0.45 }
+        },
+        {
+          "thing": "lit window right",
+          "shine": 1,
+          "halo": 0.3,
+          "lamp": { "color": "#ffb060", "reach": 170, "strength": 0.45 }
+        },
+        { "thing": "lit window far", "shine": 1, "halo": 0.25 },
+        { "thing": "much water", "shine": 0.3 }
+      ]
+    },
+    "shaft": {
+      "picture": "well",
+      "light": "day in the well", "music": "well", "sound": "drops", "steps": "step-mud",
+      "echo": "well",
+      "up": 1040,
+      "upAtFirst": 1240,
+      "things": [
+        { "thing": "hole in the wall", "y": 1282 },
+        { "thing": "well digger in the wall" },
+        {
+          "thing": "lantern",
+          "y": 1230,
+          "shine": 1,
+          "halo": 0.45,
+          "lamp": { "color": "#ffb463", "reach": 430, "strength": 0.9, "flicker": 0.1 }
+        }
+      ],
+      "air": ["dust", "drops"]
+    },
+    "shaft found": {
+      "picture": "well",
+      "light": "day in the well", "music": "well", "sound": "drops", "steps": "step-mud",
+      "echo": "well",
+      "up": 1040,
+      "upAtFirst": 1240,
+      "things": [
+        { "thing": "hole in the wall", "y": 1282 },
+        {
+          "thing": "lantern",
+          "y": 1230,
+          "shine": 1,
+          "halo": 0.45,
+          "lamp": { "color": "#ffb463", "reach": 430, "strength": 0.9, "flicker": 0.1 }
+        }
+      ],
+      "air": ["dust", "drops"]
+    },
+    "deeper shaft": {
+      "picture": "well",
+      "light": "deep in the well", "music": "well", "sound": "drops", "steps": "step-mud",
+      "echo": "well",
+      "up": 800,
+      "upAtFirst": 1040,
+      "things": [
+        { "thing": "hole in the wall", "y": 1042 },
+        { "thing": "first beekeeper in the wall" },
+        {
+          "thing": "lantern",
+          "y": 990,
+          "shine": 1,
+          "halo": 0.45,
+          "lamp": { "color": "#ffb463", "reach": 430, "strength": 0.9, "flicker": 0.1 }
+        }
+      ],
+      "air": ["dust", "drops"]
+    },
+    "deeper shaft found": {
+      "picture": "well",
+      "light": "deep in the well", "music": "well", "sound": "drops", "steps": "step-mud",
+      "echo": "well",
+      "up": 800,
+      "upAtFirst": 1040,
+      "things": [
+        { "thing": "hole in the wall", "y": 1042 },
+        {
+          "thing": "lantern",
+          "y": 990,
+          "shine": 1,
+          "halo": 0.45,
+          "lamp": { "color": "#ffb463", "reach": 430, "strength": 0.9, "flicker": 0.1 }
+        }
+      ],
+      "air": ["dust", "drops"]
+    },
+    "old shaft": {
+      "picture": "well",
+      "light": "deep in the well", "music": "well", "sound": "drops", "steps": "step-mud",
+      "echo": "well",
+      "up": 560,
+      "upAtFirst": 800,
+      "things": [
+        { "thing": "hole in the wall", "y": 802 },
+        { "thing": "child of long ago in the wall" },
+        {
+          "thing": "lantern",
+          "y": 750,
+          "shine": 1,
+          "halo": 0.45,
+          "lamp": { "color": "#ffb463", "reach": 430, "strength": 0.9, "flicker": 0.1 }
+        }
+      ],
+      "air": ["dust", "drops"]
+    },
+    "old shaft found": {
+      "picture": "well",
+      "light": "deep in the well", "music": "well", "sound": "drops", "steps": "step-mud",
+      "echo": "well",
+      "up": 560,
+      "upAtFirst": 800,
+      "things": [
+        { "thing": "hole in the wall", "y": 802 },
+        {
+          "thing": "lantern",
+          "y": 750,
+          "shine": 1,
+          "halo": 0.45,
+          "lamp": { "color": "#ffb463", "reach": 430, "strength": 0.9, "flicker": 0.1 }
+        }
+      ],
+      "air": ["dust", "drops"]
+    },
+    "oldest shaft": {
+      "picture": "well",
+      "light": "deeper in the well", "music": "well", "sound": "drops", "steps": "step-mud",
+      "echo": "well",
+      "up": 300,
+      "upAtFirst": 560,
+      "things": [
+        { "thing": "hole in the wall", "y": 542 },
+        { "thing": "badger of long ago in the wall" },
+        {
+          "thing": "lantern",
+          "y": 490,
+          "shine": 1,
+          "halo": 0.45,
+          "lamp": { "color": "#ffb463", "reach": 430, "strength": 0.9, "flicker": 0.1 }
+        }
+      ],
+      "air": ["dust", "drops"]
+    },
+    "oldest shaft found": {
+      "picture": "well",
+      "light": "deeper in the well", "music": "well", "sound": "drops", "steps": "step-mud",
+      "echo": "well",
+      "up": 300,
+      "upAtFirst": 560,
+      "things": [
+        { "thing": "hole in the wall", "y": 542 },
+        {
+          "thing": "lantern",
+          "y": 490,
+          "shine": 1,
+          "halo": 0.45,
+          "lamp": { "color": "#ffb463", "reach": 430, "strength": 0.9, "flicker": 0.1 }
+        }
+      ],
+      "air": ["dust", "drops"]
+    },
+    "shaft long after": {
+      "picture": "well",
+      "light": "long after", "music": "well", "sound": "drops", "steps": "step-mud",
+      "echo": "well",
+      "up": 1240,
+      "upAtFirst": 1100,
+      "things": [
+        { "thing": "hole in the wall", "y": 1482 },
+        { "thing": "heroine in a jar in the wall" },
+        {
+          "thing": "lantern",
+          "y": 1430,
+          "shine": 1,
+          "halo": 0.45,
+          "lamp": { "color": "#ffb463", "reach": 430, "strength": 0.9, "flicker": 0.1 }
+        }
+      ],
+      "air": ["dust", "drops"]
+    },
+    "shaft long after found": {
+      "picture": "well",
+      "light": "long after", "music": "well", "sound": "drops", "steps": "step-mud",
+      "echo": "well",
+      "up": 1240,
+      "upAtFirst": 1100,
+      "things": [
+        { "thing": "hole in the wall", "y": 1482 },
+        {
+          "thing": "lantern",
+          "y": 1430,
+          "shine": 1,
+          "halo": 0.45,
+          "lamp": { "color": "#ffb463", "reach": 430, "strength": 0.9, "flicker": 0.1 }
+        }
+      ],
+      "air": ["dust", "drops"]
+    },
+    "shaft for her jar": {
+      "picture": "well",
+      "light": "near the rim", "music": "well", "sound": "drops", "steps": "step-mud",
+      "echo": "well",
+      "up": 1240,
+      "upAtFirst": 1040,
+      "things": [
+        { "thing": "hole in the wall", "y": 1482 },
+        {
+          "thing": "lantern",
+          "y": 1430,
+          "shine": 1,
+          "halo": 0.45,
+          "lamp": { "color": "#ffb463", "reach": 430, "strength": 0.9, "flicker": 0.1 }
+        }
+      ],
+      "air": ["dust", "drops"],
+      "instead": [{ "needs": ["the-badger-knows"], "place": "shaft for her jar above the water" }]
+    },
+    "shaft for her jar above the water": {
+      "picture": "well",
+      "light": "near the rim", "music": "well", "sound": "drops", "steps": "step-mud",
+      "echo": "well",
+      "up": 1240,
+      "upAtFirst": 1240,
+      "things": [
+        { "thing": "hole in the wall", "y": 1482 },
+        {
+          "thing": "lantern",
+          "y": 1430,
+          "shine": 1,
+          "halo": 0.45,
+          "lamp": { "color": "#ffb463", "reach": 430, "strength": 0.9, "flicker": 0.1 }
+        },
+        { "thing": "water in the shaft", "y": 1240, "shine": 0.15 }
+      ],
+      "air": ["dust", "drops"]
+    },
+    "shaft with her jar": {
+      "picture": "well",
+      "light": "near the rim in winter", "music": "well", "sound": "drops", "steps": "step-mud",
+      "echo": "well",
+      "up": 1240,
+      "upAtFirst": 1040,
+      "things": [
+        { "thing": "hole in the wall", "y": 1482 },
+        { "thing": "heroine in a jar in the wall" },
+        {
+          "thing": "lantern",
+          "y": 1430,
+          "shine": 1,
+          "halo": 0.45,
+          "lamp": { "color": "#ffb463", "reach": 430, "strength": 0.9, "flicker": 0.1 }
+        }
+      ],
+      "air": ["dust", "drops"],
+      "instead": [{ "needs": ["the-badger-knows"], "place": "shaft with her jar above the water" }]
+    },
+    "shaft with her jar above the water": {
+      "picture": "well",
+      "light": "near the rim in winter", "music": "well", "sound": "drops", "steps": "step-mud",
+      "echo": "well",
+      "up": 1240,
+      "upAtFirst": 1240,
+      "things": [
+        { "thing": "hole in the wall", "y": 1482 },
+        { "thing": "heroine in a jar in the wall" },
+        {
+          "thing": "lantern",
+          "y": 1430,
+          "shine": 1,
+          "halo": 0.45,
+          "lamp": { "color": "#ffb463", "reach": 430, "strength": 0.9, "flicker": 0.1 }
+        },
+        { "thing": "water in the shaft", "y": 1240, "shine": 0.15 }
+      ],
+      "air": ["dust", "drops"]
+    },
+    "bottom": {
+      "picture": "well",
+      "light": "bottom of the well", "music": "well", "sound": "drops", "steps": "step-mud",
+      "echo": "well",
+      "up": 0,
+      "upAtFirst": 260,
+      "things": [
+        { "thing": "great stone" },
+        {
+          "thing": "lantern",
+          "y": 190,
+          "shine": 1,
+          "halo": 0.45,
+          "lamp": { "color": "#ffb463", "reach": 430, "strength": 0.9, "flicker": 0.1 }
+        }
+      ],
+      "air": ["dust", "drops"]
+    },
+    "bottom after the stone": {
+      "picture": "well",
+      "light": "bottom of the well", "music": "well", "sound": "drops", "steps": "step-mud",
+      "echo": "well",
+      "up": 0,
+      "upAtFirst": 260,
+      "things": [
+        { "thing": "great stone", "x": 104, "y": 92 },
+        {
+          "thing": "lantern",
+          "y": 190,
+          "shine": 1,
+          "halo": 0.45,
+          "lamp": { "color": "#ffb463", "reach": 430, "strength": 0.9, "flicker": 0.1 }
+        }
+      ],
+      "air": ["dust", "drops"],
+      "arrival": {
+        "shake": 4,
+        "secondsOfShake": 0.9,
+        "burst": {
+          "color": "#8d8478",
+          "otherColor": "#5f574f",
+          "endColor": "#5f574f00",
+          "count": 70,
+          "size": 3,
+          "endSize": 1,
+          "seconds": 1.4,
+          "spread": 4,
+          "speed": 50,
+          "upwardSpeed": 60,
+          "gravity": 120,
+          "fade": "late"
+        },
+        "from": { "left": -40, "bottom": 96, "width": 280, "height": 10 }
+      }
+    },
+    "bottom with a gap": {
+      "picture": "well",
+      "light": "bottom of the well", "music": "well", "sound": "drops", "steps": "step-mud",
+      "echo": "well",
+      "up": 0,
+      "upAtFirst": 260,
+      "things": [
+        { "thing": "great stone" },
+        { "thing": "gap beside the stone", "x": -274 },
+        {
+          "thing": "lantern",
+          "y": 190,
+          "shine": 1,
+          "halo": 0.45,
+          "lamp": { "color": "#ffb463", "reach": 430, "strength": 0.9, "flicker": 0.1 }
+        }
+      ],
+      "air": ["dust", "drops"]
+    },
+    "bottom with a little water": {
+      "picture": "well",
+      "light": "bottom of the well", "music": "well", "sound": "drops", "steps": "step-mud",
+      "echo": "well",
+      "up": 0,
+      "upAtFirst": 260,
+      "things": [
+        { "thing": "great stone" },
+        { "thing": "gap beside the stone", "x": -274 },
+        { "thing": "water in the shaft", "y": -75, "shine": 0.2 },
+        {
+          "thing": "lantern",
+          "y": 190,
+          "shine": 1,
+          "halo": 0.45,
+          "lamp": { "color": "#ffb463", "reach": 430, "strength": 0.9, "flicker": 0.1 }
+        }
+      ],
+      "air": ["dust", "drops"]
+    },
+    "room": {
+      "picture": "room",
+      "light": "evening inside", "music": "village", "sound": "fire", "steps": "step-stone",
+      "things": [
+        { "thing": "moon in the window", "shine": 1, "halo": 0.3 },
+        {
+          "thing": "fire",
+          "shine": 1,
+          "halo": 0.4,
+          "lamp": { "color": "#ff9a4a", "reach": 430, "strength": 0.75, "flicker": 0.2 }
+        },
+        {
+          "thing": "candle flame",
+          "shine": 1,
+          "halo": 0.4,
+          "lamp": { "color": "#ffc878", "reach": 200, "strength": 0.3, "flicker": 0.12 }
+        }
+      ],
+      "air": ["sparks"]
+    },
+    "room at night": {
+      "picture": "room",
+      "light": "night inside", "music": "village", "sound": "rain", "steps": "step-stone",
+      "things": [
+        {
+          "thing": "fire",
+          "shine": 1,
+          "halo": 0.4,
+          "lamp": { "color": "#ff9a4a", "reach": 430, "strength": 0.75, "flicker": 0.2 }
+        },
+        {
+          "thing": "candle flame",
+          "shine": 1,
+          "halo": 0.4,
+          "lamp": { "color": "#ffc878", "reach": 200, "strength": 0.3, "flicker": 0.12 }
+        }
+      ],
+      "air": ["rain", "sparks"]
+    },
+    "room at night with honey": {
+      "picture": "room",
+      "light": "night inside", "music": "village", "sound": "rain", "steps": "step-stone",
+      "things": [
+        {
+          "thing": "fire",
+          "shine": 1,
+          "halo": 0.4,
+          "lamp": { "color": "#ff9a4a", "reach": 430, "strength": 0.75, "flicker": 0.2 }
+        },
+        {
+          "thing": "candle flame",
+          "shine": 1,
+          "halo": 0.4,
+          "lamp": { "color": "#ffc878", "reach": 200, "strength": 0.3, "flicker": 0.12 }
+        },
+        { "thing": "honey on the sill", "shine": 0.35 }
+      ],
+      "air": ["rain", "sparks"]
+    },
+    "room in the snow": {
+      "picture": "room",
+      "light": "snow inside", "music": "village", "sound": "fire", "steps": "step-stone",
+      "things": [
+        { "thing": "snow on the hills", "shine": 0.2 },
+        { "thing": "snow on the sill" },
+        {
+          "thing": "fire",
+          "shine": 1,
+          "halo": 0.4,
+          "lamp": { "color": "#ff9a4a", "reach": 430, "strength": 0.75, "flicker": 0.2 }
+        },
+        {
+          "thing": "candle flame",
+          "shine": 1,
+          "halo": 0.4,
+          "lamp": { "color": "#ffc878", "reach": 200, "strength": 0.3, "flicker": 0.12 }
+        }
+      ],
+      "air": ["snow", "sparks"]
+    },
+    "den": {
+      "picture": "den",
+      "light": "candle in the den", "music": "badger", "steps": "step-mud",
+      "echo": "den",
+      "things": [
+        {
+          "thing": "den candle flame",
+          "shine": 1,
+          "halo": 0.45,
+          "lamp": { "color": "#ffb868", "reach": 420, "strength": 0.75, "flicker": 0.12 }
+        },
+        {
+          "thing": "mushrooms",
+          "shine": 0.55,
+          "halo": 0.12,
+          "lamp": { "color": "#7fd0c0", "reach": 150, "strength": 0.3 }
+        }
+      ],
+      "air": ["dust"],
+      "instead": [{ "needs": ["badger-heard-its-mother"], "place": "den with two halves" }]
+    },
+    "den with two halves": {
+      "picture": "den",
+      "light": "candle in the den", "music": "badger", "steps": "step-mud",
+      "echo": "den",
+      "things": [
+        {
+          "thing": "den candle flame",
+          "shine": 1,
+          "halo": 0.45,
+          "lamp": { "color": "#ffb868", "reach": 420, "strength": 0.75, "flicker": 0.12 }
+        },
+        {
+          "thing": "mushrooms",
+          "shine": 0.55,
+          "halo": 0.12,
+          "lamp": { "color": "#7fd0c0", "reach": 150, "strength": 0.3 }
+        },
+        { "thing": "two halves on the shelf" }
+      ],
+      "air": ["dust"]
+    },
+    "den in the snow": {
+      "picture": "den",
+      "light": "snow in the den", "music": "badger", "sound": "wind", "steps": "step-mud",
+      "echo": "den",
+      "things": [
+        { "thing": "snow behind the door", "shine": 0.2 },
+        { "thing": "snow at the door" },
+        {
+          "thing": "den candle flame",
+          "shine": 1,
+          "halo": 0.45,
+          "lamp": { "color": "#ffb868", "reach": 420, "strength": 0.75, "flicker": 0.12 }
+        },
+        {
+          "thing": "mushrooms",
+          "shine": 0.55,
+          "halo": 0.12,
+          "lamp": { "color": "#7fd0c0", "reach": 150, "strength": 0.3 }
+        }
+      ],
+      "air": ["snow", "dust"]
+    },
+    "empty den in the snow": {
+      "picture": "den",
+      "light": "empty den", "music": "badger", "sound": "wind", "steps": "step-mud",
+      "echo": "den",
+      "things": [
+        { "thing": "snow behind the door", "shine": 0.2 },
+        { "thing": "snow at the door" },
+        {
+          "thing": "mushrooms",
+          "shine": 0.55,
+          "halo": 0.12,
+          "lamp": { "color": "#7fd0c0", "reach": 150, "strength": 0.3 }
+        },
+        { "thing": "full jar on the shelf", "shine": 0.15 }
+      ],
+      "air": ["snow", "dust"]
+    }
+  }
+}

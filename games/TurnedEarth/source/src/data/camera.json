@@ -1,0 +1,15 @@
+{
+  "$schema": "../schemas/camera.schema.json",
+  "formatVersion": 2,
+  "secondsToShowSide": 1,
+  "view": {
+    "viewHeight": 11.25,
+    "minimumViewWidth": 16,
+    "tilesPerSecond": 14,
+    "secondsToFullSpeed": 0.12,
+    "tilesPerSecondToTile": 30,
+    "mouseEdge": 0.02,
+    "spaceAroundTile": 2,
+    "spaceAroundMap": { "left": 1, "right": 1, "top": 1.5, "bottom": 2 }
+  }
+}

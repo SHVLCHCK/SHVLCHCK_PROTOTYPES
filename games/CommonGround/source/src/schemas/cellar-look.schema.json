@@ -1,0 +1,458 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "cellar-look",
+  "description": "How the cellar looks and sounds.",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "description": "The path from this file to its schema. The check command and code editors use it.",
+      "type": "string"
+    },
+    "formatVersion": {
+      "description": "The version of this file format. It changes only when older files stop working.",
+      "const": 1
+    },
+    "camera": {
+      "description": "The camera, which follows the player.",
+      "type": "object",
+      "properties": {
+        "degreesDown": {
+          "description": "How steeply the camera looks down, in degrees. 90 looks straight down.",
+          "type": "number",
+          "minimum": 1,
+          "maximum": 90
+        },
+        "degreesAround": {
+          "description": "How far the camera is turned around, in degrees. With 0 it looks at the far end. With 45 it stands to the right and looks diagonally across the world.",
+          "type": "number",
+          "minimum": -180,
+          "maximum": 180
+        },
+        "distance": {
+          "description": "How far away the camera is.",
+          "type": "number",
+          "minimum": 0.1,
+          "maximum": 1000
+        },
+        "degreesOfView": {
+          "description": "The angle between the bottom and the top of the picture, in degrees. More shows more, and makes depth look stronger.",
+          "type": "number",
+          "minimum": 1,
+          "maximum": 170
+        },
+        "secondsBehind": {
+          "description": "How slowly the camera follows. In this many seconds it makes up about two thirds of the way. 0 stays exactly on the target.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 60
+        },
+        "secondsBehindInHeight": {
+          "description": "The same for the way up and down. More keeps the picture calm when the target bounces.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 60
+        }
+      },
+      "required": [
+        "degreesDown",
+        "degreesAround",
+        "distance",
+        "degreesOfView",
+        "secondsBehind",
+        "secondsBehindInHeight"
+      ],
+      "additionalProperties": false
+    },
+    "background": {
+      "description": "The color where nothing is.",
+      "type": "string",
+      "pattern": "^#([0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+      "patternErrorMessage": "a color such as \"#2b2b2b\", or \"#2b2b2b80\" for one that is half see-through",
+      "format": "color-hex"
+    },
+    "lightColor": {
+      "description": "The color of the weak light that is everywhere.",
+      "type": "string",
+      "pattern": "^#([0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+      "patternErrorMessage": "a color such as \"#2b2b2b\", or \"#2b2b2b80\" for one that is half see-through",
+      "format": "color-hex"
+    },
+    "lightStrength": {
+      "description": "How strong that light is.",
+      "type": "number",
+      "minimum": 0,
+      "maximum": 4
+    },
+    "lampColor": {
+      "description": "The color of the lamp that the player carries. How far it reaches is the number 'light' in the rules.",
+      "type": "string",
+      "pattern": "^#([0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+      "patternErrorMessage": "a color such as \"#2b2b2b\", or \"#2b2b2b80\" for one that is half see-through",
+      "format": "color-hex"
+    },
+    "lampStrength": {
+      "description": "How strong that lamp is.",
+      "type": "number",
+      "minimum": 0,
+      "maximum": 10
+    },
+    "room": {
+      "description": "The walls and the ground.",
+      "type": "object",
+      "properties": {
+        "wallHeight": {
+          "description": "How high walls are, in tiles.",
+          "type": "number",
+          "minimum": 0.05,
+          "maximum": 20
+        },
+        "frontWallHeight": {
+          "description": "How high the walls are that stand between the viewer and the room, in tiles. They are the solid tiles at the lower end of each column of the map, as long as something open is behind them.",
+          "type": "number",
+          "minimum": 0.05,
+          "maximum": 20
+        },
+        "pictures": {
+          "description": "The pictures of the ground, the sides of walls and their upper side. They repeat.",
+          "type": "object",
+          "properties": {
+            "ground": {
+              "description": "The ground.",
+              "type": "string",
+              "x-dataFile": ".png"
+            },
+            "sides": {
+              "description": "The sides of walls.",
+              "type": "string",
+              "x-dataFile": ".png"
+            },
+            "top": {
+              "description": "The upper side of walls.",
+              "type": "string",
+              "x-dataFile": ".png"
+            }
+          },
+          "required": [
+            "ground",
+            "sides",
+            "top"
+          ],
+          "additionalProperties": false
+        },
+        "tilesPerPicture": {
+          "description": "How many tiles wide and high one picture is.",
+          "type": "number",
+          "minimum": 0.1,
+          "maximum": 100
+        },
+        "corners": {
+          "description": "The soft darkness where the ground meets a wall.",
+          "type": "object",
+          "properties": {
+            "darkness": {
+              "description": "How dark it is where the ground meets a wall, from 0 for not at all to 1 for black.",
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "reach": {
+              "description": "How far the darkness reaches over the ground and up the wall, in tiles.",
+              "type": "number",
+              "minimum": 0.01,
+              "maximum": 1
+            },
+            "darknessOutside": {
+              "description": "How dark the foot of a wall is on the outside of the room, from 0 for not at all to 1 for black.",
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            }
+          },
+          "required": [
+            "darkness",
+            "reach",
+            "darknessOutside"
+          ],
+          "additionalProperties": false
+        },
+        "edges": {
+          "description": "The lighter edge around the upper side of walls, which makes their shape easy to see.",
+          "type": "object",
+          "properties": {
+            "width": {
+              "description": "How wide they are, in tiles.",
+              "type": "number",
+              "minimum": 0,
+              "maximum": 0.5
+            },
+            "darknessInside": {
+              "description": "How much darker the rest of the upper side is, from 0 for not at all to 1 for black.",
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            }
+          },
+          "required": [
+            "width",
+            "darknessInside"
+          ],
+          "additionalProperties": false
+        },
+        "kinds": {
+          "description": "What is different at tiles with a mark in the map. The name is that of the mark, such as pillar. Other marks change nothing.",
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "height": {
+                "description": "How high the tile is, in tiles, such as a pillar.",
+                "type": "number",
+                "minimum": 0.05,
+                "maximum": 20
+              },
+              "hole": {
+                "description": "A hole in the ground instead.",
+                "type": "object",
+                "properties": {
+                  "depth": {
+                    "description": "How deep it is, in tiles. It gets darker with the depth, and its bottom is black.",
+                    "type": "number",
+                    "minimum": 0.05,
+                    "maximum": 20
+                  },
+                  "roundRim": {
+                    "description": "The rim of a round hole. The tiles that touch each other must then be a rectangle, and the hole fills it. Without a rim, a hole has the corners of its tiles.",
+                    "type": "object",
+                    "properties": {
+                      "width": {
+                        "description": "How wide it is, in tiles.",
+                        "type": "number",
+                        "minimum": 0.01,
+                        "maximum": 0.45
+                      },
+                      "height": {
+                        "description": "How high its middle is, in tiles.",
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 1
+                      },
+                      "picture": {
+                        "description": "Its picture.",
+                        "type": "string",
+                        "x-dataFile": ".png"
+                      }
+                    },
+                    "required": [
+                      "width",
+                      "height",
+                      "picture"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "required": [
+                  "depth"
+                ],
+                "additionalProperties": false
+              },
+              "patch": {
+                "description": "Other ground on the same level, such as soft earth.",
+                "type": "object",
+                "properties": {
+                  "picture": {
+                    "description": "Its picture.",
+                    "type": "string",
+                    "x-dataFile": ".png"
+                  },
+                  "unevenness": {
+                    "description": "How uneven its edge is, from 0 for smooth.",
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 0.45
+                  },
+                  "rimWidth": {
+                    "description": "How wide its rim is, in tiles.",
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 0.4
+                  },
+                  "rimDarkness": {
+                    "description": "How dark its rim is, from 0 for not at all to 1 for black.",
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  }
+                },
+                "required": [
+                  "picture",
+                  "unevenness",
+                  "rimWidth",
+                  "rimDarkness"
+                ],
+                "additionalProperties": false
+              },
+              "top": {
+                "description": "The ground, or the upper side of something high.",
+                "type": "string",
+                "x-dataFile": ".png"
+              },
+              "sides": {
+                "description": "The sides.",
+                "type": "string",
+                "x-dataFile": ".png"
+              }
+            },
+            "required": [],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "wallHeight",
+        "frontWallHeight",
+        "pictures",
+        "tilesPerPicture",
+        "corners",
+        "edges",
+        "kinds"
+      ],
+      "additionalProperties": false
+    },
+    "models": {
+      "description": "The file with the models. It needs 'chest' and 'way'.",
+      "type": "string",
+      "x-dataFile": ".json"
+    },
+    "alongWalls": {
+      "description": "The models that stand and hang along the walls.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "model": {
+            "description": "The name of its model.",
+            "type": "string"
+          },
+          "at": {
+            "description": "Where it is.",
+            "enum": [
+              "backWall",
+              "wallTop",
+              "pillar"
+            ]
+          },
+          "tilesWide": {
+            "description": "How many tiles of a wall it needs beside each other. Leave it out for one.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 8
+          },
+          "share": {
+            "description": "How likely it is at a place where it fits, compared to the others there. The rest of the way to 1 stays empty.",
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          }
+        },
+        "required": [
+          "model",
+          "at",
+          "share"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "person": {
+      "description": "The player. The command 'figures' makes the file from its blocks.",
+      "type": "string",
+      "x-dataFile": ".json"
+    },
+    "movements": {
+      "description": "The movements of the player. They need 'stand', 'walk' and 'pick-up'.",
+      "type": "string",
+      "x-dataFile": ".json"
+    },
+    "personTilesHigh": {
+      "description": "How high the player is, in tiles.",
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 10
+    },
+    "thingTilesHigh": {
+      "description": "How high things on the ground are, in tiles.",
+      "type": "number",
+      "minimum": 0.05,
+      "maximum": 5
+    },
+    "taken": {
+      "description": "The effect where something is picked up.",
+      "type": "string",
+      "x-dataFile": ".json"
+    },
+    "sounds": {
+      "description": "The sounds: 'step', 'taken', 'moved', 'refused', 'enter' and 'won'. Leave one out for silence.",
+      "type": "object",
+      "additionalProperties": {
+        "type": "string",
+        "x-dataFile": ".wav"
+      }
+    },
+    "texts": {
+      "description": "The texts.",
+      "type": "object",
+      "properties": {
+        "help": {
+          "description": "What to do. The name of a control in braces becomes its key.",
+          "type": "string"
+        },
+        "noRoom": {
+          "description": "When something on the ground does not fit into the bag.",
+          "type": "string"
+        },
+        "chest": {
+          "description": "Beside the chest.",
+          "type": "string"
+        },
+        "won": {
+          "description": "When everything is in the chest.",
+          "type": "string"
+        },
+        "numbers": {
+          "description": "What the page with the bag says about a thing that changes each of the numbers.",
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "help",
+        "noRoom",
+        "chest",
+        "won",
+        "numbers"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "formatVersion",
+    "camera",
+    "background",
+    "lightColor",
+    "lightStrength",
+    "lampColor",
+    "lampStrength",
+    "room",
+    "models",
+    "alongWalls",
+    "person",
+    "movements",
+    "personTilesHigh",
+    "thingTilesHigh",
+    "taken",
+    "sounds",
+    "texts"
+  ],
+  "additionalProperties": false
+}

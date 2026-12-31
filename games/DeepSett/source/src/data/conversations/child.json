@@ -1,0 +1,46 @@
+{
+  "$schema": "../../../../../../schemas/conversation.schema.json",
+  "formatVersion": 1,
+  "beginnings": [
+    { "needs": ["badger-driven-off"], "goTo": "after" },
+    { "needs": ["met-the-child"], "goTo": "again" },
+    { "goTo": "hello" }
+  ],
+  "parts": {
+    "hello": {
+      "sets": ["met-the-child"],
+      "lines": [
+        { "who": "Child", "says": "Is that a real shovel? I buried a honey cake in the garden. You can have it." },
+        { "who": "Child", "says": "Stand on the soft orange ground and press E." }
+      ],
+      "choices": [
+        { "text": "Thank you!", "goTo": "thanks" },
+        { "text": "Why bury a cake?", "goTo": "why" }
+      ]
+    },
+    "thanks": {
+      "lines": [
+        { "who": "Child", "says": "Save me a crumb!" }
+      ],
+      "goTo": "end"
+    },
+    "why": {
+      "lines": [
+        { "who": "Child", "says": "So the badger can't have it. Clever, isn't it?" }
+      ],
+      "goTo": "end"
+    },
+    "again": {
+      "lines": [
+        { "who": "Child", "says": "Soft ground hides things. Dig wherever you see it." }
+      ],
+      "goTo": "end"
+    },
+    "after": {
+      "lines": [
+        { "who": "Child", "says": "I put my ear to the ground. No scratching! Only worms." }
+      ],
+      "goTo": "end"
+    }
+  }
+}

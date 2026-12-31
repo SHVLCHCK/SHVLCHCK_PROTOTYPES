@@ -1,0 +1,45 @@
+{
+  "$schema": "../schemas/pieces.schema.json",
+  "formatVersion": 2,
+  "heartsForPushAgainst": 1,
+  "heartsForDaze": 1,
+  "turnsDazed": 1,
+  "turnsHeld": 1,
+  "pieces": {
+    "heroine": {
+      "name": "Heroine", "size": 1, "hearts": 5, "steps": 4, "sight": 5,
+      "strike": { "name": "shovel", "way": "beside", "hearts": 1, "pushes": false },
+      "special": { "kind": "dig", "name": "Dig" }
+    },
+    "smith": {
+      "name": "Smith", "size": 1, "hearts": 6, "steps": 3, "sight": 5,
+      "strike": { "name": "hammer", "way": "beside", "hearts": 2, "pushes": true }
+    },
+    "beekeeper": {
+      "name": "Beekeeper", "size": 1, "hearts": 4, "steps": 4, "sight": 5,
+      "strike": { "name": "bees", "way": "throw", "reach": 3, "hearts": 1, "stepsTaken": 2, "pushes": false }
+    },
+    "baker": {
+      "name": "Baker", "size": 1, "hearts": 5, "steps": 4, "sight": 5,
+      "strike": { "name": "rolling pin", "way": "beside", "hearts": 1, "pushes": false },
+      "special": { "kind": "feed", "name": "Honey cake", "hearts": 2, "uses": 3 }
+    },
+    "grandmother": {
+      "name": "Grandmother", "size": 1, "hearts": 3, "steps": 3, "sight": 7,
+      "strike": { "name": "walking stick", "way": "beside", "hearts": 1, "pushes": false },
+      "special": { "kind": "whistle", "name": "Whistle", "rounds": 2 }
+    },
+    "rat": {
+      "name": "Rat", "size": 1, "hearts": 2, "steps": 5, "sight": 5,
+      "strike": { "name": "bite", "way": "beside", "hearts": 1, "moreHeartsTogether": 1, "pushes": false }
+    },
+    "boar": {
+      "name": "Boar", "size": 1, "hearts": 4, "steps": 3, "sight": 5,
+      "strike": { "name": "tusks", "way": "charge", "reach": 5, "hearts": 2, "pushes": true }
+    },
+    "toad": {
+      "name": "Toad", "size": 1, "hearts": 3, "steps": 3, "sight": 5,
+      "strike": { "name": "spit", "way": "throw", "reach": 3, "hearts": 1, "pushes": false }
+    }
+  }
+}

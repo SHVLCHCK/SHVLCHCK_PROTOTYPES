@@ -1,0 +1,50 @@
+{
+  "$schema": "../../schemas/battle.schema.json",
+  "formatVersion": 2,
+  "title": "The mill",
+  "hidesAreas": true,
+  "goal": { "kind": "keepTheGrain", "lastRound": 10, "protects": "heroine", "sacks": 8, "text": "Fill the {holes} open holes with earth, or keep the grain ({sacks} sacks left) until the end." },
+  "legend": {
+    "1": { "ground": "rough", "hole": "north" },
+    "2": { "ground": "rough", "hole": "east" },
+    "3": { "ground": "rough", "hole": "south" },
+    ".": { "ground": "grass" },
+    "=": { "ground": "road" },
+    ",": { "ground": "field" },
+    ":": { "ground": "rough" },
+    "_": { "ground": "floor" },
+    "#": { "ground": "wall" },
+    "T": { "ground": "tree" },
+    "g": { "ground": "grain" },
+    "H": { "ground": "road", "piece": "heroine", "side": "villagers" },
+    "S": { "ground": "road", "piece": "smith", "side": "villagers" },
+    "K": { "ground": "grass", "piece": "beekeeper", "side": "villagers" },
+    "B": { "ground": "floor", "piece": "baker", "side": "villagers" }
+  },
+  "rows": [
+    "TTTTTTTTTTTTTTTTTTTT",
+    "T........T.........T",
+    "T..:1:......T...::.T",
+    "T..::.........,,:2:T",
+    "T.....####_###,,,,.T",
+    "T..T..#g_____#.....T",
+    "T.....#g___B_#.....T",
+    "======_______H.S====",
+    "T.....#g_____#.K...T",
+    "T.....####_###..T..T",
+    "T..,,,.............T",
+    "T..,,,..T....::....T",
+    "T.........:3:..T...T",
+    "TTTTTTTTTTTTTTTTTTTT"
+  ],
+  "arrivals": [
+    { "hole": "north", "round": 2, "piece": "rat", "side": "raiders" },
+    { "hole": "south", "round": 2, "piece": "rat", "side": "raiders" },
+    { "hole": "east", "round": 3, "piece": "toad", "side": "raiders", "levels": ["normal", "hard"] },
+    { "hole": "north", "round": 4, "piece": "rat", "side": "raiders" },
+    { "hole": "south", "round": 4, "piece": "boar", "side": "raiders", "levels": ["normal", "hard"] },
+    { "hole": "east", "round": 5, "piece": "toad", "side": "raiders", "levels": ["normal", "hard"] },
+    { "hole": "south", "round": 5, "piece": "rat", "side": "raiders", "levels": ["hard"] },
+    { "hole": "east", "round": 6, "piece": "boar", "side": "raiders" }
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "$schema": "../schemas/moods.schema.json",
+  "formatVersion": 1,
+  "enemyNear": { "tilesToEachSide": 8, "tilesUpAndDown": 4 },
+  "nearlyBeatenHitsLeft": 1
+}

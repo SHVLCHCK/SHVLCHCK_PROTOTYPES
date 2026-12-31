@@ -1,0 +1,592 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "lane-look",
+  "description": "How the lane looks and sounds.",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "description": "The path from this file to its schema. The check command and code editors use it.",
+      "type": "string"
+    },
+    "formatVersion": {
+      "description": "The version of this file format. It changes only when older files stop working.",
+      "const": 1
+    },
+    "viewTilesWide": {
+      "description": "How many tiles the picture is wide at least.",
+      "type": "number",
+      "minimum": 5,
+      "maximum": 200
+    },
+    "viewTilesHigh": {
+      "description": "How many tiles the picture is high.",
+      "type": "number",
+      "minimum": 5,
+      "maximum": 200
+    },
+    "camera": {
+      "description": "How the view follows the heroine.",
+      "type": "object",
+      "properties": {
+        "waitingArea": {
+          "description": "The area around the character in which it can move while the view waits.",
+          "type": "object",
+          "properties": {
+            "width": {
+              "description": "How wide it is. A small step back and forth inside it does not move the view.",
+              "type": "number",
+              "minimum": 0,
+              "maximum": 20
+            },
+            "up": {
+              "description": "How far the feet can go up in the air before the view follows. A little more than the highest jump keeps the view calm. On higher ground it follows anyway.",
+              "type": "number",
+              "minimum": 0,
+              "maximum": 20
+            },
+            "down": {
+              "description": "How far the feet can fall below the last ground before the view follows.",
+              "type": "number",
+              "minimum": 0,
+              "maximum": 20
+            }
+          },
+          "required": [
+            "width",
+            "up",
+            "down"
+          ],
+          "additionalProperties": false
+        },
+        "lookAhead": {
+          "description": "How far the view goes ahead of a character that moves to one side.",
+          "type": "object",
+          "properties": {
+            "distance": {
+              "description": "How far it goes to the side that the character moves to. 0 keeps the character in the middle.",
+              "type": "number",
+              "minimum": 0,
+              "maximum": 20
+            },
+            "secondsBehind": {
+              "description": "How slowly the view goes ahead, in seconds. After about three times as long it is there.",
+              "type": "number",
+              "minimum": 0,
+              "maximum": 5
+            }
+          },
+          "required": [
+            "distance",
+            "secondsBehind"
+          ],
+          "additionalProperties": false
+        },
+        "heightAboveFeet": {
+          "description": "How far the middle of the picture is above the character's feet.",
+          "type": "number",
+          "minimum": -20,
+          "maximum": 20
+        },
+        "secondsBehind": {
+          "description": "How far the view stays behind a character that runs, in seconds. More is softer. With 0 it is never behind.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 5
+        },
+        "secondsBehindInHeight": {
+          "description": "The same for going up and down, such as after a jump onto a higher place.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 5
+        },
+        "edgeSpace": {
+          "description": "The least distance between the character's feet and the edges of the picture. In a long fall the view keeps up because of it. Only the edges of the level can bring the character nearer.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 20
+        }
+      },
+      "required": [
+        "waitingArea",
+        "lookAhead",
+        "heightAboveFeet",
+        "secondsBehind",
+        "secondsBehindInHeight",
+        "edgeSpace"
+      ],
+      "additionalProperties": false
+    },
+    "heroine": {
+      "description": "The heroine.",
+      "type": "object",
+      "properties": {
+        "animations": {
+          "description": "The files with its animations.",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "shadowTilesWide": {
+          "description": "How wide its shadow is, in tiles.",
+          "type": "number",
+          "minimum": 0.1,
+          "maximum": 20
+        },
+        "shadowTilesDown": {
+          "description": "How far the middle of the shadow is below the middle of its feet, in tiles.",
+          "type": "number",
+          "minimum": -5,
+          "maximum": 5
+        },
+        "moves": {
+          "description": "For somebody with movements of its own, such as a boss: for each of its moves, by name, the movement for each part of the move. When there are more parts than movements, the last one stays. Leave it out for those who only warn, attack, rest and are dazed.",
+          "type": "object",
+          "additionalProperties": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "withoutShadow": {
+          "description": "The movements without a shadow, such as those below the ground. Leave it out when all have one.",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "animations",
+        "shadowTilesWide",
+        "shadowTilesDown"
+      ],
+      "additionalProperties": false
+    },
+    "people": {
+      "description": "How the people look, by their marks of the map.",
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "animations": {
+            "description": "The files with its animations.",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "shadowTilesWide": {
+            "description": "How wide its shadow is, in tiles.",
+            "type": "number",
+            "minimum": 0.1,
+            "maximum": 20
+          },
+          "shadowTilesDown": {
+            "description": "How far the middle of the shadow is below the middle of its feet, in tiles.",
+            "type": "number",
+            "minimum": -5,
+            "maximum": 5
+          },
+          "moves": {
+            "description": "For somebody with movements of its own, such as a boss: for each of its moves, by name, the movement for each part of the move. When there are more parts than movements, the last one stays. Leave it out for those who only warn, attack, rest and are dazed.",
+            "type": "object",
+            "additionalProperties": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "withoutShadow": {
+            "description": "The movements without a shadow, such as those below the ground. Leave it out when all have one.",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "animations",
+          "shadowTilesWide",
+          "shadowTilesDown"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "box": {
+      "description": "The box in which they speak.",
+      "type": "object",
+      "properties": {
+        "font": {
+          "description": "The font.",
+          "type": "string",
+          "x-dataFile": ".json"
+        },
+        "designWidth": {
+          "description": "The width of the picture that all places and sizes here are for. On other screens the box grows or shrinks.",
+          "type": "number",
+          "minimum": 100,
+          "maximum": 10000
+        },
+        "designHeight": {
+          "description": "The height of that picture.",
+          "type": "number",
+          "minimum": 100,
+          "maximum": 10000
+        },
+        "width": {
+          "description": "The width of the box. It is in the middle of the picture.",
+          "type": "number",
+          "minimum": 50,
+          "maximum": 10000
+        },
+        "spaceBelow": {
+          "description": "The space below the box.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10000
+        },
+        "margin": {
+          "description": "The space between the edges of the box and its words.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1000
+        },
+        "visibleLines": {
+          "description": "How many lines of text are visible at once. A longer text scrolls.",
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 20
+        },
+        "panel": {
+          "description": "The color of the box, and of the one with the choices.",
+          "type": "string",
+          "pattern": "^#([0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+          "patternErrorMessage": "a color such as \"#2b2b2b\", or \"#2b2b2b80\" for one that is half see-through",
+          "format": "color-hex"
+        },
+        "name": {
+          "description": "The name of who speaks, above the text.",
+          "type": "object",
+          "properties": {
+            "lineHeight": {
+              "description": "The distance from one line to the next. The letters are a bit smaller.",
+              "type": "number",
+              "minimum": 0.1,
+              "maximum": 1000
+            },
+            "color": {
+              "description": "The color.",
+              "type": "string",
+              "pattern": "^#([0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+              "patternErrorMessage": "a color such as \"#2b2b2b\", or \"#2b2b2b80\" for one that is half see-through",
+              "format": "color-hex"
+            }
+          },
+          "required": [
+            "lineHeight",
+            "color"
+          ],
+          "additionalProperties": false
+        },
+        "text": {
+          "description": "The words.",
+          "type": "object",
+          "properties": {
+            "lineHeight": {
+              "description": "The distance from one line to the next. The letters are a bit smaller.",
+              "type": "number",
+              "minimum": 0.1,
+              "maximum": 1000
+            },
+            "color": {
+              "description": "The color.",
+              "type": "string",
+              "pattern": "^#([0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+              "patternErrorMessage": "a color such as \"#2b2b2b\", or \"#2b2b2b80\" for one that is half see-through",
+              "format": "color-hex"
+            }
+          },
+          "required": [
+            "lineHeight",
+            "color"
+          ],
+          "additionalProperties": false
+        },
+        "choices": {
+          "description": "The choices, in a box of their own above the right end of the text.",
+          "type": "object",
+          "properties": {
+            "width": {
+              "description": "The width of the box with the choices.",
+              "type": "number",
+              "minimum": 50,
+              "maximum": 10000
+            },
+            "spaceBelow": {
+              "description": "The space between this box and the one with the text.",
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1000
+            },
+            "rowHeight": {
+              "description": "The distance from one choice to the next.",
+              "type": "number",
+              "minimum": 1,
+              "maximum": 1000
+            },
+            "text": {
+              "description": "The words of a choice.",
+              "type": "object",
+              "properties": {
+                "lineHeight": {
+                  "description": "The distance from one line to the next. The letters are a bit smaller.",
+                  "type": "number",
+                  "minimum": 0.1,
+                  "maximum": 1000
+                },
+                "color": {
+                  "description": "The color.",
+                  "type": "string",
+                  "pattern": "^#([0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+                  "patternErrorMessage": "a color such as \"#2b2b2b\", or \"#2b2b2b80\" for one that is half see-through",
+                  "format": "color-hex"
+                }
+              },
+              "required": [
+                "lineHeight",
+                "color"
+              ],
+              "additionalProperties": false
+            },
+            "selectedColor": {
+              "description": "The color of the words of the selected choice.",
+              "type": "string",
+              "pattern": "^#([0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+              "patternErrorMessage": "a color such as \"#2b2b2b\", or \"#2b2b2b80\" for one that is half see-through",
+              "format": "color-hex"
+            },
+            "selectedRowColor": {
+              "description": "The color behind the selected choice.",
+              "type": "string",
+              "pattern": "^#([0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+              "patternErrorMessage": "a color such as \"#2b2b2b\", or \"#2b2b2b80\" for one that is half see-through",
+              "format": "color-hex"
+            }
+          },
+          "required": [
+            "width",
+            "spaceBelow",
+            "rowHeight",
+            "text",
+            "selectedColor",
+            "selectedRowColor"
+          ],
+          "additionalProperties": false
+        },
+        "goOnSign": {
+          "description": "The small triangle that shows when the button leads on.",
+          "type": "object",
+          "properties": {
+            "width": {
+              "description": "Its width. It is half as high.",
+              "type": "number",
+              "minimum": 1,
+              "maximum": 1000
+            },
+            "color": {
+              "description": "Its color.",
+              "type": "string",
+              "pattern": "^#([0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+              "patternErrorMessage": "a color such as \"#2b2b2b\", or \"#2b2b2b80\" for one that is half see-through",
+              "format": "color-hex"
+            },
+            "secondsOfBlink": {
+              "description": "How long it shows and then does not show, in seconds each.",
+              "type": "number",
+              "minimum": 0.02,
+              "maximum": 10
+            }
+          },
+          "required": [
+            "width",
+            "color",
+            "secondsOfBlink"
+          ],
+          "additionalProperties": false
+        },
+        "typing": {
+          "description": "How fast the words appear.",
+          "type": "object",
+          "properties": {
+            "lettersPerSecond": {
+              "description": "How many letters appear in one second.",
+              "type": "number",
+              "minimum": 1,
+              "maximum": 10000
+            },
+            "secondsAfterSentence": {
+              "description": "How long it waits after the end of a sentence, in seconds.",
+              "type": "number",
+              "minimum": 0,
+              "maximum": 5
+            },
+            "secondsPerScrolledLine": {
+              "description": "How long a long text takes to scroll by one line, in seconds.",
+              "type": "number",
+              "minimum": 0,
+              "maximum": 5
+            },
+            "secondsBeforeChoosing": {
+              "description": "How long the choices show before one can be chosen, in seconds. So nobody chooses by accident who only wants to read on.",
+              "type": "number",
+              "minimum": 0,
+              "maximum": 5
+            }
+          },
+          "required": [
+            "lettersPerSecond",
+            "secondsAfterSentence",
+            "secondsPerScrolledLine",
+            "secondsBeforeChoosing"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "font",
+        "designWidth",
+        "designHeight",
+        "width",
+        "spaceBelow",
+        "margin",
+        "visibleLines",
+        "panel",
+        "name",
+        "text",
+        "choices",
+        "goOnSign",
+        "typing"
+      ],
+      "additionalProperties": false
+    },
+    "secondsOfMessage": {
+      "description": "How long a message stays, in seconds.",
+      "type": "number",
+      "minimum": 1,
+      "maximum": 60
+    },
+    "sounds": {
+      "description": "The sounds.",
+      "type": "object",
+      "properties": {
+        "talk": {
+          "description": "The sound when somebody begins to speak.",
+          "type": "string",
+          "x-dataFile": ".wav"
+        },
+        "open": {
+          "description": "The sound when a chest or a door opens.",
+          "type": "string",
+          "x-dataFile": ".wav"
+        },
+        "locked": {
+          "description": "The sound when it stays shut.",
+          "type": "string",
+          "x-dataFile": ".wav"
+        },
+        "news": {
+          "description": "The sound when a quest has something new.",
+          "type": "string",
+          "x-dataFile": ".wav"
+        }
+      },
+      "required": [
+        "talk",
+        "open",
+        "locked",
+        "news"
+      ],
+      "additionalProperties": false
+    },
+    "texts": {
+      "description": "The words.",
+      "type": "object",
+      "properties": {
+        "help": {
+          "description": "How to play, at the bottom. {use}, {quests} and {pause} become keys.",
+          "type": "string"
+        },
+        "carries": {
+          "description": "What she carries, where {things} is the list.",
+          "type": "string"
+        },
+        "found": {
+          "description": "After opening a chest, where {things} is what was in it.",
+          "type": "string"
+        },
+        "given": {
+          "description": "When somebody gives something, where {things} is what.",
+          "type": "string"
+        },
+        "taken": {
+          "description": "When something is taken away, where {things} is what.",
+          "type": "string"
+        },
+        "empty": {
+          "description": "At a chest that is open already.",
+          "type": "string"
+        },
+        "locked": {
+          "description": "At something that stays shut and has no sentence of its own in finds.json.",
+          "type": "string"
+        },
+        "new": {
+          "description": "When a quest has a new step, where {says} is its sentence.",
+          "type": "string"
+        },
+        "talkTo": {
+          "description": "Beside somebody, where {use} becomes a key and {name} is who it is.",
+          "type": "string"
+        },
+        "openChest": {
+          "description": "Beside a chest, where {use} becomes a key.",
+          "type": "string"
+        },
+        "openGate": {
+          "description": "Beside a gate, where {use} becomes a key.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "help",
+        "carries",
+        "found",
+        "given",
+        "taken",
+        "empty",
+        "locked",
+        "new",
+        "talkTo",
+        "openChest",
+        "openGate"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "formatVersion",
+    "viewTilesWide",
+    "viewTilesHigh",
+    "camera",
+    "heroine",
+    "people",
+    "box",
+    "secondsOfMessage",
+    "sounds",
+    "texts"
+  ],
+  "additionalProperties": false
+}

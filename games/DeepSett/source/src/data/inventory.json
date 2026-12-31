@@ -1,0 +1,39 @@
+{
+  "$schema": "../schemas/inventory.schema.json",
+  "formatVersion": 1,
+  "font": "fonts/plain.json",
+  "designWidth": 1280,
+  "designHeight": 720,
+  "width": 860,
+  "height": 540,
+  "margin": 24,
+  "shade": "#0a0d14a0",
+  "panel": "#10141ff2",
+  "heading": { "lineHeight": 44, "color": "#ffd257" },
+  "otherHeadingColor": "#6f7891",
+  "words": { "lineHeight": 34, "color": "#ffffff" },
+  "small": { "lineHeight": 30, "color": "#aeb8d4" },
+  "list": {
+    "visibleLines": 5,
+    "rowHeight": 48,
+    "rowMargin": 12,
+    "text": { "lineHeight": 36, "color": "#c9d1e6" },
+    "selectedColor": "#ffffff",
+    "selectedRowColor": "#4a5f99cc",
+    "barWidth": 10,
+    "barColor": "#2a3248",
+    "barThumbColor": "#ffd257"
+  },
+  "texts": {
+    "itemsHeading": "Inventory",
+    "questsHeading": "Quests",
+    "empty": "You carry nothing yet.",
+    "itemsHelp": "Up, down: choose.  E: eat.  Left, right: quests.  I: close.",
+    "questsHelp": "Left, right: inventory.  I: close.",
+    "mainQuest": "Main quest",
+    "sideQuest": "Side quest",
+    "noQuest": "Nothing yet. Talk to people.",
+    "ate": "That was good. You feel better.",
+    "notHungry": "You have all your hits. Keep it for later."
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "$schema": "../../../../schemas/music.schema.json",
+  "formatVersion": 1,
+  "song": "songs/common-ground.song",
+  "volume": 0.8,
+  "menuVolume": 0.6,
+  "pauseVolume": 0.4,
+  "fadeInSeconds": 2,
+  "moods": [
+    { "name": "boss", "state": "boss", "lastsOnSeconds": 2, "shortestSeconds": 5 },
+    { "name": "fight", "state": "combat", "lastsOnSeconds": 5, "shortestSeconds": 5, "beginsAfterSeconds": 0.3 },
+    { "name": "calm", "state": "exploration" }
+  ],
+  "places": {
+    "menus": { "state": "safe" },
+    "corners": {}
+  },
+  "tunes": [
+    { "name": "won", "tune": "victory" },
+    { "name": "lost", "tune": "playerDeath" }
+  ]
+}

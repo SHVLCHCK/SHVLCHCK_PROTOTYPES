@@ -1,0 +1,59 @@
+{
+  "$schema": "../../../../../schemas/car.schema.json",
+  "formatVersion": 1,
+  "chassis": {
+    "mass": 900,
+    "width": 1.7,
+    "height": 0.8,
+    "length": 3.4,
+    "roughness": 0.3,
+    "springiness": 0.6,
+    "highestSpeed": 70,
+    "balls": [
+      { "right": -0.48, "up": 0.08, "back": -1.3, "radius": 0.38 },
+      { "right": 0.48, "up": 0.08, "back": -1.3, "radius": 0.38 },
+      { "right": -0.48, "up": 0.08, "back": -0.43, "radius": 0.38 },
+      { "right": 0.48, "up": 0.08, "back": -0.43, "radius": 0.38 },
+      { "right": -0.48, "up": 0.08, "back": 0.43, "radius": 0.38 },
+      { "right": 0.48, "up": 0.08, "back": 0.43, "radius": 0.38 },
+      { "right": -0.48, "up": 0.08, "back": 1.3, "radius": 0.38 },
+      { "right": 0.48, "up": 0.08, "back": 1.3, "radius": 0.38 },
+      { "right": -0.2, "up": 0.6, "back": 0.25, "radius": 0.4 },
+      { "right": 0.2, "up": 0.6, "back": 0.25, "radius": 0.4 }
+    ],
+    "bars": [
+      { "start": { "right": -0.48, "up": 0.08, "back": -1.3 }, "end": { "right": -0.48, "up": 0.08, "back": 1.3 }, "radius": 0.38 },
+      { "start": { "right": 0.48, "up": 0.08, "back": -1.3 }, "end": { "right": 0.48, "up": 0.08, "back": 1.3 }, "radius": 0.38 },
+      { "start": { "right": -0.48, "up": 0.08, "back": -1.3 }, "end": { "right": 0.48, "up": 0.08, "back": -1.3 }, "radius": 0.38 },
+      { "start": { "right": -0.48, "up": 0.08, "back": 1.3 }, "end": { "right": 0.48, "up": 0.08, "back": 1.3 }, "radius": 0.38 },
+      { "start": { "right": -0.2, "up": 0.6, "back": 0.25 }, "end": { "right": 0.2, "up": 0.6, "back": 0.25 }, "radius": 0.4 }
+    ]
+  },
+  "wheels": { "radius": 0.36, "toSide": 0.78, "toFront": 1.15, "toBack": 1.15, "springTop": 0.1 },
+  "springs": { "length": 0.4, "swingsPerSecond": 1.9, "calming": 0.45 },
+  "tires": {
+    "frontGrip": 1.12,
+    "rearGrip": 1.0,
+    "bestSlip": 0.12,
+    "slidingSlip": 0.5,
+    "slidingGrip": 0.85,
+    "slowSpeed": 3,
+    "lean": 0.6
+  },
+  "engine": {
+    "gears": [
+      { "topSpeed": 14, "pull": 12 },
+      { "topSpeed": 25, "pull": 9.5 },
+      { "topSpeed": 36, "pull": 7.5 },
+      { "topSpeed": 47, "pull": 6 }
+    ],
+    "reverse": { "topSpeed": 10, "pull": 6 },
+    "shiftUpAt": 0.85,
+    "shiftDownAt": 0.6,
+    "shiftSeconds": 0.12,
+    "frontShare": 0.2
+  },
+  "brakes": { "slowing": 13, "frontShare": 0.48, "coasting": 1.5, "airDrag": 0.0008 },
+  "steering": { "slowDegrees": 32, "fastDegrees": 9, "fastSpeed": 38, "secondsToSide": 0.22, "secondsToMiddle": 0.14 },
+  "balance": { "mostDegrees": 55, "leveling": 2.5, "steadiness": 1.2 }
+}

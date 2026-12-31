@@ -1,0 +1,9 @@
+{
+  "$schema": "../schemas/dragging.schema.json",
+  "formatVersion": 1,
+  "drag": { "clickDistance": 0.012 },
+  "carryHeight": 1.5,
+  "carryTilt": 18,
+  "pointedLift": 0.18,
+  "chosenLift": 0.4
+}

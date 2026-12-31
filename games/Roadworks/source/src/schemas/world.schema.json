@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "world",
+  "description": "The rules of the world that the cars drive in.",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "description": "The path from this file to its schema. The check command and code editors use it.",
+      "type": "string"
+    },
+    "formatVersion": {
+      "description": "The version of this file format. It changes only when older files stop working.",
+      "const": 1
+    },
+    "gravity": {
+      "description": "How strongly everything falls, in meters per second and second. The real value is 9.81. More keeps the cars on the ground, gives the tires more grip and makes jumps shorter.",
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 1000
+    },
+    "smallSteps": {
+      "description": "How many small steps the physics makes in each step of the game. More is more exact and slower.",
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 16
+    },
+    "slowestBounce": {
+      "description": "The slowest hit, in meters per second, that makes a car bounce.",
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1000
+    },
+    "carFriction": {
+      "description": "How strongly two cars rub along each other. 0 slides freely.",
+      "type": "number",
+      "minimum": 0,
+      "maximum": 10
+    },
+    "carBounciness": {
+      "description": "How much two cars bounce off each other. 0 does not bounce, and 1 bounces back as fast as the hit was.",
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "fallDepth": {
+      "description": "How far below the lowest ground a car falls before it returns to the start.",
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1000
+    }
+  },
+  "required": [
+    "formatVersion",
+    "gravity",
+    "smallSteps",
+    "slowestBounce",
+    "carFriction",
+    "carBounciness",
+    "fallDepth"
+  ],
+  "additionalProperties": false
+}

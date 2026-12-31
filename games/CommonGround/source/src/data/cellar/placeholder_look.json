@@ -1,0 +1,44 @@
+{
+  "$schema": "../../schemas/cellar-look.schema.json",
+  "formatVersion": 1,
+  "camera": { "degreesDown": 52, "degreesAround": 0, "distance": 26, "degreesOfView": 21, "secondsBehind": 0.18, "secondsBehindInHeight": 0.18 },
+  "background": "#0c0f16",
+  "lightColor": "#b8c8f0",
+  "lightStrength": 0.22,
+  "lampColor": "#ffd9a0",
+  "lampStrength": 1.7,
+  "room": {
+    "wallHeight": 1.5,
+    "frontWallHeight": 0.3,
+    "pictures": { "ground": "cellar/placeholder_ground.png", "sides": "cellar/placeholder_wall.png", "top": "cellar/placeholder_wall-top.png" },
+    "tilesPerPicture": 2,
+    "corners": { "darkness": 0.45, "reach": 0.6, "darknessOutside": 0.8 },
+    "edges": { "width": 0.06, "darknessInside": 0.3 },
+    "kinds": { "pillar": { "height": 1.6 } }
+  },
+  "models": "cellar/placeholder_models.json",
+  "alongWalls": [
+    { "model": "shelf", "at": "backWall", "share": 0.3 },
+    { "model": "crate", "at": "wallTop", "share": 0.2 }
+  ],
+  "person": "figures/cellar/placeholder_person.json",
+  "movements": "cellar/placeholder_movements.json",
+  "personTilesHigh": 1.35,
+  "thingTilesHigh": 0.55,
+  "taken": "cellar/placeholder_taken.json",
+  "sounds": {
+    "step": "sounds/cellar/placeholder_step.wav",
+    "taken": "sounds/cellar/placeholder_taken.wav",
+    "moved": "sounds/cellar/placeholder_moved.wav",
+    "refused": "sounds/cellar/placeholder_refused.wav",
+    "enter": "sounds/cellar/placeholder_enter.wav",
+    "won": "sounds/cellar/placeholder_won.wav"
+  },
+  "texts": {
+    "help": "Bring 3 yellow blocks to the chest in the last room.  Bag: {bag}.",
+    "noRoom": "The bag is full. Put something down: {bag}.",
+    "chest": "Put the yellow blocks into the chest: {bag}.  The way leads into a new cellar.",
+    "won": "All 3 blocks are in the chest. Well done!  The way leads into a new cellar.",
+    "numbers": { "speed": "+ faster steps", "light": "+ more light" }
+  }
+}

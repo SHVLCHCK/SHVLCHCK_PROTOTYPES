@@ -1,0 +1,201 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "roads",
+  "description": "How all roads are built, and what they can be made of.",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "description": "The path from this file to its schema. The check command and code editors use it.",
+      "type": "string"
+    },
+    "formatVersion": {
+      "description": "The version of this file format. It changes only when older files stop working.",
+      "const": 1
+    },
+    "building": {
+      "description": "The sizes that all roads share.",
+      "type": "object",
+      "properties": {
+        "pieceLength": {
+          "description": "How long each piece of road is. Shorter pieces make corners rounder and hills smoother.",
+          "type": "number",
+          "minimum": 1,
+          "maximum": 10
+        },
+        "edgeWidth": {
+          "description": "How wide the edge on each side of the road is.",
+          "type": "number",
+          "minimum": 0.2,
+          "maximum": 20
+        },
+        "leastInnerRadius": {
+          "description": "The smallest radius that the inside of a corner may have, beside its edge. Anything tighter is a mistake.",
+          "type": "number",
+          "minimum": 2,
+          "maximum": 100
+        },
+        "leastGap": {
+          "description": "How much ground there must be between two parts of the road. It must fit two walls.",
+          "type": "number",
+          "minimum": 4,
+          "maximum": 100
+        },
+        "steepestSlope": {
+          "description": "The steepest road that is allowed: how far it rises for each meter ahead.",
+          "type": "number",
+          "minimum": 0.01,
+          "maximum": 1
+        },
+        "wallHeight": {
+          "description": "How high the walls beside the road are.",
+          "type": "number",
+          "minimum": 0.1,
+          "maximum": 100
+        },
+        "wallThickness": {
+          "description": "How thick these walls and the fence are.",
+          "type": "number",
+          "minimum": 0.1,
+          "maximum": 1
+        },
+        "wallSurface": {
+          "description": "What these walls are made of. It is the name of a surface.",
+          "type": "string"
+        },
+        "wallDepth": {
+          "description": "How far walls and buildings reach into the ground, so that no gap shows below them on a slope.",
+          "type": "number",
+          "minimum": 0.5,
+          "maximum": 100
+        },
+        "fieldSize": {
+          "description": "How wide the fields are that the ground beside the road is made of.",
+          "type": "number",
+          "minimum": 4,
+          "maximum": 30
+        },
+        "landMargin": {
+          "description": "How far the land goes on around the outermost parts of the road.",
+          "type": "number",
+          "minimum": 20,
+          "maximum": 1000
+        },
+        "hillDistance": {
+          "description": "How far from the road's edge a hill has its full height. Closer to the road, the ground comes down to it.",
+          "type": "number",
+          "minimum": 1,
+          "maximum": 1000
+        },
+        "fenceHeight": {
+          "description": "How high the fence around the land is.",
+          "type": "number",
+          "minimum": 0.1,
+          "maximum": 100
+        },
+        "fenceSurface": {
+          "description": "What the fence is made of. It is the name of a surface.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "pieceLength",
+        "edgeWidth",
+        "leastInnerRadius",
+        "leastGap",
+        "steepestSlope",
+        "wallHeight",
+        "wallThickness",
+        "wallSurface",
+        "wallDepth",
+        "fieldSize",
+        "landMargin",
+        "hillDistance",
+        "fenceHeight",
+        "fenceSurface"
+      ],
+      "additionalProperties": false
+    },
+    "surfaces": {
+      "description": "What roads, ground, walls and buildings can be made of, by the names that the tracks use.",
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "material": {
+            "description": "How it feels to a car.",
+            "type": "object",
+            "properties": {
+              "friction": {
+                "description": "How well a ball grips the surface. A ball that lands or is pushed without rolling slides until this has made it roll. 0 is perfect ice, and 0.5 to 1 is normal.",
+                "type": "number",
+                "minimum": 0,
+                "maximum": 10
+              },
+              "rollingResistance": {
+                "description": "What slows a rolling ball down. It is also the steepest slope on which a ball stays where it is: 0.05 is one that rises 5 units over a distance of 100. With 0 a ball rolls forever.",
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "bounciness": {
+                "description": "How much of its speed a ball keeps when it bounces off. 0 does not bounce, and 1 bounces back as fast as it came.",
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              }
+            },
+            "required": [
+              "friction",
+              "rollingResistance",
+              "bounciness"
+            ],
+            "additionalProperties": false
+          },
+          "lightColor": {
+            "description": "Its light color. The color of a road and of the ground changes from place to place between the light and the dark one.",
+            "type": "string",
+            "pattern": "^#([0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+            "patternErrorMessage": "a color such as \"#2b2b2b\", or \"#2b2b2b80\" for one that is half see-through",
+            "format": "color-hex"
+          },
+          "darkColor": {
+            "description": "Its dark color. The pieces of a road's edges are light and dark in turn.",
+            "type": "string",
+            "pattern": "^#([0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+            "patternErrorMessage": "a color such as \"#2b2b2b\", or \"#2b2b2b80\" for one that is half see-through",
+            "format": "color-hex"
+          },
+          "dustColor": {
+            "description": "The color of the dust that wheels raise on it. Left out, there is only smoke when they slide.",
+            "type": "string",
+            "pattern": "^#([0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+            "patternErrorMessage": "a color such as \"#2b2b2b\", or \"#2b2b2b80\" for one that is half see-through",
+            "format": "color-hex"
+          },
+          "hasLines": {
+            "description": "Whether a road of it has painted lines. Left out, it has none.",
+            "type": "boolean"
+          },
+          "patchShade": {
+            "description": "How much darker some patches of a road of it are, as a share. Such a road has patches instead of lines and lanes.",
+            "type": "number",
+            "minimum": 0,
+            "maximum": 0.5
+          }
+        },
+        "required": [
+          "material",
+          "lightColor",
+          "darkColor"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "formatVersion",
+    "building",
+    "surfaces"
+  ],
+  "additionalProperties": false
+}

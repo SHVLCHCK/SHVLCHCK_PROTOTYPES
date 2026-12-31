@@ -1,0 +1,19 @@
+{
+  "$schema": "../../../../schemas/hearts.schema.json",
+  "formatVersion": 1,
+  "rows": [
+    ".##.##.",
+    "#oo#oo#",
+    "#ooooo#",
+    "#ooooo#",
+    ".#ooo#.",
+    "..#o#..",
+    "...#..."
+  ],
+  "edge": "#5c1218",
+  "middle": "#ff4f58",
+  "lost": "#10141ea0",
+  "heightShare": 0.05,
+  "marginShare": 0.012,
+  "tilesWideOnGround": 0.4
+}

@@ -1,0 +1,30 @@
+{
+  "$schema": "../../../../../../schemas/conversation.schema.json",
+  "formatVersion": 1,
+  "beginnings": [
+    { "needs": ["badger-driven-off"], "goTo": "glad" },
+    { "needs": ["found-root-key"], "goTo": "stones" },
+    { "goTo": "tree" }
+  ],
+  "parts": {
+    "glad": {
+      "lines": [
+        { "says": "The honeyguide sings as if it never meant to stop." }
+      ],
+      "goTo": "end"
+    },
+    "stones": {
+      "lines": [
+        { "says": "The bird flies to the ring of stones and sits on the gate. Open it, and go down." }
+      ],
+      "goTo": "end"
+    },
+    "tree": {
+      "lines": [
+        { "says": "The bird pecks at the roots of the oldest tree, and scratches the soft ground beside it." },
+        { "says": "Something is buried there." }
+      ],
+      "goTo": "end"
+    }
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "$schema": "../../../../../schemas/records.schema.json",
+  "formatVersion": 1,
+  "lists": [
+    { "name": "laps", "better": "less", "kind": "time", "count": 1 },
+    { "name": "races", "better": "less", "kind": "time", "count": 1 }
+  ]
+}

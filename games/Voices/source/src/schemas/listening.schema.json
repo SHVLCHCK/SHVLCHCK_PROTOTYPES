@@ -1,0 +1,186 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "listening",
+  "description": "What can be changed while listening to the voices, and the music.",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "description": "The path from this file to its schema. The check command and code editors use it.",
+      "type": "string"
+    },
+    "formatVersion": {
+      "description": "The version of this file format. It changes only when older files stop working.",
+      "const": 1
+    },
+    "echoes": {
+      "description": "The echoes, in the order of their buttons.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "description": "The text on the button.",
+            "type": "string"
+          },
+          "echo": {
+            "description": "The echo. Leave it out for none.",
+            "type": "object",
+            "properties": {
+              "size": {
+                "description": "How large the place is, in meters. A jar has 0.3, a room 5 and a hall 30.",
+                "type": "number",
+                "minimum": 0.2,
+                "maximum": 50
+              },
+              "strength": {
+                "description": "How loud the echo is, from 0 for none to 1 for about as loud as the sound.",
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "seconds": {
+                "description": "How long the echo goes on after the sound, in seconds.",
+                "type": "number",
+                "minimum": 0.05,
+                "maximum": 10
+              }
+            },
+            "required": [
+              "size",
+              "strength",
+              "seconds"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "name"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "pitch": {
+      "description": "How far the buttons change the pitch.",
+      "type": "object",
+      "properties": {
+        "least": {
+          "description": "The least it can be multiplied with.",
+          "type": "number",
+          "minimum": 0.25,
+          "maximum": 1
+        },
+        "most": {
+          "description": "The most it can be multiplied with.",
+          "type": "number",
+          "minimum": 1,
+          "maximum": 4
+        },
+        "step": {
+          "description": "How much one press changes.",
+          "type": "number",
+          "minimum": 0.01,
+          "maximum": 1
+        }
+      },
+      "required": [
+        "least",
+        "most",
+        "step"
+      ],
+      "additionalProperties": false
+    },
+    "speed": {
+      "description": "How far the buttons change the speed.",
+      "type": "object",
+      "properties": {
+        "least": {
+          "description": "The least it can be multiplied with.",
+          "type": "number",
+          "minimum": 0.25,
+          "maximum": 1
+        },
+        "most": {
+          "description": "The most it can be multiplied with.",
+          "type": "number",
+          "minimum": 1,
+          "maximum": 4
+        },
+        "step": {
+          "description": "How much one press changes.",
+          "type": "number",
+          "minimum": 0.01,
+          "maximum": 1
+        }
+      },
+      "required": [
+        "least",
+        "most",
+        "step"
+      ],
+      "additionalProperties": false
+    },
+    "secondsBetweenLines": {
+      "description": "The pause between two lines when all of them are heard, in seconds.",
+      "type": "number",
+      "minimum": 0,
+      "maximum": 10
+    },
+    "song": {
+      "description": "The song that can play behind the voices.",
+      "type": "string",
+      "x-dataFile": ".song"
+    },
+    "songState": {
+      "description": "The state of the song.",
+      "type": "string"
+    },
+    "musicDip": {
+      "description": "How the music gets quieter while somebody says real words.",
+      "type": "object",
+      "properties": {
+        "volume": {
+          "description": "How loud the music is while somebody speaks, from 0 for silent to 1 for as loud as before.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "secondsDown": {
+          "description": "How long the music takes to get quieter, in seconds.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10
+        },
+        "secondsHeld": {
+          "description": "How long the music stays quiet after the voice, in seconds. It then does not rise between two lines.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10
+        },
+        "secondsUp": {
+          "description": "How long the music takes to come back, in seconds.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10
+        }
+      },
+      "required": [
+        "volume",
+        "secondsDown",
+        "secondsHeld",
+        "secondsUp"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "formatVersion",
+    "echoes",
+    "pitch",
+    "speed",
+    "secondsBetweenLines",
+    "song",
+    "songState",
+    "musicDip"
+  ],
+  "additionalProperties": false
+}

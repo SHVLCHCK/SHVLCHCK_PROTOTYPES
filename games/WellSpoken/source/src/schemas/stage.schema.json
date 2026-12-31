@@ -1,0 +1,161 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "stage",
+  "description": "Where people stand, and in which light.",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "description": "The path from this file to its schema. The check command and code editors use it.",
+      "type": "string"
+    },
+    "formatVersion": {
+      "description": "The version of this file format. It changes only when older files stop working.",
+      "const": 1
+    },
+    "designWidth": {
+      "description": "The width of the picture that all places and sizes of people and places are for.",
+      "type": "number",
+      "minimum": 100,
+      "maximum": 10000
+    },
+    "designHeight": {
+      "description": "The height of that picture.",
+      "type": "number",
+      "minimum": 100,
+      "maximum": 10000
+    },
+    "unitsPerPixel": {
+      "description": "How many of these units one pixel of a painted picture is wide and high.",
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 100
+    },
+    "titlePlace": {
+      "description": "The place behind the title screen, by its name in places.json.",
+      "type": "string"
+    },
+    "spots": {
+      "description": "Where the middle of somebody is at each spot, from the left edge.",
+      "type": "object",
+      "properties": {
+        "farLeft": {
+          "description": "The spot farLeft.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10000
+        },
+        "left": {
+          "description": "The spot left.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10000
+        },
+        "middle": {
+          "description": "The spot middle.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10000
+        },
+        "right": {
+          "description": "The spot right.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10000
+        },
+        "farRight": {
+          "description": "The spot farRight.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10000
+        }
+      },
+      "required": [
+        "farLeft",
+        "left",
+        "middle",
+        "right",
+        "farRight"
+      ],
+      "additionalProperties": false
+    },
+    "secondsOfPlaceChange": {
+      "description": "How far the picture is behind when it gets bright after a change of the place, in seconds.",
+      "type": "number",
+      "minimum": 0.01,
+      "maximum": 5
+    },
+    "brightnessOfListeners": {
+      "description": "How dark everybody is who does not speak. 1 is as bright as the speaker.",
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "haloStrength": {
+      "description": "How strong the soft light around everything that shines is.",
+      "type": "number",
+      "minimum": 0,
+      "maximum": 10
+    },
+    "haloReach": {
+      "description": "How far that light reaches, as a share of the height of the window.",
+      "type": "number",
+      "minimum": 0.001,
+      "maximum": 1
+    },
+    "viewSway": {
+      "description": "How far the view goes toward whoever speaks, in pixels of the picture. What is far away moves less.",
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "secondsOfViewSway": {
+      "description": "How far the view is behind then, in seconds.",
+      "type": "number",
+      "minimum": 0.01,
+      "maximum": 10
+    },
+    "speedOfPeople": {
+      "description": "How fast people move when the view moves. 1 is as fast as the jars in front of them.",
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "secondsOfViewTravel": {
+      "description": "How far the view is behind when it travels up or down in a high place, in seconds.",
+      "type": "number",
+      "minimum": 0.01,
+      "maximum": 10
+    },
+    "secondsOfLightChange": {
+      "description": "How far the light is behind when it changes in a place, such as in the evening, in seconds.",
+      "type": "number",
+      "minimum": 0.01,
+      "maximum": 10
+    },
+    "secondsOfThingChange": {
+      "description": "How far things are behind that appear, fade or move in a place, in seconds.",
+      "type": "number",
+      "minimum": 0.01,
+      "maximum": 10
+    }
+  },
+  "required": [
+    "formatVersion",
+    "designWidth",
+    "designHeight",
+    "unitsPerPixel",
+    "titlePlace",
+    "spots",
+    "secondsOfPlaceChange",
+    "brightnessOfListeners",
+    "haloStrength",
+    "haloReach",
+    "viewSway",
+    "secondsOfViewSway",
+    "speedOfPeople",
+    "secondsOfViewTravel",
+    "secondsOfLightChange",
+    "secondsOfThingChange"
+  ],
+  "additionalProperties": false
+}

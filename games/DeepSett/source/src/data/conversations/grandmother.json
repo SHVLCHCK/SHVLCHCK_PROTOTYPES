@@ -1,0 +1,97 @@
+{
+  "$schema": "../../../../../../schemas/conversation.schema.json",
+  "formatVersion": 1,
+  "beginnings": [
+    { "needs": ["badger-driven-off"], "unless": ["heard-the-end"], "goTo": "end-story" },
+    { "needs": ["found-golden-comb"], "unless": ["grandmother-saw-the-comb"], "goTo": "comb-found" },
+    { "needs": ["heard-the-end"], "goTo": "after" },
+    { "needs": ["heard-the-story", "visited-forest-path"], "unless": ["told-about-the-forest"], "goTo": "forest" },
+    { "needs": ["heard-the-story"], "goTo": "again" },
+    { "needs": ["met-the-grandmother"], "goTo": "waiting" },
+    { "goTo": "hello" }
+  ],
+  "parts": {
+    "hello": {
+      "sets": ["met-the-grandmother"],
+      "lines": [
+        { "who": "Grandmother", "says": "There you are. Sit a moment. No, stand, there is no time." },
+        { "who": "Grandmother", "says": "Last night the east field fell in. The well gives mud, and the bees are going." }
+      ],
+      "choices": [
+        { "text": "What is doing it?", "goTo": "story" },
+        { "text": "Who can stop it?", "goTo": "story" },
+        { "text": "I'll come back later.", "goTo": "later" }
+      ]
+    },
+    "waiting": {
+      "lines": [
+        { "who": "Grandmother", "says": "Back already? Have you decided to help?" }
+      ],
+      "choices": [
+        { "text": "Tell me.", "goTo": "story" },
+        { "text": "Not yet.", "goTo": "later" }
+      ]
+    },
+    "story": {
+      "sets": ["heard-the-story"],
+      "lines": [
+        { "who": "Grandmother", "says": "A honey badger. Not a small one. It is digging for the Heartroot." },
+        { "who": "Grandmother", "says": "The Heartroot holds up the ground of the whole world. Tear it, and everything falls in." },
+        { "who": "Grandmother", "says": "You have the only good shovel left, child. Somebody has to dig after it." }
+      ],
+      "goTo": "comb"
+    },
+    "comb": {
+      "sets": ["heard-of-the-comb"],
+      "lines": [
+        { "who": "Grandmother", "says": "And a small thing. As a girl I lost my mother's comb, in the hollow south of the forest path." },
+        { "who": "Grandmother", "says": "If your shovel finds it, I'd be glad. Now go and ask the smith for the key to the forest gate." }
+      ],
+      "goTo": "end"
+    },
+    "later": {
+      "lines": [
+        { "who": "Grandmother", "says": "Do not be long. The ground will not wait." }
+      ],
+      "goTo": "end"
+    },
+    "again": {
+      "lines": [
+        { "who": "Grandmother", "says": "The smith has the key to the forest gate. He is by the blue house." },
+        { "who": "Grandmother", "says": "And if you pass the hollow, think of my comb." }
+      ],
+      "goTo": "end"
+    },
+    "forest": {
+      "sets": ["told-about-the-forest"],
+      "lines": [
+        { "who": "Grandmother", "says": "Look at you, with leaves in your hair." },
+        { "who": "Grandmother", "says": "Listen to the little bird out there. A honeyguide knows where things are hidden." }
+      ],
+      "goTo": "end"
+    },
+    "comb-found": {
+      "sets": ["heard-of-the-comb", "grandmother-saw-the-comb"],
+      "lines": [
+        { "who": "Grandmother", "says": "My comb! Look at that. Not a tooth missing." },
+        { "who": "Grandmother", "says": "No, keep it. It does more good in your hair than in my drawer." }
+      ],
+      "goTo": "end"
+    },
+    "end-story": {
+      "sets": ["heard-the-end"],
+      "lines": [
+        { "who": "Grandmother", "says": "The shaking stopped. I felt it in my knees." },
+        { "who": "Grandmother", "says": "You drove it off, and hurt it no more than you had to. That is a good way to win." },
+        { "who": "Grandmother", "says": "The Heartroot will mend. So will we. Come, you are having honey cake." }
+      ],
+      "goTo": "end"
+    },
+    "after": {
+      "lines": [
+        { "who": "Grandmother", "says": "Sit down. You have dug enough for one week." }
+      ],
+      "goTo": "end"
+    }
+  }
+}

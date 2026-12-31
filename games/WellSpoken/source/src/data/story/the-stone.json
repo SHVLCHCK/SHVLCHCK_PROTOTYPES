@@ -1,0 +1,426 @@
+{
+  "$schema": "../../schemas/scene.schema.json",
+  "formatVersion": 1,
+  "title": "The old stone",
+  "beginnings": [{ "goTo": "at-the-bottom" }],
+  "parts": {
+    "at-the-bottom": {
+      "lines": [
+        {
+          "before": [{ "playStinger": "areaEntered" }, { "changePlace": "bottom" }, { "wait": 0.8 }, { "enter": "heroine" }, { "enter": "smith" }, { "wait": 0.4 }],
+          "says": "The bottom. Somebody rolled a stone in here that is larger than the smithy door."
+        },
+        {
+          "before": [{ "who": "smith", "feels": "stern" }],
+          "who": "smith",
+          "says": "If that stone moves, you do not stay and look. You come up."
+        },
+        {
+          "before": [{ "who": "heroine", "feels": "surprised" }],
+          "who": "heroine",
+          "says": "It has moved. See the edge? It slid."
+        },
+        { "who": "smith", "says": "We turned over half the fields last autumn. Ditches, holes, heaps." },
+        {
+          "before": [{ "who": "heroine", "feels": "thoughtful" }],
+          "who": "heroine",
+          "says": "And in winter, all of it settled."
+        },
+        {
+          "before": [{ "who": "smith", "feels": "surprised" }],
+          "who": "smith",
+          "says": "On the water."
+        },
+        {
+          "before": [{ "playSound": "hum" }, { "wait": 1.2 }],
+          "who": "heroine",
+          "feeling": "whisper",
+          "says": "Listen. It is all there. It is right behind it."
+        },
+        { "who": "smith", "feeling": "proud", "says": "I could hit it." },
+        { "who": "heroine", "says": "The first jar said not to. Break it, and the well falls on us. Somebody has to dig around it, from below." },
+        { "who": "smith", "says": "With what?" },
+        {
+          "before": [{ "who": "heroine", "feels": "thoughtful" }],
+          "who": "heroine",
+          "says": "With claws."
+        },
+        { "who": "smith", "says": "Hm." }
+      ],
+      "ways": [
+        { "needs": ["badger-heard-its-mother"], "goTo": "go-and-ask" },
+        { "goTo": "what-now" }
+      ]
+    },
+    "go-and-ask": {
+      "lines": [
+        {
+          "before": [{ "who": "smith", "feels": "thoughtful" }],
+          "who": "smith",
+          "says": "Will it come?"
+        },
+        {
+          "before": [{ "who": "heroine", "feels": "amused" }],
+          "who": "heroine",
+          "says": "It closed the window. I think it will at least shout at me."
+        },
+        {
+          "before": [{ "leave": "smith" }],
+          "says": "She takes no shovel along. It feels strange, like going out without a hat. At the edge of the woods she turns around once, and then she does not turn around again."
+        },
+        {
+          "before": [{ "changePlace": "den" }, { "wait": 0.8 }],
+          "says": "The burrow smells like rain and old leaves. In a dry corner stands a jar. Somebody has put its two halves together."
+        },
+        {
+          "before": [{ "enter": "badger" }, { "who": "badger", "feels": "proud" }, { "wait": 0.4 }],
+          "who": "badger",
+          "says": "That is only there to keep the dust off the floor."
+        },
+        { "who": "heroine", "says": "You have a lot of jars." },
+        {
+          "before": [{ "who": "badger", "feels": "sad" }],
+          "says": "They stand along the wall, all of them old, and all of them licked clean. In the first row there is one for every winter. The second row is empty."
+        },
+        { "who": "badger", "says": "My mother liked things in a line. I never moved them. They are heavy." },
+        {
+          "before": [{ "who": "heroine", "feels": "touched" }],
+          "who": "heroine",
+          "says": "They are empty."
+        },
+        {
+          "before": [{ "who": "badger", "feels": "stern" }],
+          "who": "badger",
+          "says": "That is what I said."
+        },
+        {
+          "before": [{ "who": "heroine", "feels": "touched" }],
+          "who": "heroine",
+          "says": "It is a good place for it."
+        },
+        { "who": "badger", "says": "It is a place. Why are you here?" },
+        { "who": "heroine", "says": "The stone has slid." },
+        {
+          "before": [{ "who": "badger", "feels": "stern" }],
+          "who": "badger",
+          "says": "Stones do not slide. They are put badly. I heard it in autumn, and nobody asked me."
+        }
+      ],
+      "goTo": "say-it"
+    },
+    "what-now": {
+      "lines": [
+        { "who": "smith", "says": "So. You know somebody with claws." },
+        { "who": "heroine", "feeling": "sad", "says": "It went away last night, and I let it." },
+        { "who": "smith", "says": "Hm." }
+      ],
+      "choices": [
+        { "text": "I will go and tell the badger.", "goTo": "to-the-burrow" },
+        { "text": "We will find a way around the stone.", "goTo": "without-claws" }
+      ]
+    },
+    "to-the-burrow": {
+      "sets": ["told-the-badger"],
+      "lines": [
+        { "who": "heroine", "says": "I will go to the burrow and tell it everything." },
+        { "who": "smith", "says": "Take the shovel?" },
+        { "who": "heroine", "says": "No. Not this time." },
+        {
+          "before": [{ "leave": "smith" }, { "changePlace": "den" }, { "wait": 0.8 }],
+          "says": "The burrow smells like rain and old leaves. Along the wall stand old honey jars, licked clean. The dust on them is thick."
+        },
+        {
+          "before": [{ "enter": "badger" }, { "who": "badger", "feels": "stern" }, { "wait": 0.4 }],
+          "who": "badger",
+          "says": "You are standing on my floor."
+        },
+        {
+          "before": [{ "who": "heroine", "feels": "touched" }],
+          "who": "heroine",
+          "says": "The jar was from your mother."
+        },
+        {
+          "before": [{ "who": "badger", "feels": "stern" }],
+          "who": "badger",
+          "says": "I know whose claws those were. I have known them longer than you have had teeth."
+        }
+      ],
+      "ways": [
+        { "needs": ["fed-the-badger"], "goTo": "it-listens" },
+        { "needs": ["village-heard-the-mother"], "goTo": "everybody-but-me" },
+        { "goTo": "behind-the-glass" }
+      ]
+    },
+    "it-listens": {
+      "lines": [
+        { "who": "badger", "says": "You gave me a spoon of honey. It was thin. But you opened the window." },
+        {
+          "before": [{ "who": "badger", "feels": "proud" }, { "wait": 0.5 }],
+          "who": "badger",
+          "says": "So speak. All of it, and in the right order."
+        },
+        {
+          "before": [{ "who": "badger", "feels": "touched" }],
+          "says": "She tells it everything. The cold stone, the little one, the winter without a jar, and the water for nothing."
+        },
+        {
+          "before": [{ "who": "badger", "feels": "surprised" }, { "wait": 1 }],
+          "who": "badger",
+          "says": "Did she say that I am proud?"
+        },
+        { "who": "heroine", "says": "Yes." },
+        {
+          "before": [{ "who": "badger", "feels": "proud" }],
+          "who": "badger",
+          "says": "Good. And did she say that I am loud?"
+        },
+        { "who": "heroine", "says": "Yes." },
+        {
+          "before": [{ "who": "badger", "feels": "touched" }, { "wait": 0.8 }],
+          "who": "badger",
+          "says": "Then it was her. Nobody could make that up."
+        },
+        {
+          "before": [{ "who": "badger", "feels": "thoughtful" }],
+          "who": "badger",
+          "says": "I was small when she let the water run. I asked her, who pays for that? And she said, sleep."
+        },
+        { "who": "heroine", "says": "And did you?" },
+        {
+          "before": [{ "who": "badger", "feels": "proud" }],
+          "who": "badger",
+          "says": "I am a badger. Of course I did. But I did not forget the question."
+        }
+      ],
+      "goTo": "say-it"
+    },
+    "everybody-but-me": {
+      "lines": [
+        {
+          "before": [{ "who": "badger", "feels": "angry" }, { "who": "heroine", "feels": "sad" }],
+          "who": "badger",
+          "says": "Everybody heard her. The one with the spoons heard her. The little one with the stick heard her."
+        },
+        {
+          "before": [{ "who": "badger", "feels": "sad" }, { "wait": 0.6 }],
+          "who": "badger",
+          "says": "I stood in the rain. I could see your lamps from there. Very pretty."
+        }
+      ],
+      "goTo": "it-moves"
+    },
+    "behind-the-glass": {
+      "lines": [
+        {
+          "before": [{ "who": "badger", "feels": "stern" }],
+          "who": "badger",
+          "says": "You left me behind the glass. And now you bring me a story. Where is the pot?"
+        },
+        { "who": "heroine", "feeling": "sad", "says": "In two halves." },
+        { "who": "badger", "says": "And who heard it, besides you?" },
+        { "who": "heroine", "feeling": "sad", "says": "Nobody." },
+        {
+          "before": [{ "who": "badger", "feels": "angry" }],
+          "who": "badger",
+          "says": "How convenient for you."
+        }
+      ],
+      "goTo": "it-moves"
+    },
+    "it-moves": {
+      "lines": [
+        { "who": "heroine", "feeling": "sad", "says": "It is all true. And I am sorry. Will you help us with the stone?" },
+        {
+          "before": [{ "wait": 0.6 }],
+          "who": "badger",
+          "feeling": "proud",
+          "says": "I am moving out. The ground here is poor, and so are the neighbors."
+        },
+        { "who": "heroine", "feeling": "sad", "says": "Please." },
+        {
+          "before": [{ "who": "badger", "feels": "sad" }, { "wait": 0.8 }],
+          "who": "badger",
+          "says": "That was nice. You should have said it at the window."
+        },
+        {
+          "before": [{ "leave": "badger" }, { "wait": 0.8 }],
+          "says": "It takes nothing along. There is not much here to take."
+        },
+        {
+          "before": [{ "changePlace": "bottom" }, { "wait": 0.6 }, { "enter": "smith" }, { "wait": 0.3 }],
+          "who": "smith",
+          "says": "And?"
+        },
+        { "who": "heroine", "feeling": "sad", "says": "It is moving away." },
+        { "who": "smith", "says": "Far?" },
+        { "who": "heroine", "feeling": "sad", "says": "It did not say." }
+      ],
+      "goTo": "the-gap"
+    },
+    "without-claws": {
+      "lines": [
+        { "who": "heroine", "says": "We will find a way around the stone ourselves." },
+        { "who": "smith", "says": "Good. I do not like to ask either." }
+      ],
+      "goTo": "the-gap"
+    },
+    "the-gap": {
+      "lines": [
+        {
+          "before": [{ "who": "smith", "feels": "thoughtful" }],
+          "who": "smith",
+          "says": "There was a summer when I was a boy. My father wanted to break a rock in the yard. He hit it for three weeks."
+        },
+        { "who": "heroine", "says": "And then?" },
+        {
+          "before": [{ "who": "smith", "feels": "amused" }],
+          "who": "smith",
+          "says": "Then he built the smithy around it. It is a good place to put a cup."
+        },
+        {
+          "before": [
+            { "who": "heroine", "feels": "thoughtful" },
+            { "changePlace": "bottom with a gap" },
+            { "playSound": "stone-falls" },
+            { "wait": 1 }
+          ],
+          "who": "heroine",
+          "says": "Put your ear to the wall. The first jar said that. Here it hums. And here it does not."
+        },
+        { "who": "smith", "says": "So there is a gap." },
+        { "who": "heroine", "says": "A small one. About my size." },
+        { "who": "smith", "says": "Then I hold the lamp." }
+      ],
+      "goTo": "end"
+    },
+    "say-it": {
+      "lines": [
+        { "says": "It walks once around her, and looks at her hands, and at her boots." },
+        {
+          "before": [{ "who": "badger", "feels": "thoughtful" }],
+          "who": "badger",
+          "says": "You have dug well. Too straight, and too fast. But I have seen worse. I have seen the smith."
+        },
+        { "who": "heroine", "says": "Will you look at the stone?" },
+        {
+          "before": [{ "who": "badger", "feels": "proud" }],
+          "who": "badger",
+          "says": "Nobody moves that stone but me."
+        },
+        { "who": "heroine", "says": "I know." },
+        {
+          "before": [{ "who": "badger", "feels": "stern" }],
+          "who": "badger",
+          "says": "Then say it."
+        }
+      ],
+      "choices": [
+        { "text": "Please.", "goTo": "please" },
+        { "text": "One full jar, every winter.", "goTo": "the-price" }
+      ]
+    },
+    "please": {
+      "sets": ["said-please"],
+      "lines": [
+        { "who": "heroine", "says": "Please." },
+        {
+          "before": [{ "who": "badger", "feels": "amused" }, { "wait": 0.6 }],
+          "who": "badger",
+          "says": "Once more. There was water in my ear."
+        },
+        {
+          "before": [{ "who": "heroine", "feels": "amused" }],
+          "who": "heroine",
+          "says": "Please."
+        },
+        {
+          "before": [{ "who": "badger", "feels": "touched" }],
+          "who": "badger",
+          "says": "Hm. Yes. I see what she meant."
+        }
+      ],
+      "goTo": "digging-day"
+    },
+    "the-price": {
+      "lines": [
+        { "who": "heroine", "says": "One full jar, every winter. That is the price." },
+        {
+          "before": [{ "who": "badger", "feels": "stern" }],
+          "who": "badger",
+          "says": "And the old ones? Sixty winters. I can count, little digger. Can you?"
+        },
+        { "who": "heroine", "says": "Then we begin with one." },
+        { "who": "badger", "says": "With two." },
+        { "who": "heroine", "says": "With two." },
+        {
+          "before": [{ "who": "badger", "feels": "stern" }, { "wait": 0.5 }],
+          "who": "badger",
+          "says": "You forgot a word."
+        },
+        {
+          "before": [{ "who": "heroine", "feels": "amused" }],
+          "who": "heroine",
+          "says": "Please."
+        },
+        {
+          "before": [{ "who": "badger", "feels": "amused" }],
+          "who": "badger",
+          "says": "There it is."
+        }
+      ],
+      "goTo": "digging-day"
+    },
+    "digging-day": {
+      "lines": [
+        {
+          "before": [{ "who": "badger", "feels": "proud" }],
+          "who": "badger",
+          "says": "I do not do this for you. I do it because it was put badly."
+        }
+      ],
+      "ways": [
+        { "needs": ["the-village-knows"], "goTo": "by-day" },
+        { "goTo": "by-night" }
+      ]
+    },
+    "by-day": {
+      "lines": [
+        { "who": "badger", "says": "And who will be there?" },
+        { "who": "heroine", "says": "Everybody. They want to see you." },
+        {
+          "before": [{ "who": "badger", "feels": "sad" }],
+          "who": "badger",
+          "says": "They want to see me run."
+        },
+        { "who": "heroine", "says": "No. Not this time." },
+        {
+          "before": [{ "who": "badger", "feels": "proud" }, { "wait": 0.5 }],
+          "who": "badger",
+          "says": "Then I will have to brush my back."
+        }
+      ],
+      "goTo": "end"
+    },
+    "by-night": {
+      "lines": [
+        {
+          "before": [{ "who": "badger", "feels": "stern" }],
+          "who": "badger",
+          "says": "And I do it at night. I will not have people looking at me while I am being helpful."
+        },
+        { "who": "heroine", "says": "Nobody will know." },
+        {
+          "before": [{ "who": "badger", "feels": "proud" }],
+          "who": "badger",
+          "says": "Nobody. I have a name to lose."
+        }
+      ],
+      "goTo": "end"
+    }
+  },
+  "next": [
+    { "needs": ["the-village-knows", "the-badger-knows"], "scene": "story/honey-for-water.json" },
+    { "needs": ["the-badger-knows"], "scene": "story/a-good-secret.json" },
+    { "scene": "story/deep-water.json" }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "watching",
+  "description": "How the player watches the turn of the computer.",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "description": "The path from this file to its schema. The check command and code editors use it.",
+      "type": "string"
+    },
+    "formatVersion": {
+      "description": "The version of this file format. It changes only when older files stop working.",
+      "const": 1
+    },
+    "tilesPerSecond": {
+      "description": "How many tiles somebody of the computer goes in a second in the picture.",
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 1000
+    },
+    "secondsAfterWay": {
+      "description": "How many seconds the picture waits after somebody went.",
+      "type": "number",
+      "minimum": 0,
+      "maximum": 10
+    },
+    "secondsAfterBlow": {
+      "description": "How many seconds the picture waits after somebody did something else, such as strike. It is time to read what happened.",
+      "type": "number",
+      "minimum": 0,
+      "maximum": 10
+    },
+    "fasterFactor": {
+      "description": "How many times faster everything goes while the player holds the key or the mouse button for it.",
+      "type": "number",
+      "minimum": 1,
+      "maximum": 100
+    },
+    "opensHistory": {
+      "description": "True when a list of what happened opens by itself after the turn of the computer. A key opens it at any time.",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "formatVersion",
+    "tilesPerSecond",
+    "secondsAfterWay",
+    "secondsAfterBlow",
+    "fasterFactor",
+    "opensHistory"
+  ],
+  "additionalProperties": false
+}

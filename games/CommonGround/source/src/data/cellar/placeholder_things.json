@@ -1,0 +1,22 @@
+{
+  "$schema": "../../../../../schemas/inventory.schema.json",
+  "formatVersion": 1,
+  "things": {
+    "yellow-block": { "name": "Yellow block", "sentence": "Three of them belong in the chest.", "kind": "block", "picture": "cellar/placeholder_yellow-block.png", "mostInSquare": 2 },
+    "small-lamp": { "name": "Small lamp", "sentence": "It lights a few steps.", "kind": "lamp", "picture": "cellar/placeholder_small-lamp.png" },
+    "lamp": { "name": "Large lamp", "sentence": "It lights most of a room.", "kind": "lamp", "picture": "cellar/placeholder_lamp.png" },
+    "boots": { "name": "Red boots", "sentence": "They are quick.", "kind": "boots", "picture": "cellar/placeholder_boots.png" }
+  },
+  "grids": [
+    {
+      "name": "worn",
+      "places": [
+        { "word": "Hand", "accepts": ["lamp"], "isNeeded": true },
+        { "word": "Feet", "accepts": ["boots"] }
+      ],
+      "begins": { "small-lamp": 1 }
+    },
+    { "name": "bag", "squares": 4 },
+    { "name": "chest", "squares": 6 }
+  ]
+}

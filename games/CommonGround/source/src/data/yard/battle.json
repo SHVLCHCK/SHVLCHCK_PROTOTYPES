@@ -1,0 +1,44 @@
+{
+  "$schema": "../../../../../schemas/battle.schema.json",
+  "formatVersion": 1,
+  "aim": { "kind": "keepSafe", "fighter": "baker", "lastRound": 8 },
+  "legend": {
+    ".": {},
+    "=": {},
+    ",": { "steps": 2 },
+    "T": { "isClosed": true, "stopsThrows": true },
+    "P": { "isClosed": true, "stopsThrows": true },
+    "#": { "isClosed": true, "stopsThrows": true },
+    "b": { "isClosed": true },
+    "s": { "isClosed": true },
+    "o": { "isClosed": true },
+    "1": { "mark": "north" },
+    "2": { "mark": "east" },
+    "3": { "mark": "south" },
+    "H": { "fighter": "heroine" },
+    "K": { "fighter": "beekeeper" },
+    "B": { "fighter": "baker" }
+  },
+  "rows": [
+    "PTPPTPPTPTPPTP11PT",
+    "b.####.,,.....==.b",
+    "s.#..#.,......==,b",
+    "b.#B..........==,b",
+    "b.#..#K..H=======2",
+    "b.##.#...========2",
+    "b......,==...o...b",
+    "b.,,.s..==.##..,.b",
+    "bbsbbbbb33bbbsbbbb"
+  ],
+  "arrivals": [
+    { "round": 1, "mark": "north", "fighter": "rat" },
+    { "round": 1, "mark": "east", "fighter": "rat" },
+    { "round": 2, "mark": "south", "fighter": "rat" },
+    { "round": 2, "mark": "north", "fighter": "toad", "levels": ["normal", "hard"] },
+    { "round": 3, "mark": "east", "fighter": "boar" },
+    { "round": 3, "mark": "south", "fighter": "rat", "levels": ["hard"] },
+    { "round": 4, "mark": "north", "fighter": "rat" },
+    { "round": 6, "mark": "south", "fighter": "boar", "levels": ["hard"] },
+    { "round": 5, "mark": "east", "fighter": "rat", "levels": ["normal", "hard"] }
+  ]
+}

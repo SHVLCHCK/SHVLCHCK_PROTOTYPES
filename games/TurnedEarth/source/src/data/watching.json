@@ -1,0 +1,9 @@
+{
+  "$schema": "../schemas/watching.schema.json",
+  "formatVersion": 1,
+  "tilesPerSecond": 7,
+  "secondsAfterWay": 0.25,
+  "secondsAfterBlow": 1.2,
+  "fasterFactor": 5,
+  "opensHistory": true
+}

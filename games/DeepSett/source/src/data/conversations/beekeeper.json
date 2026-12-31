@@ -1,0 +1,54 @@
+{
+  "$schema": "../../../../../../schemas/conversation.schema.json",
+  "formatVersion": 1,
+  "beginnings": [
+    { "needs": ["badger-driven-off"], "goTo": "after" },
+    { "needs": ["heard-the-story"], "unless": ["told-about-the-bird"], "goTo": "bird" },
+    { "needs": ["met-the-beekeeper"], "goTo": "again" },
+    { "goTo": "hello" }
+  ],
+  "parts": {
+    "hello": {
+      "sets": ["met-the-beekeeper"],
+      "lines": [
+        { "who": "Beekeeper", "says": "Shh. I am counting. Nine hives last week. Five today." }
+      ],
+      "choices": [
+        { "text": "Where did they go?", "goTo": "where" },
+        { "text": "Good luck.", "goTo": "luck" }
+      ]
+    },
+    "where": {
+      "lines": [
+        { "who": "Beekeeper", "says": "Down a hole. Something below is very hungry." }
+      ],
+      "goTo": "end"
+    },
+    "luck": {
+      "lines": [
+        { "who": "Beekeeper", "says": "Thank you. One, two... now I have to start again." }
+      ],
+      "goTo": "end"
+    },
+    "bird": {
+      "sets": ["met-the-beekeeper", "told-about-the-bird"],
+      "lines": [
+        { "who": "Beekeeper", "says": "Going to stop it? Then follow the little bird with the yellow throat." },
+        { "who": "Beekeeper", "says": "It is a honeyguide. It leads hungry friends to bees. Listen to it." }
+      ],
+      "goTo": "end"
+    },
+    "again": {
+      "lines": [
+        { "who": "Beekeeper", "says": "Four. No, five. I will count them again." }
+      ],
+      "goTo": "end"
+    },
+    "after": {
+      "lines": [
+        { "who": "Beekeeper", "says": "Five swarms came home this morning. Five whole swarms!" }
+      ],
+      "goTo": "end"
+    }
+  }
+}

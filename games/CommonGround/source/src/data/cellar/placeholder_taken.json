@@ -1,0 +1,20 @@
+{
+  "$schema": "../../../../../schemas/effect.schema.json",
+  "formatVersion": 1,
+  "name": "Taken",
+  "about": "A few small squares that fly apart where something was picked up.",
+  "theme": "rewardsAndSigns",
+  "group": "Picking up",
+  "tags": ["pick up"],
+  "views": ["3d"],
+  "style": "realistic",
+  "spot": "pickup",
+  "colors": { "light": "#fff0b8", "dark": "#ffd257" },
+  "controls": [{ "name": "Squares", "about": "How many squares there are.", "most": 3, "changes": ["squares.count"] }],
+  "parts": [
+    {
+      "id": "squares", "kind": "particles", "picture": "square", "color": "light", "endColor": "dark", "count": 10, "life": [0.3, 0.55],
+      "size": ["pulse", 0.06, 0.12], "spread": 0.2, "outwardSpeed": [0.8, 1.8], "slowing": 3
+    }
+  ]
+}

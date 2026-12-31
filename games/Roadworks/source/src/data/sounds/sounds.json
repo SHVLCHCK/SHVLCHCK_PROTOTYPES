@@ -1,0 +1,58 @@
+{
+  "$schema": "../../schemas/sounds.schema.json",
+  "formatVersion": 1,
+  "engine": {
+    "running": { "file": "sounds/engine.wav", "volume": 0.34 },
+    "pulling": { "file": "sounds/engine-pulling.wav", "volume": 0.3 },
+    "lowestPitch": 0.5,
+    "highestPitch": 2.6,
+    "idleRevs": 0.16,
+    "launchRevs": 0.42,
+    "freeRevs": 0.85,
+    "secondsToTurn": 0.07,
+    "secondsToPull": 0.05,
+    "slowShare": 0.55
+  },
+  "otherCars": {
+    "sound": { "file": "sounds/other-engine.wav", "volume": 0.34 },
+    "farthestDistance": 90,
+    "sideWidth": 0.7,
+    "pitchStep": 0.07,
+    "soundSpeed": 200
+  },
+  "tires": {
+    "sliding": { "file": "sounds/sliding.wav", "volume": 0.4 },
+    "loose": { "file": "sounds/loose-ground.wav", "volume": 0.45 },
+    "slowestSpeed": 2,
+    "fullSpeed": 22,
+    "smallestSlip": 0.16,
+    "fullSlip": 0.45,
+    "rollingShare": 0.55,
+    "lowestPitch": 0.75,
+    "highestPitch": 1.15,
+    "fadeSeconds": 0.15
+  },
+  "hits": {
+    "weakestHit": 0.8,
+    "strongestHit": 9,
+    "quietestShare": 0.2,
+    "weakestPitch": 1.2,
+    "strongestPitch": 0.85,
+    "secondsBetween": 0.18,
+    "sideWidth": 0.6,
+    "car": { "file": "sounds/hit-car.wav", "volume": 0.9 },
+    "wall": { "file": "sounds/hit-wall.wav", "volume": 0.9 },
+    "ground": { "file": "sounds/hit-ground.wav", "volume": 0.8 }
+  },
+  "events": {
+    "countdown": { "file": "sounds/countdown.wav", "volume": 0.7 },
+    "go": { "file": "sounds/go.wav", "volume": 0.8 },
+    "lap": { "file": "sounds/lap.wav", "volume": 0.7 },
+    "bestLap": { "file": "sounds/best-lap.wav", "volume": 0.8 },
+    "finish": { "file": "sounds/finish.wav", "volume": 0.8 },
+    "win": { "file": "sounds/win.wav", "volume": 0.9 },
+    "menuMove": { "file": "sounds/menu-move.wav", "volume": 0.6 },
+    "menuSelect": { "file": "sounds/menu-select.wav", "volume": 0.6 }
+  },
+  "resultsShare": 0.4
+}

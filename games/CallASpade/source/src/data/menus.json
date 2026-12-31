@@ -1,0 +1,213 @@
+{
+  "$schema": "../schemas/menus.schema.json",
+  "formatVersion": 1,
+  "style": {
+    "font": "fonts/plain.json",
+    "designWidth": 1280,
+    "designHeight": 720,
+    "shade": "#10141fc0",
+    "heading": { "lineHeight": 110, "color": "#ffffff" },
+    "note": { "lineHeight": 36, "color": "#c9d1e6" },
+    "item": { "lineHeight": 42, "color": "#c9d1e6" },
+    "selectedColor": "#ffffff",
+    "selectedRowColor": "#4a5f99cc",
+    "rowWidth": 680,
+    "rowHeight": 56,
+    "rowMargin": 24,
+    "slider": { "width": 240, "height": 16, "rightSpace": 100, "emptyColor": "#ffffff30", "fullColor": "#ffd257" },
+    "volumeStep": 10,
+    "on": "On",
+    "off": "Off"
+  },
+  "title": {
+    "heading": "Call a Spade",
+    "headingTop": 60,
+    "note": "Beaten this evening: {beaten} of {guests}. Games won: {won}, lost: {lost}",
+    "noteTop": 164,
+    "itemsTop": 232,
+    "items": [
+      { "text": "The story", "action": "story" },
+      { "text": "Rules", "action": "rules" },
+      { "text": "Settings", "action": "settings" },
+      { "text": "Licenses", "action": "licenses" },
+      { "text": "Quit", "action": "quit" }
+    ]
+  },
+  "titleLines": {
+    "continueGame": "Continue against {opponent}",
+    "evening": "The evening: {opponent}",
+    "freeGame": "A free game",
+    "newEvening": "Begin the evening again",
+    "nextGuest": "Next: {opponent}"
+  },
+  "paused": {
+    "heading": "Paused",
+    "headingTop": 40,
+    "note": "{opponent} plays: {level}",
+    "noteTop": 145,
+    "itemsTop": 194,
+    "items": [
+      { "text": "Continue", "action": "continue" },
+      { "text": "Begin again", "action": "playAgain" },
+      { "text": "Give up this game", "action": "giveUp" },
+      { "text": "Cards still out", "action": "lookAtCards" },
+      { "text": "Rules", "action": "rules" },
+      { "text": "Change how the computer plays", "action": "changeLevel" },
+      { "text": "Settings", "action": "settings" },
+      { "text": "Main menu", "action": "mainMenu" },
+      { "text": "Quit", "action": "quit" }
+    ]
+  },
+  "levels": { "easy": "Easy", "normal": "Normal", "hard": "Hard" },
+  "neighbor": {
+    "heading": "Who lends you cards?",
+    "headingTop": 90,
+    "note": "Three of their cards come into the deck, for both of you",
+    "noteTop": 215,
+    "itemsTop": 290,
+    "items": [
+      { "text": "Back", "action": "back" }
+    ]
+  },
+  "chooseOpponent": {
+    "heading": "Against whom?",
+    "headingTop": 60,
+    "noteTop": 0,
+    "itemsTop": 210,
+    "items": [
+      { "text": "Change how the computer plays", "action": "changeLevel" },
+      { "text": "Back", "action": "back" }
+    ],
+    "note": "They play: {level}"
+  },
+  "chooseCards": {
+    "heading": "Whose cards?",
+    "headingTop": 90,
+    "note": "Both of you can draw them",
+    "noteTop": 215,
+    "itemsTop": 290,
+    "items": [
+      { "text": "Back", "action": "back" }
+    ]
+  },
+  "won": {
+    "heading": "You won",
+    "headingTop": 90,
+    "note": "Your honey: {near}. {opponent}: {far}",
+    "noteTop": 215,
+    "itemsTop": 300,
+    "items": [
+      { "text": "Play again", "action": "playAgain" },
+      { "text": "Look at the cards", "action": "lookAtCards" },
+      { "text": "Main menu", "action": "mainMenu" },
+      { "text": "Quit", "action": "quit" }
+    ]
+  },
+  "eveningWon": {
+    "heading": "The evening is yours",
+    "headingTop": 90,
+    "note": "Your honey: {near}. {opponent}: {far}",
+    "noteTop": 215,
+    "itemsTop": 300,
+    "items": [
+      { "text": "Look at the cards", "action": "lookAtCards" },
+      { "text": "Main menu", "action": "mainMenu" },
+      { "text": "Quit", "action": "quit" }
+    ]
+  },
+  "lost": {
+    "heading": "{opponent} won",
+    "headingTop": 90,
+    "note": "Your honey: {near}. {opponent}: {far}",
+    "noteTop": 215,
+    "itemsTop": 300,
+    "items": [
+      { "text": "Try again", "action": "playAgain" },
+      { "text": "Look at the cards", "action": "lookAtCards" },
+      { "text": "Main menu", "action": "mainMenu" },
+      { "text": "Quit", "action": "quit" }
+    ]
+  },
+  "nearWon": {
+    "heading": "The front player won",
+    "headingTop": 90,
+    "note": "Honey in front: {near}, at the back: {far}",
+    "noteTop": 215,
+    "itemsTop": 300,
+    "items": [
+      { "text": "Play again", "action": "playAgain" },
+      { "text": "Main menu", "action": "mainMenu" },
+      { "text": "Quit", "action": "quit" }
+    ]
+  },
+  "farWon": {
+    "heading": "The back player won",
+    "headingTop": 90,
+    "note": "Honey in front: {near}, at the back: {far}",
+    "noteTop": 215,
+    "itemsTop": 300,
+    "items": [
+      { "text": "Play again", "action": "playAgain" },
+      { "text": "Main menu", "action": "mainMenu" },
+      { "text": "Quit", "action": "quit" }
+    ]
+  },
+  "cards": {
+    "heading": "Cards",
+    "headingTop": 20,
+    "noteTop": 120,
+    "itemsTop": 640,
+    "items": [
+      { "text": "Back", "action": "back" }
+    ]
+  },
+  "settings": {
+    "heading": "Settings",
+    "headingTop": 60,
+    "noteTop": 0,
+    "itemsTop": 210,
+    "items": [
+      { "text": "Music", "setting": "musicVolume" },
+      { "text": "Sounds", "setting": "effectsVolume" },
+      { "text": "Full screen", "setting": "fullScreen" },
+      { "text": "Calm movements", "action": "toggleCalm" },
+      { "text": "Lines during a game", "action": "toggleLines" },
+      { "text": "Back", "action": "back" }
+    ]
+  },
+  "rules": {
+    "heading": "Rules",
+    "headingTop": 24,
+    "note": "Four holes hide treasures. Each shows how deep it lies and its honey.\nBoth draw from one deck, and hold four cards that the other cannot see.\nOn your turn, put one card into a hole. It gets that much deeper.\nDig exactly as deep as the treasure, and it is yours.\nDig too deep, the hole caves in and the other one gets it.\nThen the next treasure comes, with a new hole at 0.\nSame tool as the last digging card in a hole? Play one more card.\nA heap throws earth back: that treasure lies 4 deeper.\nAfter your turn you draw until you hold four again.",
+    "noteTop": 130,
+    "itemsTop": 570,
+    "items": [
+      { "text": "Next page", "action": "moreRules" },
+      { "text": "Back", "action": "back" }
+    ]
+  },
+  "moreRules": {
+    "heading": "Rules",
+    "headingTop": 24,
+    "note": "Special cards have no tool. Only the spectacles give another card.\nThe baker's honey cake makes a treasure worth 3 more honey.\nThe beekeeper's bees close a hole to the other one for a turn.\nThe smith's hammer digs 2 deep in every hole at once.\nGrandmother's spectacles show the other hand, then play one more.\nThe badger's claw digs 1 to 6, as you choose.\nThe game ends when the cards or the treasures run out.\nMore honey wins. On a tie, whoever began wins.",
+    "noteTop": 130,
+    "itemsTop": 570,
+    "items": [
+      { "text": "Back", "action": "back" }
+    ]
+  },
+  "cardList": {
+    "unseen": "Still in the deck or in a hand that you cannot see:",
+    "handOf": "Hand of {side}:",
+    "notDrawn": "Not drawn:",
+    "nothing": "nothing",
+    "toolLine": "{tool}: {numbers}",
+    "others": "{count} x {card}"
+  },
+  "playerFiles": {
+    "unreadable": "A file of yours is damaged, so it was started anew.",
+    "notSaved": "Your game could not be saved.",
+    "top": 670,
+    "style": { "lineHeight": 30, "color": "#ffb3a3" }
+  }
+}

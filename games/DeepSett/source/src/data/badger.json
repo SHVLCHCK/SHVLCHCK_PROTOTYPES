@@ -1,0 +1,65 @@
+{
+  "$schema": "../schemas/badger.schema.json",
+  "formatVersion": 1,
+  "box": { "tilesWide": 2, "tilesHigh": 1.25 },
+  "noticesWithinTiles": 7.5,
+  "secondsOfRoar": 1.4,
+  "waitsAtTiles": 5,
+  "charge": {
+    "secondsWithoutAiming": 0.35,
+    "tiles": 13,
+    "tilesOfReach": 0.05,
+    "secondsAfter": 0.9,
+    "knockBack": { "tiles": 2.6, "seconds": 0.28 }
+  },
+  "tunnel": { "secondsToDigIn": 0.7, "leastSeconds": 0.8, "mostSeconds": 2.6, "stopsWithinTiles": 0.3 },
+  "burst": { "tiles": 1.6, "seconds": 0.3, "secondsAfter": 1, "knockBack": { "tiles": 2.2, "seconds": 0.28 } },
+  "stuck": { "holeCatchesWithinTiles": 1.1, "tilesBefore": 1.5, "secondsInSoftGround": 1.3, "secondsToBreakFree": 1.1 },
+  "cloud": {
+    "tiles": 1.5,
+    "secondsToGrow": 1,
+    "seconds": 6,
+    "mostAtOnce": 3,
+    "knockBack": { "tiles": 1.2, "seconds": 0.2 }
+  },
+  "secondsOfDefeat": 1.8,
+  "tilesPerSecondOfFlight": 5,
+  "stages": [
+    {
+      "hits": 8,
+      "attacks": ["charge", "charge", "dig"],
+      "secondsBetweenAttacks": 1.8,
+      "tilesPerSecondOfWalk": 2.4,
+      "secondsOfChargeWarning": 1.1,
+      "tilesPerSecondOfCharge": 9,
+      "tilesPerSecondOfTunnel": 3.8,
+      "secondsOfBurstWarning": 0.85,
+      "secondsStuckInHole": 3,
+      "leavesClouds": false
+    },
+    {
+      "hits": 10,
+      "attacks": ["dig", "charge", "charge"],
+      "secondsBetweenAttacks": 1.5,
+      "tilesPerSecondOfWalk": 2.7,
+      "secondsOfChargeWarning": 0.95,
+      "tilesPerSecondOfCharge": 10,
+      "tilesPerSecondOfTunnel": 4.2,
+      "secondsOfBurstWarning": 0.75,
+      "secondsStuckInHole": 2.8,
+      "leavesClouds": false
+    },
+    {
+      "hits": 12,
+      "attacks": ["dig", "charge"],
+      "secondsBetweenAttacks": 1.3,
+      "tilesPerSecondOfWalk": 3,
+      "secondsOfChargeWarning": 0.8,
+      "tilesPerSecondOfCharge": 11,
+      "tilesPerSecondOfTunnel": 4.5,
+      "secondsOfBurstWarning": 0.65,
+      "secondsStuckInHole": 2.6,
+      "leavesClouds": true
+    }
+  ]
+}

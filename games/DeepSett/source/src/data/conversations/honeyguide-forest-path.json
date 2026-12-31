@@ -1,0 +1,31 @@
+{
+  "$schema": "../../../../../../schemas/conversation.schema.json",
+  "formatVersion": 1,
+  "beginnings": [
+    { "needs": ["badger-driven-off"], "goTo": "glad" },
+    { "needs": ["heard-of-the-comb"], "unless": ["found-golden-comb"], "goTo": "comb" },
+    { "goTo": "north" }
+  ],
+  "parts": {
+    "glad": {
+      "lines": [
+        { "says": "The honeyguide sings as if it never meant to stop." }
+      ],
+      "goTo": "end"
+    },
+    "comb": {
+      "lines": [
+        { "says": "The bird flies south and taps at a heap of earth, down a narrow way between the trees." },
+        { "says": "Then it turns north, to show the way to the old grove." }
+      ],
+      "goTo": "end"
+    },
+    "north": {
+      "lines": [
+        { "says": "The bird flies a little way north along the path and waits." },
+        { "says": "Swing at a rat while it crouches. Step aside when a boar paws the ground." }
+      ],
+      "goTo": "end"
+    }
+  }
+}

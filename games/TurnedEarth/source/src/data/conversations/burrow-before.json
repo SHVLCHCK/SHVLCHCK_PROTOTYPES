@@ -1,0 +1,36 @@
+{
+  "$schema": "../../../../../../schemas/conversation.schema.json",
+  "formatVersion": 1,
+  "beginnings": [
+    {
+      "goTo": "hello"
+    }
+  ],
+  "parts": {
+    "hello": {
+      "lines": [
+        {
+          "who": "Grandmother",
+          "says": "I see far in the dark, so I'm coming down with you."
+        },
+        {
+          "who": "Grandmother",
+          "says": "Listen, all of you. A ditch stops the badger. Until it is stuck in one, no blow counts."
+        },
+        {
+          "who": "Grandmother",
+          "says": "First it shows where it will go. Dig the ditch after that. A ditch that is already there, it goes around."
+        },
+        {
+          "who": "Smith",
+          "says": "And when it is stuck, strike while you can! It climbs out after just one turn of ours."
+        },
+        {
+          "who": "Child",
+          "says": "And get out of the way of its charge. Watch the orange tiles."
+        }
+      ],
+      "goTo": "end"
+    }
+  }
+}

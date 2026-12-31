@@ -1,0 +1,28 @@
+{
+  "$schema": "../../../../../../schemas/conversation.schema.json",
+  "formatVersion": 1,
+  "beginnings": [
+    {
+      "goTo": "hello"
+    }
+  ],
+  "parts": {
+    "hello": {
+      "lines": [
+        {
+          "who": "Baker",
+          "says": "Every sack I can count is still mine. Or nearly."
+        },
+        {
+          "who": "Child",
+          "says": "The tracks go back to the burrow. It's hiding!"
+        },
+        {
+          "who": "Grandmother",
+          "says": "Not hiding. Waiting. A badger fights best at home."
+        }
+      ],
+      "goTo": "end"
+    }
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "$schema": "../../../../../../schemas/conversation.schema.json",
+  "formatVersion": 1,
+  "beginnings": [
+    { "needs": ["finished-village-feast"], "goTo": "feast" },
+    { "needs": ["baker-gave-a-cake"], "goTo": "again" },
+    { "goTo": "hello" }
+  ],
+  "parts": {
+    "hello": {
+      "lines": [
+        { "who": "Baker", "says": "There you are! We want to hold the feast, but nobody dares to walk out." },
+        { "who": "Baker", "says": "Win on the green, on the hillside and in the yard. Then open the chest by the well." }
+      ],
+      "goTo": "give"
+    },
+    "give": {
+      "sets": ["heard-about-the-feast", "baker-gave-a-cake"],
+      "lines": [
+        { "who": "Baker", "says": "And take this honey cake to the beekeeper. The garden gate is shut, so you will need the key." }
+      ],
+      "goTo": "end"
+    },
+    "again": {
+      "lines": [
+        { "who": "Baker", "says": "The green is to the west, the hillside to the north and the yard to the east." }
+      ],
+      "goTo": "end"
+    },
+    "feast": {
+      "lines": [
+        { "who": "Baker", "says": "The beekeeper is coming, and the tables are laid. You did it!" }
+      ],
+      "goTo": "end"
+    }
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "items",
+  "description": "Everything that the hero can carry.",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "description": "The path from this file to its schema. The check command and code editors use it.",
+      "type": "string"
+    },
+    "formatVersion": {
+      "description": "The version of this file format. It changes only when older files stop working.",
+      "const": 1
+    },
+    "items": {
+      "description": "The items, by names of your own with lowercase letters, digits and hyphens, such as 'gate-key'. The inventory lists them in this order. Saved games keep these names, so do not change one without a reason.",
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "description": "What it is good for.",
+            "enum": [
+              "key",
+              "quest",
+              "food",
+              "comb"
+            ]
+          },
+          "name": {
+            "description": "Its name, as the player sees it. It has to fit in one line of the inventory.",
+            "type": "string"
+          },
+          "about": {
+            "description": "What the inventory says about it when it is selected.",
+            "type": "string"
+          },
+          "heals": {
+            "description": "How many hits she gets back when she eats it. Only for the kind 'food', which needs it.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          }
+        },
+        "required": [
+          "kind",
+          "name",
+          "about"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "gifts": {
+      "description": "The items that conversations give, by a fact. When a part of a conversation sets the fact and it was not set before, she gets the item.",
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "taken": {
+      "description": "The items that conversations take away, by a fact, in the same way as 'gifts'. All of them go, also when she has several.",
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      }
+    }
+  },
+  "required": [
+    "formatVersion",
+    "items"
+  ],
+  "additionalProperties": false
+}

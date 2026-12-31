@@ -1,0 +1,34 @@
+{
+  "$schema": "../schemas/talk.schema.json",
+  "formatVersion": 1,
+  "startsWithinTiles": 0.6,
+  "conversations": {
+    "beekeeper": "conversations/beekeeper.json",
+    "baker": "conversations/baker.json",
+    "child": "conversations/child.json",
+    "smith": "conversations/smith.json",
+    "grandmother": "conversations/grandmother.json"
+  },
+  "box": {
+    "font": "fonts/plain.json",
+    "designWidth": 1280,
+    "designHeight": 720,
+    "width": 960,
+    "spaceBelow": 24,
+    "margin": 20,
+    "visibleLines": 3,
+    "panel": "#10141fe6",
+    "name": { "lineHeight": 38, "color": "#ffd257" },
+    "text": { "lineHeight": 38, "color": "#ffffff" },
+    "choices": {
+      "width": 560,
+      "spaceBelow": 12,
+      "rowHeight": 46,
+      "text": { "lineHeight": 36, "color": "#c9d1e6" },
+      "selectedColor": "#ffffff",
+      "selectedRowColor": "#4a5f99cc"
+    },
+    "goOnSign": { "width": 24, "color": "#ffd257", "secondsOfBlink": 0.4 },
+    "typing": { "lettersPerSecond": 45, "secondsAfterSentence": 0.2, "secondsPerScrolledLine": 0.08, "secondsBeforeChoosing": 0.25 }
+  }
+}

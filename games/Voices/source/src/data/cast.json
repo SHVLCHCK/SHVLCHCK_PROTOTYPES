@@ -1,0 +1,163 @@
+{
+  "$schema": "../schemas/cast.schema.json",
+  "formatVersion": 1,
+  "speakers": [
+    {
+      "name": "Heroine",
+      "voice": "heroine",
+      "color": "#e8a25a",
+      "echo": "none",
+      "lines": [
+        "Mud again. Mud all the way down.",
+        "I have dug under mountains. I can dig a well.",
+        "There is something in the wall. A jar, and it is sealed!",
+        "Did you hear that? It knew what I do. It said digger.",
+        "Hold the rope, please. With both hands this time."
+      ]
+    },
+    {
+      "name": "Grandmother",
+      "voice": "grandmother",
+      "color": "#cfa9d6",
+      "echo": "none",
+      "lines": [
+        "Sit down, child. The well will still be broken when the soup is gone.",
+        "My own grandmother hummed a song about a honey jar. I never asked why.",
+        "Some things are forgotten because they are old. Some, because somebody was ashamed.",
+        "Break it, then. But think about who should be in the room.",
+        "I am too old for ladders and too curious for bed."
+      ]
+    },
+    {
+      "name": "Smith",
+      "voice": "smith",
+      "color": "#b98a6a",
+      "echo": "none",
+      "lines": [
+        "Four new rungs and a hook. The ladder will hold.",
+        "That jar talked. I was there. I'm not repairing that.",
+        "Good wax, that. Whoever sealed it meant it.",
+        "If the stone moves, you don't. You come up.",
+        "Iron I understand. Jars, no."
+      ]
+    },
+    {
+      "name": "Beekeeper",
+      "voice": "beekeeper",
+      "color": "#e8cf6a",
+      "echo": "none",
+      "lines": [
+        "One, two... eleven hives. And one jar that hums and is not a hive.",
+        "Honey for water? One jar a winter? That is cheap. That is very cheap.",
+        "We owe somebody a great many jars. I have counted.",
+        "Shh. The bees go quiet when the badger is near.",
+        "If it was a promise, then it still is one."
+      ]
+    },
+    {
+      "name": "Baker",
+      "voice": "baker",
+      "color": "#e9b7a0",
+      "echo": "none",
+      "lines": [
+        "A talking pot! And next my oven sings, I suppose.",
+        "No water, no dough. No dough, no bread. No bread, no baker.",
+        "I believe what I can knead.",
+        "All right. I heard it too. Don't tell the smith.",
+        "Take a bun down with you. Nobody should meet the truth hungry."
+      ]
+    },
+    {
+      "name": "Child",
+      "voice": "child",
+      "color": "#8fc7e0",
+      "echo": "none",
+      "lines": [
+        "Can I hold the jar? I won't drop it. I only dropped two today.",
+        "It sounded like me! Only from longer ago.",
+        "Badgers like it when you scratch their ears. The jar said so!",
+        "Is the bottom of the well the top of somewhere else?",
+        "If I whisper into a pot, can I keep it for tomorrow?"
+      ]
+    },
+    {
+      "name": "Badger",
+      "voice": "badger",
+      "color": "#9aa0a8",
+      "echo": "den",
+      "lines": [
+        "You call it your well. My mother dug it.",
+        "One jar of honey, every winter. I can count, little digger. Can you?",
+        "I was not stealing. I was collecting.",
+        "Nobody moves that stone but me. Say it. Say please.",
+        "This honey is thin. Bring a better one next year.",
+        "My claws are cold. That is not the same as sad."
+      ]
+    },
+    {
+      "name": "Jar: the well digger",
+      "voice": "well digger",
+      "color": "#c77b4e",
+      "echo": "jar",
+      "lines": [
+        "If you can hear me, the water is gone again.",
+        "Do not dig straight down. The old stone is below you.",
+        "We did not make this well. We only found it, and we were thirsty.",
+        "My lamp is going out, so I will be short.",
+        "Put your ear to the wall. When it hums, stop digging."
+      ]
+    },
+    {
+      "name": "Jar: the first beekeeper",
+      "voice": "first beekeeper",
+      "color": "#d39a4a",
+      "echo": "jar",
+      "lines": [
+        "Honey for water. One full jar, every winter. That is the promise.",
+        "I gave my word to a badger, and the badger gave me a river.",
+        "Do not send the thin honey. They can tell.",
+        "If the winter is hard, pay first, and eat after.",
+        "I am sealing this with my best wax. Keep it for whoever forgets."
+      ]
+    },
+    {
+      "name": "Jar: a child of long ago",
+      "voice": "child of long ago",
+      "color": "#c98f7a",
+      "echo": "jar",
+      "lines": [
+        "I rode on her back, and nobody believes me.",
+        "She smells like rain and old leaves. She snores.",
+        "We went down where the water sings.",
+        "Promise you will not tell my father.",
+        "When I am big, I will bring her the honey myself."
+      ]
+    },
+    {
+      "name": "Jar: a badger of long ago",
+      "voice": "badger of long ago",
+      "color": "#8d7468",
+      "echo": "jar",
+      "lines": [
+        "Small ones. You talk into pots. So will I.",
+        "We dug until the stone was cold, and then the water came.",
+        "I have no use for your thanks. I have a use for honey.",
+        "One winter there was no jar. We waited. We are still waiting.",
+        "My cubs will ask for what is theirs. Do not call them thieves."
+      ]
+    },
+    {
+      "name": "Jar: the heroine",
+      "voice": "heroine in a jar",
+      "color": "#d9774a",
+      "echo": "jar",
+      "lines": [
+        "Whoever digs here next, hello. I hope you have good boots.",
+        "The badgers dug this well. We forgot it once. Please do not forget it again.",
+        "Leave a jar of honey at the burrow. A full one.",
+        "Go slowly. Listen more than you dig.",
+        "The water was worth it. So were they."
+      ]
+    }
+  ]
+}

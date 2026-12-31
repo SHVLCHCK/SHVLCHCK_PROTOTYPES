@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../../../schemas/story.schema.json",
+  "formatVersion": 1,
+  "scenes": [
+    "story/first-jar.json",
+    "story/the-promise.json",
+    "story/a-childs-secret.json",
+    "story/the-window.json",
+    "story/the-stone.json",
+    "story/honey-for-water.json",
+    "story/a-good-secret.json",
+    "story/deep-water.json",
+    "story/the-last-jar.json",
+    "story/first-snow-together.json",
+    "story/first-snow-in-secret.json",
+    "story/first-snow-alone.json"
+  ]
+}

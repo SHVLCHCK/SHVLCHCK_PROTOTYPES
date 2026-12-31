@@ -1,0 +1,294 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "talk",
+  "description": "Who can be talked to, and how it looks when they talk.",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "description": "The path from this file to its schema. The check command and code editors use it.",
+      "type": "string"
+    },
+    "formatVersion": {
+      "description": "The version of this file format. It changes only when older files stop working.",
+      "const": 1
+    },
+    "startsWithinTiles": {
+      "description": "How far from a villager she can talk, in tiles between the edge of their tile and the box at her feet.",
+      "type": "number",
+      "minimum": 0.05,
+      "maximum": 5
+    },
+    "conversations": {
+      "description": "What each villager says, by the mark of the tile.",
+      "type": "object",
+      "additionalProperties": {
+        "type": "string",
+        "x-dataFile": ".json"
+      }
+    },
+    "box": {
+      "description": "The box with the words, and how fast they appear.",
+      "type": "object",
+      "properties": {
+        "font": {
+          "description": "The font.",
+          "type": "string",
+          "x-dataFile": ".json"
+        },
+        "designWidth": {
+          "description": "The width of the picture that all places and sizes here are for. On other screens the box grows or shrinks.",
+          "type": "number",
+          "minimum": 100,
+          "maximum": 10000
+        },
+        "designHeight": {
+          "description": "The height of that picture.",
+          "type": "number",
+          "minimum": 100,
+          "maximum": 10000
+        },
+        "width": {
+          "description": "The width of the box. It is in the middle of the picture.",
+          "type": "number",
+          "minimum": 50,
+          "maximum": 10000
+        },
+        "spaceBelow": {
+          "description": "The space below the box.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10000
+        },
+        "margin": {
+          "description": "The space between the edges of the box and its words.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1000
+        },
+        "visibleLines": {
+          "description": "How many lines of text are visible at once. A longer text scrolls.",
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 20
+        },
+        "panel": {
+          "description": "The color of the box, and of the one with the choices.",
+          "type": "string",
+          "pattern": "^#([0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+          "patternErrorMessage": "a color such as \"#2b2b2b\", or \"#2b2b2b80\" for one that is half see-through",
+          "format": "color-hex"
+        },
+        "name": {
+          "description": "The name of who speaks, above the text.",
+          "type": "object",
+          "properties": {
+            "lineHeight": {
+              "description": "The distance from one line to the next. The letters are a bit smaller.",
+              "type": "number",
+              "minimum": 0.1,
+              "maximum": 1000
+            },
+            "color": {
+              "description": "The color.",
+              "type": "string",
+              "pattern": "^#([0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+              "patternErrorMessage": "a color such as \"#2b2b2b\", or \"#2b2b2b80\" for one that is half see-through",
+              "format": "color-hex"
+            }
+          },
+          "required": [
+            "lineHeight",
+            "color"
+          ],
+          "additionalProperties": false
+        },
+        "text": {
+          "description": "The words.",
+          "type": "object",
+          "properties": {
+            "lineHeight": {
+              "description": "The distance from one line to the next. The letters are a bit smaller.",
+              "type": "number",
+              "minimum": 0.1,
+              "maximum": 1000
+            },
+            "color": {
+              "description": "The color.",
+              "type": "string",
+              "pattern": "^#([0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+              "patternErrorMessage": "a color such as \"#2b2b2b\", or \"#2b2b2b80\" for one that is half see-through",
+              "format": "color-hex"
+            }
+          },
+          "required": [
+            "lineHeight",
+            "color"
+          ],
+          "additionalProperties": false
+        },
+        "choices": {
+          "description": "The choices, in a box of their own above the right end of the text.",
+          "type": "object",
+          "properties": {
+            "width": {
+              "description": "The width of the box with the choices.",
+              "type": "number",
+              "minimum": 50,
+              "maximum": 10000
+            },
+            "spaceBelow": {
+              "description": "The space between this box and the one with the text.",
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1000
+            },
+            "rowHeight": {
+              "description": "The distance from one choice to the next.",
+              "type": "number",
+              "minimum": 1,
+              "maximum": 1000
+            },
+            "text": {
+              "description": "The words of a choice.",
+              "type": "object",
+              "properties": {
+                "lineHeight": {
+                  "description": "The distance from one line to the next. The letters are a bit smaller.",
+                  "type": "number",
+                  "minimum": 0.1,
+                  "maximum": 1000
+                },
+                "color": {
+                  "description": "The color.",
+                  "type": "string",
+                  "pattern": "^#([0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+                  "patternErrorMessage": "a color such as \"#2b2b2b\", or \"#2b2b2b80\" for one that is half see-through",
+                  "format": "color-hex"
+                }
+              },
+              "required": [
+                "lineHeight",
+                "color"
+              ],
+              "additionalProperties": false
+            },
+            "selectedColor": {
+              "description": "The color of the words of the selected choice.",
+              "type": "string",
+              "pattern": "^#([0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+              "patternErrorMessage": "a color such as \"#2b2b2b\", or \"#2b2b2b80\" for one that is half see-through",
+              "format": "color-hex"
+            },
+            "selectedRowColor": {
+              "description": "The color behind the selected choice.",
+              "type": "string",
+              "pattern": "^#([0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+              "patternErrorMessage": "a color such as \"#2b2b2b\", or \"#2b2b2b80\" for one that is half see-through",
+              "format": "color-hex"
+            }
+          },
+          "required": [
+            "width",
+            "spaceBelow",
+            "rowHeight",
+            "text",
+            "selectedColor",
+            "selectedRowColor"
+          ],
+          "additionalProperties": false
+        },
+        "goOnSign": {
+          "description": "The small triangle that shows when the button leads on.",
+          "type": "object",
+          "properties": {
+            "width": {
+              "description": "Its width. It is half as high.",
+              "type": "number",
+              "minimum": 1,
+              "maximum": 1000
+            },
+            "color": {
+              "description": "Its color.",
+              "type": "string",
+              "pattern": "^#([0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+              "patternErrorMessage": "a color such as \"#2b2b2b\", or \"#2b2b2b80\" for one that is half see-through",
+              "format": "color-hex"
+            },
+            "secondsOfBlink": {
+              "description": "How long it shows and then does not show, in seconds each.",
+              "type": "number",
+              "minimum": 0.02,
+              "maximum": 10
+            }
+          },
+          "required": [
+            "width",
+            "color",
+            "secondsOfBlink"
+          ],
+          "additionalProperties": false
+        },
+        "typing": {
+          "description": "How fast the words appear.",
+          "type": "object",
+          "properties": {
+            "lettersPerSecond": {
+              "description": "How many letters appear in one second.",
+              "type": "number",
+              "minimum": 1,
+              "maximum": 10000
+            },
+            "secondsAfterSentence": {
+              "description": "How long it waits after the end of a sentence, in seconds.",
+              "type": "number",
+              "minimum": 0,
+              "maximum": 5
+            },
+            "secondsPerScrolledLine": {
+              "description": "How long a long text takes to scroll by one line, in seconds.",
+              "type": "number",
+              "minimum": 0,
+              "maximum": 5
+            },
+            "secondsBeforeChoosing": {
+              "description": "How long the choices show before one can be chosen, in seconds. So nobody chooses by accident who only wants to read on.",
+              "type": "number",
+              "minimum": 0,
+              "maximum": 5
+            }
+          },
+          "required": [
+            "lettersPerSecond",
+            "secondsAfterSentence",
+            "secondsPerScrolledLine",
+            "secondsBeforeChoosing"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "font",
+        "designWidth",
+        "designHeight",
+        "width",
+        "spaceBelow",
+        "margin",
+        "visibleLines",
+        "panel",
+        "name",
+        "text",
+        "choices",
+        "goOnSign",
+        "typing"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "formatVersion",
+    "startsWithinTiles",
+    "conversations",
+    "box"
+  ],
+  "additionalProperties": false
+}

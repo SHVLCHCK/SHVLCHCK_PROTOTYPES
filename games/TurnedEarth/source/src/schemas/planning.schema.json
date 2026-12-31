@@ -1,0 +1,309 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "planning",
+  "description": "How the computer plans its turns.",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "description": "The path from this file to its schema. The check command and code editors use it.",
+      "type": "string"
+    },
+    "formatVersion": {
+      "description": "The version of this file format. It changes only when older files stop working.",
+      "const": 3
+    },
+    "level": {
+      "description": "How well the computer plays when the game starts. The player can change it in the pause menu.",
+      "enum": [
+        "easy",
+        "normal",
+        "hard"
+      ]
+    },
+    "levels": {
+      "description": "How much the computer compares. It never gets other rules, more hearts or more steps.",
+      "type": "object",
+      "properties": {
+        "easy": {
+          "description": "The level for beginners.",
+          "type": "object",
+          "properties": {
+            "plansKept": {
+              "description": "How many beginnings of a turn it keeps after everything that somebody does.",
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 1000
+            },
+            "plansAnswered": {
+              "description": "For how many whole turns it imagines the best answer of the player. 0 does not think about an answer.",
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1000
+            },
+            "answersKept": {
+              "description": "How many beginnings of an answer it keeps. Without answers it does not matter.",
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 1000
+            },
+            "mostSituations": {
+              "description": "How many situations it looks at in one turn at the most. Divided by 'situationsPerStep' and by 60, this is how many seconds it thinks.",
+              "type": "integer",
+              "minimum": 100,
+              "maximum": 10000000
+            }
+          },
+          "required": [
+            "plansKept",
+            "plansAnswered",
+            "answersKept",
+            "mostSituations"
+          ],
+          "additionalProperties": false
+        },
+        "normal": {
+          "description": "The level for most players.",
+          "type": "object",
+          "properties": {
+            "plansKept": {
+              "description": "How many beginnings of a turn it keeps after everything that somebody does.",
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 1000
+            },
+            "plansAnswered": {
+              "description": "For how many whole turns it imagines the best answer of the player. 0 does not think about an answer.",
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1000
+            },
+            "answersKept": {
+              "description": "How many beginnings of an answer it keeps. Without answers it does not matter.",
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 1000
+            },
+            "mostSituations": {
+              "description": "How many situations it looks at in one turn at the most. Divided by 'situationsPerStep' and by 60, this is how many seconds it thinks.",
+              "type": "integer",
+              "minimum": 100,
+              "maximum": 10000000
+            }
+          },
+          "required": [
+            "plansKept",
+            "plansAnswered",
+            "answersKept",
+            "mostSituations"
+          ],
+          "additionalProperties": false
+        },
+        "hard": {
+          "description": "The level for whoever wins on the others.",
+          "type": "object",
+          "properties": {
+            "plansKept": {
+              "description": "How many beginnings of a turn it keeps after everything that somebody does.",
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 1000
+            },
+            "plansAnswered": {
+              "description": "For how many whole turns it imagines the best answer of the player. 0 does not think about an answer.",
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1000
+            },
+            "answersKept": {
+              "description": "How many beginnings of an answer it keeps. Without answers it does not matter.",
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 1000
+            },
+            "mostSituations": {
+              "description": "How many situations it looks at in one turn at the most. Divided by 'situationsPerStep' and by 60, this is how many seconds it thinks.",
+              "type": "integer",
+              "minimum": 100,
+              "maximum": 10000000
+            }
+          },
+          "required": [
+            "plansKept",
+            "plansAnswered",
+            "answersKept",
+            "mostSituations"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "easy",
+        "normal",
+        "hard"
+      ],
+      "additionalProperties": false
+    },
+    "situationsPerStep": {
+      "description": "How many situations it looks at in one step of the game, of which there are 60 in a second. More makes it think for a shorter time, but too many make the picture stutter.",
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 100000
+    },
+    "almostEqual": {
+      "description": "How far a plan may be below the best one, so that chance can still choose it. 0 always takes the best one.",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 100000
+    },
+    "attackPercent": {
+      "description": "How much the hearts of the others count, in percent, compared with the own ones. More than 100 makes the computer attack instead of waiting.",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000
+    },
+    "laterPercent": {
+      "description": "How much danger counts, in percent, for a side that can still go away before anybody strikes.",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "farthestSteps": {
+      "description": "More steps to the goal than this do not make a situation worse.",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000
+    },
+    "nearSteps": {
+      "description": "How many tiles away a friend counts as near.",
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 100
+    },
+    "patientRounds": {
+      "description": "For how many rounds everybody is as careful as 'cautionPercent' says. Afterwards they dare more and more, so that every battle ends.",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000
+    },
+    "cautionLostEachRound": {
+      "description": "How much of their caution everybody loses in each round after 'patientRounds', in percent. 0 never makes them bolder.",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "pieces": {
+      "description": "What is important to everybody, by the names in pieces.json. Only the relations between the numbers count. The villagers are here too, because the computer imagines what they answer.",
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "standing": {
+            "description": "What it is worth that one of them is not out.",
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 10000
+          },
+          "heart": {
+            "description": "What each of their hearts is worth.",
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 10000
+          },
+          "missedTurn": {
+            "description": "What a turn is worth that they miss. When they only cannot go, it counts half.",
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 10000
+          },
+          "cautionPercent": {
+            "description": "How careful they are: how much of what they could lose in the next turn counts, in percent. Somebody who dares a lot has a small number.",
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000
+          },
+          "stepToGoal": {
+            "description": "What each step costs that is missing until they can strike somebody.",
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 10000
+          },
+          "friendNear": {
+            "description": "What it is worth to them to have a friend near.",
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 10000
+          }
+        },
+        "required": [
+          "standing",
+          "heart",
+          "missedTurn",
+          "cautionPercent",
+          "stepToGoal",
+          "friendNear"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "goals": {
+      "description": "What is important about the goal of a battle, for whichever side plans.",
+      "type": "object",
+      "properties": {
+        "won": {
+          "description": "What it is worth that the battle is won.",
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100000
+        },
+        "sack": {
+          "description": "What a sack of grain that is gone costs the villagers, and is worth to the raiders.",
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10000
+        },
+        "holeClosed": {
+          "description": "What a closed hole is worth to the villagers.",
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10000
+        },
+        "stepToGrain": {
+          "description": "What each step costs that a raider is from the grain.",
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10000
+        },
+        "stepToHole": {
+          "description": "What each step costs that whoever digs is from the next open hole.",
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10000
+        }
+      },
+      "required": [
+        "won",
+        "sack",
+        "holeClosed",
+        "stepToGrain",
+        "stepToHole"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "formatVersion",
+    "level",
+    "levels",
+    "situationsPerStep",
+    "almostEqual",
+    "attackPercent",
+    "laterPercent",
+    "farthestSteps",
+    "nearSteps",
+    "patientRounds",
+    "cautionLostEachRound",
+    "pieces",
+    "goals"
+  ],
+  "additionalProperties": false
+}

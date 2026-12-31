@@ -1,0 +1,6 @@
+{
+  "$schema": "../schemas/battles.schema.json",
+  "formatVersion": 3,
+  "battles": ["battles/orchard.json", "battles/mill.json", "battles/burrow.json"],
+  "badger": "battles/burrow.json"
+}

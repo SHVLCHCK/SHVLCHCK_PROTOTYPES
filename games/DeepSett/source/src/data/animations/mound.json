@@ -1,0 +1,57 @@
+{
+  "$schema": "../../../../../../schemas/animations.schema.json",
+  "formatVersion": 1,
+  "picture": "art/mound.png",
+  "pixelsPerUnit": 32,
+  "frame": { "width": 96, "height": 80, "originX": 48, "originY": 52 },
+  "animations": {
+    "move-down": {
+      "framesPerSecond": 18,
+      "repeats": true,
+      "moments": [],
+      "cells": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+    },
+    "move-right": {
+      "framesPerSecond": 18,
+      "repeats": true,
+      "moments": [],
+      "cells": [10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+    },
+    "move-up": {
+      "framesPerSecond": 18,
+      "repeats": true,
+      "moments": [],
+      "cells": [20, 21, 22, 23, 24, 25, 26, 27, 28, 29]
+    },
+    "move-left": {
+      "framesPerSecond": 18,
+      "repeats": true,
+      "moments": [],
+      "cells": [30, 31, 32, 33, 34, 35, 36, 37, 38, 39]
+    },
+    "shake-down": {
+      "framesPerSecond": 24,
+      "repeats": true,
+      "moments": [],
+      "cells": [40, 41, 42, 43, 44, 45]
+    },
+    "shake-right": {
+      "framesPerSecond": 24,
+      "repeats": true,
+      "moments": [],
+      "cells": [46, 47, 48, 49, 50, 51]
+    },
+    "shake-up": {
+      "framesPerSecond": 24,
+      "repeats": true,
+      "moments": [],
+      "cells": [52, 53, 54, 55, 56, 57]
+    },
+    "shake-left": {
+      "framesPerSecond": 24,
+      "repeats": true,
+      "moments": [],
+      "cells": [58, 59, 60, 61, 62, 63]
+    }
+  }
+}

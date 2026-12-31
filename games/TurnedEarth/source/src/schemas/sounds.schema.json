@@ -1,0 +1,538 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "sounds",
+  "description": "What is heard, and how loud.",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "description": "The path from this file to its schema. The check command and code editors use it.",
+      "type": "string"
+    },
+    "formatVersion": {
+      "description": "The version of this file format. It changes only when older files stop working.",
+      "const": 1
+    },
+    "pitchRange": {
+      "description": "By how much a repeated sound can be higher or lower, from 0 for none.",
+      "type": "number",
+      "minimum": 0,
+      "maximum": 0.5
+    },
+    "tilesBetweenSteps": {
+      "description": "How far somebody walks from one step to the next, in tiles.",
+      "type": "number",
+      "minimum": 0.10000000149011612,
+      "maximum": 10
+    },
+    "secondsBetweenLetters": {
+      "description": "At least this much time passes between two sounds of a voice, in seconds.",
+      "type": "number",
+      "minimum": 0.009999999776482582,
+      "maximum": 1
+    },
+    "voicePitches": {
+      "description": "How high each one speaks, by their name as the conversations write it.",
+      "type": "object",
+      "additionalProperties": {
+        "type": "number"
+      }
+    },
+    "strikes": {
+      "description": "The blow of each kind of piece, by its name in pieces.json or badger.json.",
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "file": {
+            "description": "The sound file.",
+            "type": "string",
+            "x-dataFile": ".wav"
+          },
+          "volume": {
+            "description": "The volume, from 0 for silent to 1 for as loud as in the file.",
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          }
+        },
+        "required": [
+          "file",
+          "volume"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "specials": {
+      "description": "The special of each kind of piece that has one, by its name in pieces.json.",
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "file": {
+            "description": "The sound file.",
+            "type": "string",
+            "x-dataFile": ".wav"
+          },
+          "volume": {
+            "description": "The volume, from 0 for silent to 1 for as loud as in the file.",
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          }
+        },
+        "required": [
+          "file",
+          "volume"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "choose": {
+      "description": "When somebody is chosen.",
+      "type": "object",
+      "properties": {
+        "file": {
+          "description": "The sound file.",
+          "type": "string",
+          "x-dataFile": ".wav"
+        },
+        "volume": {
+          "description": "The volume, from 0 for silent to 1 for as loud as in the file.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      },
+      "required": [
+        "file",
+        "volume"
+      ],
+      "additionalProperties": false
+    },
+    "step": {
+      "description": "A step.",
+      "type": "object",
+      "properties": {
+        "file": {
+          "description": "The sound file.",
+          "type": "string",
+          "x-dataFile": ".wav"
+        },
+        "volume": {
+          "description": "The volume, from 0 for silent to 1 for as loud as in the file.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      },
+      "required": [
+        "file",
+        "volume"
+      ],
+      "additionalProperties": false
+    },
+    "dig": {
+      "description": "A shovel enters the earth.",
+      "type": "object",
+      "properties": {
+        "file": {
+          "description": "The sound file.",
+          "type": "string",
+          "x-dataFile": ".wav"
+        },
+        "volume": {
+          "description": "The volume, from 0 for silent to 1 for as loud as in the file.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      },
+      "required": [
+        "file",
+        "volume"
+      ],
+      "additionalProperties": false
+    },
+    "throwEarth": {
+      "description": "The earth is thrown.",
+      "type": "object",
+      "properties": {
+        "file": {
+          "description": "The sound file.",
+          "type": "string",
+          "x-dataFile": ".wav"
+        },
+        "volume": {
+          "description": "The volume, from 0 for silent to 1 for as loud as in the file.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      },
+      "required": [
+        "file",
+        "volume"
+      ],
+      "additionalProperties": false
+    },
+    "dazed": {
+      "description": "A boar is dazed.",
+      "type": "object",
+      "properties": {
+        "file": {
+          "description": "The sound file.",
+          "type": "string",
+          "x-dataFile": ".wav"
+        },
+        "volume": {
+          "description": "The volume, from 0 for silent to 1 for as loud as in the file.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      },
+      "required": [
+        "file",
+        "volume"
+      ],
+      "additionalProperties": false
+    },
+    "out": {
+      "description": "Somebody is out.",
+      "type": "object",
+      "properties": {
+        "file": {
+          "description": "The sound file.",
+          "type": "string",
+          "x-dataFile": ".wav"
+        },
+        "volume": {
+          "description": "The volume, from 0 for silent to 1 for as loud as in the file.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      },
+      "required": [
+        "file",
+        "volume"
+      ],
+      "additionalProperties": false
+    },
+    "announce": {
+      "description": "The badger says what it will do.",
+      "type": "object",
+      "properties": {
+        "file": {
+          "description": "The sound file.",
+          "type": "string",
+          "x-dataFile": ".wav"
+        },
+        "volume": {
+          "description": "The volume, from 0 for silent to 1 for as loud as in the file.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      },
+      "required": [
+        "file",
+        "volume"
+      ],
+      "additionalProperties": false
+    },
+    "charge": {
+      "description": "The badger charges.",
+      "type": "object",
+      "properties": {
+        "file": {
+          "description": "The sound file.",
+          "type": "string",
+          "x-dataFile": ".wav"
+        },
+        "volume": {
+          "description": "The volume, from 0 for silent to 1 for as loud as in the file.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      },
+      "required": [
+        "file",
+        "volume"
+      ],
+      "additionalProperties": false
+    },
+    "burst": {
+      "description": "The badger bursts up.",
+      "type": "object",
+      "properties": {
+        "file": {
+          "description": "The sound file.",
+          "type": "string",
+          "x-dataFile": ".wav"
+        },
+        "volume": {
+          "description": "The volume, from 0 for silent to 1 for as loud as in the file.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      },
+      "required": [
+        "file",
+        "volume"
+      ],
+      "additionalProperties": false
+    },
+    "stuck": {
+      "description": "The badger is stuck in a ditch.",
+      "type": "object",
+      "properties": {
+        "file": {
+          "description": "The sound file.",
+          "type": "string",
+          "x-dataFile": ".wav"
+        },
+        "volume": {
+          "description": "The volume, from 0 for silent to 1 for as loud as in the file.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      },
+      "required": [
+        "file",
+        "volume"
+      ],
+      "additionalProperties": false
+    },
+    "digIn": {
+      "description": "The badger digs itself in.",
+      "type": "object",
+      "properties": {
+        "file": {
+          "description": "The sound file.",
+          "type": "string",
+          "x-dataFile": ".wav"
+        },
+        "volume": {
+          "description": "The volume, from 0 for silent to 1 for as loud as in the file.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      },
+      "required": [
+        "file",
+        "volume"
+      ],
+      "additionalProperties": false
+    },
+    "climbOut": {
+      "description": "The badger climbs out.",
+      "type": "object",
+      "properties": {
+        "file": {
+          "description": "The sound file.",
+          "type": "string",
+          "x-dataFile": ".wav"
+        },
+        "volume": {
+          "description": "The volume, from 0 for silent to 1 for as loud as in the file.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      },
+      "required": [
+        "file",
+        "volume"
+      ],
+      "additionalProperties": false
+    },
+    "cloud": {
+      "description": "The badger leaves a stink cloud.",
+      "type": "object",
+      "properties": {
+        "file": {
+          "description": "The sound file.",
+          "type": "string",
+          "x-dataFile": ".wav"
+        },
+        "volume": {
+          "description": "The volume, from 0 for silent to 1 for as loud as in the file.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      },
+      "required": [
+        "file",
+        "volume"
+      ],
+      "additionalProperties": false
+    },
+    "newRound": {
+      "description": "A new round begins.",
+      "type": "object",
+      "properties": {
+        "file": {
+          "description": "The sound file.",
+          "type": "string",
+          "x-dataFile": ".wav"
+        },
+        "volume": {
+          "description": "The volume, from 0 for silent to 1 for as loud as in the file.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      },
+      "required": [
+        "file",
+        "volume"
+      ],
+      "additionalProperties": false
+    },
+    "won": {
+      "description": "A battle is won.",
+      "type": "object",
+      "properties": {
+        "file": {
+          "description": "The sound file.",
+          "type": "string",
+          "x-dataFile": ".wav"
+        },
+        "volume": {
+          "description": "The volume, from 0 for silent to 1 for as loud as in the file.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      },
+      "required": [
+        "file",
+        "volume"
+      ],
+      "additionalProperties": false
+    },
+    "lost": {
+      "description": "A battle is lost.",
+      "type": "object",
+      "properties": {
+        "file": {
+          "description": "The sound file.",
+          "type": "string",
+          "x-dataFile": ".wav"
+        },
+        "volume": {
+          "description": "The volume, from 0 for silent to 1 for as loud as in the file.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      },
+      "required": [
+        "file",
+        "volume"
+      ],
+      "additionalProperties": false
+    },
+    "menuMove": {
+      "description": "Another line of a menu is selected.",
+      "type": "object",
+      "properties": {
+        "file": {
+          "description": "The sound file.",
+          "type": "string",
+          "x-dataFile": ".wav"
+        },
+        "volume": {
+          "description": "The volume, from 0 for silent to 1 for as loud as in the file.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      },
+      "required": [
+        "file",
+        "volume"
+      ],
+      "additionalProperties": false
+    },
+    "menuSelect": {
+      "description": "A line of a menu is chosen.",
+      "type": "object",
+      "properties": {
+        "file": {
+          "description": "The sound file.",
+          "type": "string",
+          "x-dataFile": ".wav"
+        },
+        "volume": {
+          "description": "The volume, from 0 for silent to 1 for as loud as in the file.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      },
+      "required": [
+        "file",
+        "volume"
+      ],
+      "additionalProperties": false
+    },
+    "talk": {
+      "description": "The voice of whoever speaks.",
+      "type": "object",
+      "properties": {
+        "file": {
+          "description": "The sound file.",
+          "type": "string",
+          "x-dataFile": ".wav"
+        },
+        "volume": {
+          "description": "The volume, from 0 for silent to 1 for as loud as in the file.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      },
+      "required": [
+        "file",
+        "volume"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "formatVersion",
+    "pitchRange",
+    "tilesBetweenSteps",
+    "secondsBetweenLetters",
+    "voicePitches",
+    "strikes",
+    "specials",
+    "choose",
+    "step",
+    "dig",
+    "throwEarth",
+    "dazed",
+    "out",
+    "announce",
+    "charge",
+    "burst",
+    "stuck",
+    "digIn",
+    "climbOut",
+    "cloud",
+    "newRound",
+    "won",
+    "lost",
+    "menuMove",
+    "menuSelect",
+    "talk"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,18 @@
+{
+  "$schema": "../schemas/vibrations.schema.json",
+  "formatVersion": 1,
+  "lightTap": [{ "slow": 0, "quick": 0.35, "seconds": 0.08 }],
+  "smallHit": [{ "slow": 0.35, "quick": 0.45, "seconds": 0.12 }],
+  "heavyBlow": [
+    { "slow": 1, "quick": 0.6, "seconds": 0.12 },
+    { "slow": 0.7, "quick": 0, "seconds": 0.35 }
+  ],
+  "slowMotor": [{ "slow": 0.7, "quick": 0, "seconds": 1 }],
+  "quickMotor": [{ "slow": 0, "quick": 0.7, "seconds": 1 }],
+  "longShudder": [{ "slow": 0.6, "quick": 0.4, "seconds": 5 }],
+  "severalAtOnce": [
+    { "slow": 0.3, "quick": 0.2, "seconds": 1.2 },
+    { "slow": 0.6, "quick": 0, "seconds": 0.6 },
+    { "slow": 1, "quick": 1, "seconds": 0.2 }
+  ]
+}

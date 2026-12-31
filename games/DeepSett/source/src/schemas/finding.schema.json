@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "finding",
+  "description": "How the hero digs and opens things. Distances are in tiles, and times in seconds.",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "description": "The path from this file to its schema. The check command and code editors use it.",
+      "type": "string"
+    },
+    "formatVersion": {
+      "description": "The version of this file format. It changes only when older files stop working.",
+      "const": 1
+    },
+    "opensWithinTiles": {
+      "description": "How far from a chest or a door she can open it, in tiles between the edge of its tile and the box at her feet.",
+      "type": "number",
+      "minimum": 0.05,
+      "maximum": 5
+    },
+    "tilesAheadToDig": {
+      "description": "How far ahead of the middle of her box she digs. When nothing there can be dug, she digs the tile below her.",
+      "type": "number",
+      "minimum": 0,
+      "maximum": 3
+    },
+    "secondsBeforeDug": {
+      "description": "How long it takes from the button until the hole is there. Being hit meanwhile stops her, and a roll does too.",
+      "type": "number",
+      "minimum": 0.02,
+      "maximum": 5
+    },
+    "secondsAfterDug": {
+      "description": "How long she needs after that until she can walk again.",
+      "type": "number",
+      "minimum": 0,
+      "maximum": 5
+    }
+  },
+  "required": [
+    "formatVersion",
+    "opensWithinTiles",
+    "tilesAheadToDig",
+    "secondsBeforeDug",
+    "secondsAfterDug"
+  ],
+  "additionalProperties": false
+}

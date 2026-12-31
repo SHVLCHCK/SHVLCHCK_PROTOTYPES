@@ -1,0 +1,11 @@
+{
+  "$schema": "../../../../schemas/boss-bar.schema.json",
+  "formatVersion": 1,
+  "widthShare": 0.7,
+  "heightShare": 0.02,
+  "upShare": 0.11,
+  "gapShare": 0.006,
+  "left": "#ff7a3c",
+  "lost": "#3a2a30",
+  "panel": "#10141ec0"
+}

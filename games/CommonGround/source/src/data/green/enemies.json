@@ -1,0 +1,63 @@
+{
+  "$schema": "../../../../../schemas/enemies.schema.json",
+  "formatVersion": 1,
+  "makesRoom": { "tilesApart": 0.12, "tilesPerSecond": 2.5 },
+  "mostAttackersAtOnce": 4,
+  "things": { "heart": { "fliesWithinTiles": 1.6, "tilesPerSecond": 9, "seconds": 14 } },
+  "enemies": {
+    "rat": {
+      "health": 2,
+      "box": { "tilesWide": 0.6, "tilesHigh": 0.4 },
+      "goes": { "kind": "walk", "tilesPerSecond": 3.6, "varies": 0.12, "secondsToFullSpeed": 0.12 },
+      "mostAttackersAtOnce": 2,
+      "waitsAtTiles": 2,
+      "attacks": [{ "move": "leap", "withinTiles": 2.1 }],
+      "secondsBetweenAttacks": { "least": 0.2, "most": 0.9 },
+      "whenHit": { "dazedSeconds": 0.4, "stopsMove": true },
+      "beatenSeconds": 0.4,
+      "leaves": { "thing": "heart", "chance": 0.06 }
+    },
+    "boar": {
+      "health": 4,
+      "box": { "tilesWide": 0.95, "tilesHigh": 0.6 },
+      "goes": { "kind": "walk", "tilesPerSecond": 2.4, "secondsToFullSpeed": 0.25 },
+      "before": { "kind": "stroll", "tiles": 2, "secondsOfRest": { "least": 1.5, "most": 4 } },
+      "notices": { "withinTiles": 6.5, "givesUpBeyondTiles": 13 },
+      "mostAttackersAtOnce": 1,
+      "waitsAtTiles": 3.6,
+      "attacks": [{ "move": "charge", "withinTiles": 4.4 }],
+      "secondsBetweenAttacks": { "least": 0.6, "most": 1.6 },
+      "whenHit": { "dazedSeconds": 0.25, "stopsMove": false, "pushShare": 0.43 },
+      "beatenSeconds": 0.4,
+      "leaves": { "thing": "heart", "chance": 0.7 }
+    },
+    "toad": {
+      "health": 2,
+      "box": { "tilesWide": 0.75, "tilesHigh": 0.45 },
+      "goes": { "kind": "walk", "tilesPerSecond": 1.8, "secondsToFullSpeed": 0.15 },
+      "before": { "kind": "stroll", "tiles": 1, "secondsOfRest": { "least": 1.5, "most": 4 } },
+      "notices": { "withinTiles": 6, "givesUpBeyondTiles": 11 },
+      "mostAttackersAtOnce": 1,
+      "waitsAtTiles": 4,
+      "attacks": [{ "move": "spit", "withinTiles": 4.7 }],
+      "secondsBetweenAttacks": { "least": 1, "most": 2 },
+      "whenHit": { "dazedSeconds": 0.5, "stopsMove": true, "pushShare": 1.14 },
+      "beatenSeconds": 0.4,
+      "leaves": { "thing": "heart", "chance": 0.3 }
+    },
+    "badger": {
+      "box": { "tilesWide": 2, "tilesHigh": 1.25 },
+      "goes": { "kind": "walk", "tilesPerSecond": 2.4, "secondsToFullSpeed": 0.3 },
+      "waitsAtTiles": 5,
+      "onlyHitWhenOpen": true,
+      "gameBegins": ["stuck"],
+      "whenHit": { "dazedSeconds": 0, "stopsMove": false },
+      "beatenSeconds": 1.8,
+      "stages": [
+        { "health": 8, "beginsWith": "roar", "moves": ["badger-charge", "badger-charge", "dig"], "secondsBetweenMoves": 1.8, "tempo": 1 },
+        { "health": 10, "beginsWith": "roar", "moves": ["dig", "badger-charge", "badger-charge"], "secondsBetweenMoves": 1.5, "tempo": 1.15 },
+        { "health": 12, "beginsWith": "roar", "moves": ["dig-and-stink", "badger-charge"], "secondsBetweenMoves": 1.3, "tempo": 1.35 }
+      ]
+    }
+  }
+}

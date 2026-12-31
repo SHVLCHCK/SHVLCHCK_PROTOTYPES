@@ -1,0 +1,634 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "sounds",
+  "description": "The sounds of the game.",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "description": "The path from this file to its schema. The check command and code editors use it.",
+      "type": "string"
+    },
+    "formatVersion": {
+      "description": "The version of this file format. It changes only when older files stop working.",
+      "const": 1
+    },
+    "engine": {
+      "description": "The engine of the player's car.",
+      "type": "object",
+      "properties": {
+        "running": {
+          "description": "The sound that is always there. It repeats, so its end has to fit to its beginning.",
+          "type": "object",
+          "properties": {
+            "file": {
+              "description": "The sound file.",
+              "type": "string",
+              "x-dataFile": ".wav"
+            },
+            "volume": {
+              "description": "The volume, from 0 for silent to 1 for as loud as in the file.",
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            }
+          },
+          "required": [
+            "file",
+            "volume"
+          ],
+          "additionalProperties": false
+        },
+        "pulling": {
+          "description": "The sound that joins it while the engine pulls. It repeats too.",
+          "type": "object",
+          "properties": {
+            "file": {
+              "description": "The sound file.",
+              "type": "string",
+              "x-dataFile": ".wav"
+            },
+            "volume": {
+              "description": "The volume, from 0 for silent to 1 for as loud as in the file.",
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            }
+          },
+          "required": [
+            "file",
+            "volume"
+          ],
+          "additionalProperties": false
+        },
+        "lowestPitch": {
+          "description": "How high both sound when the engine would stand still. 1 is as in the files, and 0.5 is one octave lower.",
+          "type": "number",
+          "minimum": 0.125,
+          "maximum": 8
+        },
+        "highestPitch": {
+          "description": "How high both sound at the top speed of a gear. Above 1, very bright sounds get false tones, so files for high pitches need low tones.",
+          "type": "number",
+          "minimum": 0.125,
+          "maximum": 8
+        },
+        "idleRevs": {
+          "description": "How fast the engine turns when the car stands, from 0 to 1. 1 is the top speed of a gear.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "launchRevs": {
+          "description": "How fast it turns at least with the full throttle, so that it does not begin at the bottom when the car drives off.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "freeRevs": {
+          "description": "How fast it turns with the full throttle when nothing holds it: in the countdown and in the air.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "secondsToTurn": {
+          "description": "How long it needs for most of the way to another speed, in seconds. It makes a new gear sound soft.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 5
+        },
+        "secondsToPull": {
+          "description": "How long the pulling sound needs for most of the way to its volume.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 5
+        },
+        "slowShare": {
+          "description": "How loud the engine is when it would stand still, as a part of its volume at the top speed of a gear.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      },
+      "required": [
+        "running",
+        "pulling",
+        "lowestPitch",
+        "highestPitch",
+        "idleRevs",
+        "launchRevs",
+        "freeRevs",
+        "secondsToTurn",
+        "secondsToPull",
+        "slowShare"
+      ],
+      "additionalProperties": false
+    },
+    "otherCars": {
+      "description": "The engines of the other cars.",
+      "type": "object",
+      "properties": {
+        "sound": {
+          "description": "Their sound, beside the player. It repeats.",
+          "type": "object",
+          "properties": {
+            "file": {
+              "description": "The sound file.",
+              "type": "string",
+              "x-dataFile": ".wav"
+            },
+            "volume": {
+              "description": "The volume, from 0 for silent to 1 for as loud as in the file.",
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            }
+          },
+          "required": [
+            "file",
+            "volume"
+          ],
+          "additionalProperties": false
+        },
+        "farthestDistance": {
+          "description": "From this distance on, a car is silent, in meters.",
+          "type": "number",
+          "minimum": 1,
+          "maximum": 10000
+        },
+        "sideWidth": {
+          "description": "How far to the side a car beside the player is heard. 0 is always in the middle, and 1 is only on that side.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "pitchStep": {
+          "description": "How much higher each car sounds than the one before, as a part of its pitch. Without it, several cars sound like one.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "soundSpeed": {
+          "description": "How fast sound travels, in meters per second. The real value is 340. With less, a car that drives past changes its pitch more.",
+          "type": "number",
+          "minimum": 100,
+          "maximum": 100000
+        }
+      },
+      "required": [
+        "sound",
+        "farthestDistance",
+        "sideWidth",
+        "pitchStep",
+        "soundSpeed"
+      ],
+      "additionalProperties": false
+    },
+    "tires": {
+      "description": "The tires of the player's car.",
+      "type": "object",
+      "properties": {
+        "sliding": {
+          "description": "Tires that slide on a hard road. It repeats.",
+          "type": "object",
+          "properties": {
+            "file": {
+              "description": "The sound file.",
+              "type": "string",
+              "x-dataFile": ".wav"
+            },
+            "volume": {
+              "description": "The volume, from 0 for silent to 1 for as loud as in the file.",
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            }
+          },
+          "required": [
+            "file",
+            "volume"
+          ],
+          "additionalProperties": false
+        },
+        "loose": {
+          "description": "Tires on loose ground, which is every ground with a 'dustColor' in roads.json. It repeats.",
+          "type": "object",
+          "properties": {
+            "file": {
+              "description": "The sound file.",
+              "type": "string",
+              "x-dataFile": ".wav"
+            },
+            "volume": {
+              "description": "The volume, from 0 for silent to 1 for as loud as in the file.",
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            }
+          },
+          "required": [
+            "file",
+            "volume"
+          ],
+          "additionalProperties": false
+        },
+        "slowestSpeed": {
+          "description": "At this speed and below, both are silent, in meters per second.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1000
+        },
+        "fullSpeed": {
+          "description": "At this speed and above, they are as loud and as high as they get.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1000
+        },
+        "smallestSlip": {
+          "description": "With this much slip and below, a hard road is silent. Slip is the speed to the side as a part of the speed ahead.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10
+        },
+        "fullSlip": {
+          "description": "With this much slip and above, sliding is as loud as it gets.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10
+        },
+        "rollingShare": {
+          "description": "How loud loose ground is without any slip, as a part of its volume.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "lowestPitch": {
+          "description": "How high they sound at the slowest speed.",
+          "type": "number",
+          "minimum": 0.125,
+          "maximum": 8
+        },
+        "highestPitch": {
+          "description": "How high they sound at the full speed.",
+          "type": "number",
+          "minimum": 0.125,
+          "maximum": 8
+        },
+        "fadeSeconds": {
+          "description": "How long they take from silent to their full volume or back, in seconds.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 5
+        }
+      },
+      "required": [
+        "sliding",
+        "loose",
+        "slowestSpeed",
+        "fullSpeed",
+        "smallestSlip",
+        "fullSlip",
+        "rollingShare",
+        "lowestPitch",
+        "highestPitch",
+        "fadeSeconds"
+      ],
+      "additionalProperties": false
+    },
+    "hits": {
+      "description": "What the player's car hits.",
+      "type": "object",
+      "properties": {
+        "weakestHit": {
+          "description": "A hit that changes the car's speed by less than this is silent, in meters per second.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1000
+        },
+        "strongestHit": {
+          "description": "A hit that changes the car's speed by this much or more has the full volume.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1000
+        },
+        "quietestShare": {
+          "description": "How loud the weakest hit is, as a part of the full volume.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "weakestPitch": {
+          "description": "How high the weakest hit sounds.",
+          "type": "number",
+          "minimum": 0.125,
+          "maximum": 8
+        },
+        "strongestPitch": {
+          "description": "How high the strongest hit sounds. Less than the weakest one makes hard hits deeper.",
+          "type": "number",
+          "minimum": 0.125,
+          "maximum": 8
+        },
+        "secondsBetween": {
+          "description": "How long after a hit the next one of the same kind can be heard, in seconds.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 5
+        },
+        "sideWidth": {
+          "description": "How far to the side a hit on that side of the car is heard. 0 is always in the middle, and 1 is only on that side.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "car": {
+          "description": "The player's car and another car hit each other.",
+          "type": "object",
+          "properties": {
+            "file": {
+              "description": "The sound file.",
+              "type": "string",
+              "x-dataFile": ".wav"
+            },
+            "volume": {
+              "description": "The volume, from 0 for silent to 1 for as loud as in the file.",
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            }
+          },
+          "required": [
+            "file",
+            "volume"
+          ],
+          "additionalProperties": false
+        },
+        "wall": {
+          "description": "The car hits a wall, a fence, a tree or a house.",
+          "type": "object",
+          "properties": {
+            "file": {
+              "description": "The sound file.",
+              "type": "string",
+              "x-dataFile": ".wav"
+            },
+            "volume": {
+              "description": "The volume, from 0 for silent to 1 for as loud as in the file.",
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            }
+          },
+          "required": [
+            "file",
+            "volume"
+          ],
+          "additionalProperties": false
+        },
+        "ground": {
+          "description": "The body of the car hits the ground, such as after a jump.",
+          "type": "object",
+          "properties": {
+            "file": {
+              "description": "The sound file.",
+              "type": "string",
+              "x-dataFile": ".wav"
+            },
+            "volume": {
+              "description": "The volume, from 0 for silent to 1 for as loud as in the file.",
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            }
+          },
+          "required": [
+            "file",
+            "volume"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "weakestHit",
+        "strongestHit",
+        "quietestShare",
+        "weakestPitch",
+        "strongestPitch",
+        "secondsBetween",
+        "sideWidth",
+        "car",
+        "wall",
+        "ground"
+      ],
+      "additionalProperties": false
+    },
+    "events": {
+      "description": "A sound for each thing that happens.",
+      "type": "object",
+      "properties": {
+        "countdown": {
+          "description": "A number of the countdown.",
+          "type": "object",
+          "properties": {
+            "file": {
+              "description": "The sound file.",
+              "type": "string",
+              "x-dataFile": ".wav"
+            },
+            "volume": {
+              "description": "The volume, from 0 for silent to 1 for as loud as in the file.",
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            }
+          },
+          "required": [
+            "file",
+            "volume"
+          ],
+          "additionalProperties": false
+        },
+        "go": {
+          "description": "The start.",
+          "type": "object",
+          "properties": {
+            "file": {
+              "description": "The sound file.",
+              "type": "string",
+              "x-dataFile": ".wav"
+            },
+            "volume": {
+              "description": "The volume, from 0 for silent to 1 for as loud as in the file.",
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            }
+          },
+          "required": [
+            "file",
+            "volume"
+          ],
+          "additionalProperties": false
+        },
+        "lap": {
+          "description": "The player finishes a lap.",
+          "type": "object",
+          "properties": {
+            "file": {
+              "description": "The sound file.",
+              "type": "string",
+              "x-dataFile": ".wav"
+            },
+            "volume": {
+              "description": "The volume, from 0 for silent to 1 for as loud as in the file.",
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            }
+          },
+          "required": [
+            "file",
+            "volume"
+          ],
+          "additionalProperties": false
+        },
+        "bestLap": {
+          "description": "The player finishes the best lap on this track.",
+          "type": "object",
+          "properties": {
+            "file": {
+              "description": "The sound file.",
+              "type": "string",
+              "x-dataFile": ".wav"
+            },
+            "volume": {
+              "description": "The volume, from 0 for silent to 1 for as loud as in the file.",
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            }
+          },
+          "required": [
+            "file",
+            "volume"
+          ],
+          "additionalProperties": false
+        },
+        "finish": {
+          "description": "The player is at the finish of a race, but not first.",
+          "type": "object",
+          "properties": {
+            "file": {
+              "description": "The sound file.",
+              "type": "string",
+              "x-dataFile": ".wav"
+            },
+            "volume": {
+              "description": "The volume, from 0 for silent to 1 for as loud as in the file.",
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            }
+          },
+          "required": [
+            "file",
+            "volume"
+          ],
+          "additionalProperties": false
+        },
+        "win": {
+          "description": "The player wins a race.",
+          "type": "object",
+          "properties": {
+            "file": {
+              "description": "The sound file.",
+              "type": "string",
+              "x-dataFile": ".wav"
+            },
+            "volume": {
+              "description": "The volume, from 0 for silent to 1 for as loud as in the file.",
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            }
+          },
+          "required": [
+            "file",
+            "volume"
+          ],
+          "additionalProperties": false
+        },
+        "menuMove": {
+          "description": "Another line of a menu is selected, or a setting changes.",
+          "type": "object",
+          "properties": {
+            "file": {
+              "description": "The sound file.",
+              "type": "string",
+              "x-dataFile": ".wav"
+            },
+            "volume": {
+              "description": "The volume, from 0 for silent to 1 for as loud as in the file.",
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            }
+          },
+          "required": [
+            "file",
+            "volume"
+          ],
+          "additionalProperties": false
+        },
+        "menuSelect": {
+          "description": "A line of a menu is chosen, or the player goes back or pauses.",
+          "type": "object",
+          "properties": {
+            "file": {
+              "description": "The sound file.",
+              "type": "string",
+              "x-dataFile": ".wav"
+            },
+            "volume": {
+              "description": "The volume, from 0 for silent to 1 for as loud as in the file.",
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            }
+          },
+          "required": [
+            "file",
+            "volume"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "countdown",
+        "go",
+        "lap",
+        "bestLap",
+        "finish",
+        "win",
+        "menuMove",
+        "menuSelect"
+      ],
+      "additionalProperties": false
+    },
+    "resultsShare": {
+      "description": "How loud the cars are behind the results of a race, as a part of their volume.",
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    }
+  },
+  "required": [
+    "formatVersion",
+    "engine",
+    "otherCars",
+    "tires",
+    "hits",
+    "events",
+    "resultsShare"
+  ],
+  "additionalProperties": false
+}

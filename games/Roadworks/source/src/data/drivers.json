@@ -1,0 +1,56 @@
+{
+  "$schema": "../schemas/drivers.schema.json",
+  "formatVersion": 2,
+  "drivers": [
+    {
+      "name": "Odette",
+      "color": "green",
+      "cornering": 6.4,
+      "braking": 5.5,
+      "topSpeed": 38,
+      "side": -0.8,
+      "variation": 0.03,
+      "startDelay": 0.4
+    },
+    {
+      "name": "Bram",
+      "color": "blue",
+      "cornering": 7.4,
+      "braking": 6.2,
+      "topSpeed": 40,
+      "side": 1.2,
+      "variation": 0.02,
+      "startDelay": 0.25
+    },
+    {
+      "name": "Hazel",
+      "color": "red",
+      "cornering": 8.6,
+      "braking": 7,
+      "topSpeed": 42,
+      "side": -1.2,
+      "variation": 0.015,
+      "startDelay": 0.1
+    }
+  ],
+  "habits": {
+    "lookAhead": 5,
+    "lookAheadSeconds": 0.4,
+    "steeringStrength": 3,
+    "roadMargin": 1.5,
+    "sideGap": 2.4,
+    "followGap": 7,
+    "avoidSeconds": 3,
+    "sideSpeed": 3,
+    "stuckSeconds": 1.2,
+    "backSeconds": 1.3,
+    "giveUpSeconds": 7,
+    "speedAfterFinish": 0.6
+  },
+  "catchUp": {
+    "isOn": false,
+    "fullDistance": 120,
+    "slower": 0.08,
+    "faster": 0.04
+  }
+}

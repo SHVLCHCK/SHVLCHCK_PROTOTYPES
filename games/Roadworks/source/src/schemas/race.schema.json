@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "race",
+  "description": "The rules of a race.",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "description": "The path from this file to its schema. The check command and code editors use it.",
+      "type": "string"
+    },
+    "formatVersion": {
+      "description": "The version of this file format. It changes only when older files stop working.",
+      "const": 2
+    },
+    "laps": {
+      "description": "How many laps a race has.",
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 100
+    },
+    "countdownSeconds": {
+      "description": "How many seconds the countdown before the start takes.",
+      "type": "number",
+      "minimum": 0,
+      "maximum": 60
+    },
+    "startGap": {
+      "description": "How far behind each other the cars stand at the start, in meters. They stand to the left and to the right in turn.",
+      "type": "number",
+      "minimum": 2,
+      "maximum": 50
+    },
+    "startSide": {
+      "description": "How far beside the middle of the road they stand, in meters.",
+      "type": "number",
+      "minimum": 0,
+      "maximum": 10
+    },
+    "playerStartPlace": {
+      "description": "The player's place at the start. 1 is the front. The last place is one more than the number of computer drivers.",
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 100
+    },
+    "putBackGap": {
+      "description": "When a car is put back, it is at least this far away from all others, in meters.",
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "playerName": {
+      "description": "The player's name in the result list.",
+      "type": "string"
+    }
+  },
+  "required": [
+    "formatVersion",
+    "laps",
+    "countdownSeconds",
+    "startGap",
+    "startSide",
+    "playerStartPlace",
+    "putBackGap",
+    "playerName"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,25 @@
+{
+  "$schema": "../schemas/badger.schema.json",
+  "formatVersion": 1,
+  "name": "Honey badger",
+  "sight": 6,
+  "heartsForCharge": 3,
+  "heartsForBurst": 2,
+  "turnsStuck": 1,
+  "stages": [
+    { "hearts": 12, "chargeSteps": 6, "burrowSteps": 8, "leavesCloud": false },
+    { "hearts": 8, "chargeSteps": 8, "burrowSteps": 11, "calls": ["rat", "rat"], "leavesCloud": false },
+    { "hearts": 4, "chargeSteps": 8, "burrowSteps": 11, "leavesCloud": true }
+  ],
+  "cloud": { "hearts": 1, "reach": 1, "rounds": 2 },
+  "choosing": {
+    "heartTaken": 50,
+    "somebodyOut": 100,
+    "heartOfFriend": 25,
+    "friendNear": 30,
+    "nearSteps": 3,
+    "stepAway": 10,
+    "ditchInTheWay": 300,
+    "almostEqual": 25
+  }
+}

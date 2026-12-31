@@ -1,0 +1,36 @@
+{
+  "$schema": "../../../../../../schemas/conversation.schema.json",
+  "formatVersion": 1,
+  "beginnings": [
+    {
+      "goTo": "hello"
+    }
+  ],
+  "parts": {
+    "hello": {
+      "lines": [
+        {
+          "who": "Child",
+          "says": "It's running! All of them are running!"
+        },
+        {
+          "who": "Grandmother",
+          "says": "We didn't kill it. We never meant to. It only wanted a full belly before the snow."
+        },
+        {
+          "who": "Baker",
+          "says": "Then I'll leave a crust at the edge of the woods. Just the one."
+        },
+        {
+          "who": "Smith",
+          "says": "One crust. And you'll be digging again in spring."
+        },
+        {
+          "who": "Grandmother",
+          "says": "Come home. The earth you turned will settle, and next year something will grow in it."
+        }
+      ],
+      "goTo": "end"
+    }
+  }
+}

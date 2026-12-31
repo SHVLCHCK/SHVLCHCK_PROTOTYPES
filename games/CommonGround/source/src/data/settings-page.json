@@ -1,0 +1,79 @@
+{
+  "$schema": "../../../../schemas/settings-page.schema.json",
+  "formatVersion": 1,
+  "heading": "Settings",
+  "headingTop": 30,
+  "parts": [
+    {
+      "heading": "Sound",
+      "lines": [
+        { "text": "Sounds", "setting": "effectsVolume" },
+        { "text": "Music", "setting": "musicVolume" },
+        { "text": "Silent in the background", "setting": "silentInBackground", "note": "Nothing is heard while you use another program." }
+      ]
+    },
+    {
+      "heading": "Picture",
+      "lines": [
+        { "text": "Full screen", "setting": "fullScreen" },
+        {
+          "text": "Text size",
+          "setting": "textSize",
+          "choices": [
+            { "id": "normal", "text": "Normal" },
+            { "id": "large", "text": "Large" },
+            { "id": "largest", "text": "Largest" }
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "Controls",
+      "lines": [
+        { "text": "Keys and buttons", "setting": "keys", "note": "Choose which key or button does what." }
+      ]
+    },
+    {
+      "heading": "Game",
+      "lines": [
+        { "text": "Open the save folder", "setting": "saveFolder" },
+        {
+          "text": "Make portable",
+          "setting": "portable",
+          "note": "Keeps your saved games and settings beside the game, so that you can take all of it with you, such as on a USB stick."
+        },
+        { "text": "Original settings", "setting": "originalSettings", "note": "Sets everything on this page back, also the keys." }
+      ]
+    }
+  ],
+  "listTop": 160,
+  "listHeight": 384,
+  "rowHeight": 48,
+  "rowWidth": 900,
+  "messageTop": 556,
+  "messageHeight": 108,
+  "unavailableColor": "#98a3c2",
+  "warningColor": "#ffb454",
+  "texts": {
+    "back": "Back",
+    "yes": "Yes",
+    "no": "No",
+    "saveFolder": "Your files are in {folder}",
+    "originalSettingsQuestion": "Do you want to set all settings back, also the keys and buttons? Your saved games stay as they are.",
+    "originalSettingsDone": "All settings are as they were in the beginning.",
+    "portable": {
+      "stop": "Stop being portable",
+      "stopNote": "Copies your saved games and settings back to your own folder on this computer, and packs the folder data into a zip.",
+      "started": "The game is portable now. Your files, and those of the game that you can change, are in {folder}",
+      "stopped": "The game is no longer portable. Your files are in {folder}, and the folder data is now {archive} beside the game.",
+      "replaceQuestion": "Your own folder already has other saved games or settings. Do you want to replace them with those of the portable game?",
+      "failed": "The files could not be copied, so everything stays as it was. Nothing is lost.",
+      "hiddenPlace": "macOS runs this game from a hidden place, because it was just downloaded. Quit it, move it to another folder with Finder, and try again.",
+      "temporaryPlace": "The game runs from inside its download or a folder that is emptied from time to time. Unpack it to a folder of your own, and try again.",
+      "cannotWrite": "Nothing can be saved beside the game. Move its folder to a place that belongs to you, such as your documents, and try again.",
+      "otherGame": "Another game keeps its files here. Move this game to a folder of its own, and try again.",
+      "hasFilesAlready": "There are saved games beside the game already. Start the game again to use them.",
+      "notExported": "Only an exported game can be portable, and this one is still being made."
+    }
+  }
+}

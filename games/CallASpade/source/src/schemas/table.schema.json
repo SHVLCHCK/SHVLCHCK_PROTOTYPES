@@ -1,0 +1,526 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "table",
+  "description": "Where everything lies on the table, and from where one looks at it. X goes right, Y goes up from the table, and Z goes toward the player.",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "description": "The path from this file to its schema. The check command and code editors use it.",
+      "type": "string"
+    },
+    "formatVersion": {
+      "description": "The version of this file format. It changes only when older files stop working.",
+      "const": 1
+    },
+    "camera": {
+      "description": "From where one looks.",
+      "type": "object",
+      "properties": {
+        "targetX": {
+          "description": "The point in the middle of the picture, from left to right.",
+          "type": "number",
+          "minimum": -100,
+          "maximum": 100
+        },
+        "targetZ": {
+          "description": "The point in the middle of the picture, from the back to the front.",
+          "type": "number",
+          "minimum": -100,
+          "maximum": 100
+        },
+        "downAngle": {
+          "description": "How steeply one looks down, in degrees. 90 is straight from above.",
+          "type": "number",
+          "minimum": 10,
+          "maximum": 90
+        },
+        "fieldOfView": {
+          "description": "How much one sees from top to bottom, in degrees. A small angle looks from farther away.",
+          "type": "number",
+          "minimum": 5,
+          "maximum": 120
+        },
+        "viewHeight": {
+          "description": "How much of the table one sees from top to bottom, at the point in the middle.",
+          "type": "number",
+          "minimum": 1,
+          "maximum": 100
+        },
+        "leastViewWidth": {
+          "description": "How much must always be seen from left to right. A narrow window shows more above and below.",
+          "type": "number",
+          "minimum": 1,
+          "maximum": 100
+        }
+      },
+      "required": [
+        "targetX",
+        "targetZ",
+        "downAngle",
+        "fieldOfView",
+        "viewHeight",
+        "leastViewWidth"
+      ],
+      "additionalProperties": false
+    },
+    "card": {
+      "description": "The size of the cards.",
+      "type": "object",
+      "properties": {
+        "width": {
+          "description": "The width.",
+          "type": "number",
+          "minimum": 0.1,
+          "maximum": 10
+        },
+        "height": {
+          "description": "The height, from the lower to the upper edge.",
+          "type": "number",
+          "minimum": 0.1,
+          "maximum": 10
+        },
+        "thickness": {
+          "description": "The thickness.",
+          "type": "number",
+          "minimum": 0.001,
+          "maximum": 1
+        },
+        "cornerRadius": {
+          "description": "The radius of the corners.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "pileThickness": {
+          "description": "How much higher a pile gets with each card. Less than the thickness keeps a pile low.",
+          "type": "number",
+          "minimum": 0.001,
+          "maximum": 1
+        }
+      },
+      "required": [
+        "width",
+        "height",
+        "thickness",
+        "cornerRadius",
+        "pileThickness"
+      ],
+      "additionalProperties": false
+    },
+    "holes": {
+      "description": "The holes.",
+      "type": "object",
+      "properties": {
+        "spacing": {
+          "description": "How far it is from the middle of one hole to the next. The earth around each hole is as wide and deep as this.",
+          "type": "number",
+          "minimum": 0.5,
+          "maximum": 20
+        },
+        "radius": {
+          "description": "The radius of a hole.",
+          "type": "number",
+          "minimum": 0.1,
+          "maximum": 10
+        },
+        "depthOfOne": {
+          "description": "How much deeper a hole looks for each number that is dug.",
+          "type": "number",
+          "minimum": 0.01,
+          "maximum": 1
+        },
+        "deepestSeen": {
+          "description": "The largest depth that can be seen. A hole that is deeper looks the same.",
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 60
+        },
+        "treasureZ": {
+          "description": "Where the middle of the treasure cards is, from the back to the front.",
+          "type": "number",
+          "minimum": -50,
+          "maximum": 50
+        },
+        "treasureScale": {
+          "description": "How large a treasure card is, compared with other cards.",
+          "type": "number",
+          "minimum": 0.1,
+          "maximum": 3
+        },
+        "numbersZ": {
+          "description": "Where the middle of the numbers of each hole is, from the back to the front.",
+          "type": "number",
+          "minimum": -50,
+          "maximum": 50
+        },
+        "dropBack": {
+          "description": "Where a place for dropping a card begins at the back.",
+          "type": "number",
+          "minimum": -50,
+          "maximum": 50
+        },
+        "dropFront": {
+          "description": "Where a place for dropping a card ends in front.",
+          "type": "number",
+          "minimum": -50,
+          "maximum": 50
+        }
+      },
+      "required": [
+        "spacing",
+        "radius",
+        "depthOfOne",
+        "deepestSeen",
+        "treasureZ",
+        "treasureScale",
+        "numbersZ",
+        "dropBack",
+        "dropFront"
+      ],
+      "additionalProperties": false
+    },
+    "nearHand": {
+      "description": "The hand of the player in front.",
+      "type": "object",
+      "properties": {
+        "x": {
+          "description": "The middle of the hand, from left to right.",
+          "type": "number",
+          "minimum": -50,
+          "maximum": 50
+        },
+        "y": {
+          "description": "How high the middle of the cards is.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 20
+        },
+        "z": {
+          "description": "The middle of the hand, from the back to the front.",
+          "type": "number",
+          "minimum": -50,
+          "maximum": 50
+        },
+        "spacing": {
+          "description": "How far it is from one card to the next.",
+          "type": "number",
+          "minimum": 0.1,
+          "maximum": 10
+        },
+        "tilt": {
+          "description": "How far the cards are tilted toward the player in front, in degrees. 0 is flat.",
+          "type": "number",
+          "minimum": -90,
+          "maximum": 90
+        },
+        "scale": {
+          "description": "How large the cards are, compared with other cards.",
+          "type": "number",
+          "minimum": 0.1,
+          "maximum": 3
+        },
+        "fan": {
+          "description": "How far each card is turned from the one beside it, in degrees, like cards that somebody holds. 0 puts them in a straight row.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 30
+        }
+      },
+      "required": [
+        "x",
+        "y",
+        "z",
+        "spacing",
+        "tilt",
+        "scale",
+        "fan"
+      ],
+      "additionalProperties": false
+    },
+    "farHand": {
+      "description": "The hand of the player at the back.",
+      "type": "object",
+      "properties": {
+        "x": {
+          "description": "The middle of the hand, from left to right.",
+          "type": "number",
+          "minimum": -50,
+          "maximum": 50
+        },
+        "y": {
+          "description": "How high the middle of the cards is.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 20
+        },
+        "z": {
+          "description": "The middle of the hand, from the back to the front.",
+          "type": "number",
+          "minimum": -50,
+          "maximum": 50
+        },
+        "spacing": {
+          "description": "How far it is from one card to the next.",
+          "type": "number",
+          "minimum": 0.1,
+          "maximum": 10
+        },
+        "tilt": {
+          "description": "How far the cards are tilted toward the player in front, in degrees. 0 is flat.",
+          "type": "number",
+          "minimum": -90,
+          "maximum": 90
+        },
+        "scale": {
+          "description": "How large the cards are, compared with other cards.",
+          "type": "number",
+          "minimum": 0.1,
+          "maximum": 3
+        },
+        "fan": {
+          "description": "How far each card is turned from the one beside it, in degrees, like cards that somebody holds. 0 puts them in a straight row.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 30
+        }
+      },
+      "required": [
+        "x",
+        "y",
+        "z",
+        "spacing",
+        "tilt",
+        "scale",
+        "fan"
+      ],
+      "additionalProperties": false
+    },
+    "deck": {
+      "description": "The cards that nobody has drawn.",
+      "type": "object",
+      "properties": {
+        "x": {
+          "description": "From left to right.",
+          "type": "number",
+          "minimum": -50,
+          "maximum": 50
+        },
+        "z": {
+          "description": "From the back to the front.",
+          "type": "number",
+          "minimum": -50,
+          "maximum": 50
+        }
+      },
+      "required": [
+        "x",
+        "z"
+      ],
+      "additionalProperties": false
+    },
+    "played": {
+      "description": "The cards that were played. The last one lies on top.",
+      "type": "object",
+      "properties": {
+        "x": {
+          "description": "From left to right.",
+          "type": "number",
+          "minimum": -50,
+          "maximum": 50
+        },
+        "z": {
+          "description": "From the back to the front.",
+          "type": "number",
+          "minimum": -50,
+          "maximum": 50
+        }
+      },
+      "required": [
+        "x",
+        "z"
+      ],
+      "additionalProperties": false
+    },
+    "nearHoney": {
+      "description": "The honey of the player in front.",
+      "type": "object",
+      "properties": {
+        "x": {
+          "description": "The first pile, from left to right.",
+          "type": "number",
+          "minimum": -50,
+          "maximum": 50
+        },
+        "z": {
+          "description": "The first pile, from the back to the front.",
+          "type": "number",
+          "minimum": -50,
+          "maximum": 50
+        },
+        "spacing": {
+          "description": "How far it is from one pile to the next.",
+          "type": "number",
+          "minimum": 0.1,
+          "maximum": 10
+        },
+        "pilesInRow": {
+          "description": "How many piles are beside each other. The next ones begin a new row in front.",
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 20
+        },
+        "pileHeight": {
+          "description": "How many pieces of honey are in a pile.",
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 50
+        },
+        "radius": {
+          "description": "The radius of a piece.",
+          "type": "number",
+          "minimum": 0.05,
+          "maximum": 5
+        },
+        "thickness": {
+          "description": "The thickness of a piece.",
+          "type": "number",
+          "minimum": 0.01,
+          "maximum": 5
+        }
+      },
+      "required": [
+        "x",
+        "z",
+        "spacing",
+        "pilesInRow",
+        "pileHeight",
+        "radius",
+        "thickness"
+      ],
+      "additionalProperties": false
+    },
+    "farHoney": {
+      "description": "The honey of the player at the back.",
+      "type": "object",
+      "properties": {
+        "x": {
+          "description": "The first pile, from left to right.",
+          "type": "number",
+          "minimum": -50,
+          "maximum": 50
+        },
+        "z": {
+          "description": "The first pile, from the back to the front.",
+          "type": "number",
+          "minimum": -50,
+          "maximum": 50
+        },
+        "spacing": {
+          "description": "How far it is from one pile to the next.",
+          "type": "number",
+          "minimum": 0.1,
+          "maximum": 10
+        },
+        "pilesInRow": {
+          "description": "How many piles are beside each other. The next ones begin a new row in front.",
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 20
+        },
+        "pileHeight": {
+          "description": "How many pieces of honey are in a pile.",
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 50
+        },
+        "radius": {
+          "description": "The radius of a piece.",
+          "type": "number",
+          "minimum": 0.05,
+          "maximum": 5
+        },
+        "thickness": {
+          "description": "The thickness of a piece.",
+          "type": "number",
+          "minimum": 0.01,
+          "maximum": 5
+        }
+      },
+      "required": [
+        "x",
+        "z",
+        "spacing",
+        "pilesInRow",
+        "pileHeight",
+        "radius",
+        "thickness"
+      ],
+      "additionalProperties": false
+    },
+    "wood": {
+      "description": "The wooden table.",
+      "type": "object",
+      "properties": {
+        "width": {
+          "description": "The width of the table.",
+          "type": "number",
+          "minimum": 1,
+          "maximum": 200
+        },
+        "back": {
+          "description": "The far edge of the table. The room and the guest are behind it.",
+          "type": "number",
+          "minimum": -100,
+          "maximum": 0
+        },
+        "front": {
+          "description": "The near edge of the table, which is usually outside the picture.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "boardWidth": {
+          "description": "The width of one board.",
+          "type": "number",
+          "minimum": 0.1,
+          "maximum": 20
+        },
+        "frameHeight": {
+          "description": "How high the frame around the earth is.",
+          "type": "number",
+          "minimum": 0.01,
+          "maximum": 5
+        },
+        "frameWidth": {
+          "description": "How wide the frame around the earth is.",
+          "type": "number",
+          "minimum": 0.01,
+          "maximum": 5
+        }
+      },
+      "required": [
+        "width",
+        "back",
+        "front",
+        "boardWidth",
+        "frameHeight",
+        "frameWidth"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "formatVersion",
+    "camera",
+    "card",
+    "holes",
+    "nearHand",
+    "farHand",
+    "deck",
+    "played",
+    "nearHoney",
+    "farHoney",
+    "wood"
+  ],
+  "additionalProperties": false
+}

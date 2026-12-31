@@ -1,0 +1,48 @@
+{
+  "$schema": "../../schemas/battle.schema.json",
+  "formatVersion": 2,
+  "title": "Test map by night",
+  "hidesAreas": true,
+  "legend": {
+    ".": { "ground": "grass" },
+    "=": { "ground": "road" },
+    ",": { "ground": "field" },
+    ":": { "ground": "rough" },
+    "_": { "ground": "floor" },
+    "~": { "ground": "water" },
+    "#": { "ground": "wall" },
+    "T": { "ground": "tree" },
+    "H": { "ground": "road", "piece": "heroine", "side": "villagers" },
+    "S": { "ground": "grass", "piece": "smith", "side": "villagers" },
+    "K": { "ground": "grass", "piece": "beekeeper", "side": "villagers" },
+    "B": { "ground": "grass", "piece": "baker", "side": "villagers" },
+    "G": { "ground": "road", "piece": "grandmother", "side": "villagers" },
+    "r": { "ground": "grass", "piece": "rat", "side": "raiders" },
+    "b": { "ground": "road", "piece": "boar", "side": "raiders" },
+    "t": { "ground": "grass", "piece": "toad", "side": "raiders" },
+    "1": { "ground": "rough", "hole": "near the field" },
+    "2": { "ground": "rough", "hole": "at the pond" }
+  },
+  "rows": [
+    "TTTTTTTT....TT....TTTTTT",
+    "T......T............::.T",
+    "T.####......,,,,..r..::T",
+    "T.#__#..T...,1,,......:T",
+    "T.#__#......,,,,...T...T",
+    "T.##_#...=========..t...",
+    "T...=S...=..r...=..::..T",
+    "==G=H======.....==b=====",
+    "T..BK......,,,......::.T",
+    "T..........,,,..~~..r..T",
+    "T..T.......,,,.~~~~....T",
+    "T.....::......2~~~~..T.T",
+    "T....::::...T...~~.....T",
+    "T.....::...............T",
+    "TTTTT....TTTTTT....TTTTT"
+  ],
+  "arrivals": [
+    { "hole": "near the field", "round": 3, "piece": "rat", "side": "raiders" },
+    { "hole": "at the pond", "round": 4, "piece": "toad", "side": "raiders" },
+    { "hole": "near the field", "round": 5, "piece": "boar", "side": "raiders" }
+  ]
+}

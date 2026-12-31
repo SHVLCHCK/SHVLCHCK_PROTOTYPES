@@ -1,0 +1,33 @@
+{
+  "$schema": "../../../../../schemas/jointed-movements.schema.json",
+  "formatVersion": 1,
+  "movements": {
+    "stand": {
+      "seconds": 2, "repeats": true, "flowSeconds": 0.15,
+      "poses": [
+        { "at": 0, "joints": { "body": { "move": [0, 0, 0] } } },
+        { "at": 0.5, "joints": { "body": { "move": [0, -0.7, 0] } } }
+      ]
+    },
+    "walk": {
+      "roundLength": 40, "repeats": true, "flowSeconds": 0.12,
+      "leftFollows": ["right-foot"],
+      "moments": { "right-foot-down": 0, "left-foot-down": 0.5 },
+      "poses": [
+        { "at": 0, "joints": { "right-foot": { "move": [8, 0, 0], "turn": [10, 0, 0] }, "body": { "move": [0, -1, 0], "turn": [-4, 0, 0] }, "left-hand": { "move": [5, 1, 0] } } },
+        { "at": 0.25, "joints": { "body": { "move": [0, 1, 0] } } },
+        { "at": 0.45, "joints": { "right-foot": { "move": [-8, 0, 0], "turn": [-20, 0, 0] } } },
+        { "at": 0.5, "joints": { "body": { "move": [0, -1, 0], "turn": [-4, 0, 0] }, "left-hand": { "move": [-6, 1, 0] } } },
+        { "at": 0.72, "joints": { "right-foot": { "move": [0, 5, 0], "turn": [-10, 0, 0] }, "body": { "move": [0, 1, 0] } } }
+      ]
+    },
+    "pick-up": {
+      "seconds": 0.45, "flowSeconds": 0.08,
+      "poses": [
+        { "at": 0, "joints": { "body": { "move": [0, 0, 0], "turn": [0, 0, 0] } } },
+        { "at": 0.4, "joints": { "body": { "move": [2, -5, 0], "turn": [-35, 0, 0] }, "left-hand": { "move": [7, -9, 3] } } },
+        { "at": 1, "joints": { "body": { "move": [0, 0, 0], "turn": [0, 0, 0] }, "left-hand": { "move": [0, 0, 0] } } }
+      ]
+    }
+  }
+}

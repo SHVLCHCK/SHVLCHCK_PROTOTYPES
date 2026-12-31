@@ -1,0 +1,61 @@
+{
+  "$schema": "../../schemas/lane-look.schema.json",
+  "formatVersion": 1,
+  "viewTilesWide": 20,
+  "viewTilesHigh": 11.25,
+  "camera": {
+    "waitingArea": { "width": 0, "up": 0, "down": 0 },
+    "lookAhead": { "distance": 0, "secondsBehind": 0 },
+    "heightAboveFeet": 0.75,
+    "secondsBehind": 0.12,
+    "secondsBehindInHeight": 0.12,
+    "edgeSpace": 3
+  },
+  "heroine": { "animations": ["figures/hero.json"], "shadowTilesWide": 0.8125, "shadowTilesDown": 0.15625 },
+  "people": {
+    "baker": { "animations": ["figures/baker.json"], "shadowTilesWide": 0.8125, "shadowTilesDown": 0.15625 },
+    "beekeeper": { "animations": ["figures/beekeeper.json"], "shadowTilesWide": 0.8125, "shadowTilesDown": 0.15625 }
+  },
+  "box": {
+    "font": "fonts/plain.json",
+    "designWidth": 1280,
+    "designHeight": 720,
+    "width": 960,
+    "spaceBelow": 24,
+    "margin": 20,
+    "visibleLines": 3,
+    "panel": "#10141fe6",
+    "name": { "lineHeight": 38, "color": "#ffd257" },
+    "text": { "lineHeight": 38, "color": "#ffffff" },
+    "choices": {
+      "width": 560,
+      "spaceBelow": 12,
+      "rowHeight": 46,
+      "text": { "lineHeight": 36, "color": "#c9d1e6" },
+      "selectedColor": "#ffffff",
+      "selectedRowColor": "#4a5f99cc"
+    },
+    "goOnSign": { "width": 24, "color": "#ffd257", "secondsOfBlink": 0.4 },
+    "typing": { "lettersPerSecond": 45, "secondsAfterSentence": 0.2, "secondsPerScrolledLine": 0.08, "secondsBeforeChoosing": 0.25 }
+  },
+  "secondsOfMessage": 4,
+  "sounds": {
+    "talk": "sounds/menu-select.wav",
+    "open": "sounds/pick-up.wav",
+    "locked": "sounds/thud.wav",
+    "news": "sounds/cakes.wav"
+  },
+  "texts": {
+    "help": "Talk and open: {use}.  What is to do: {quests}.  Pause: {pause}.",
+    "carries": "You carry: {things}.",
+    "found": "You found: {things}.",
+    "given": "You got: {things}.",
+    "taken": "You gave away: {things}.",
+    "empty": "The chest is empty.",
+    "locked": "It does not open.",
+    "new": "New: {says}",
+    "talkTo": "{use}: talk to the {name}",
+    "openChest": "{use}: open the chest",
+    "openGate": "{use}: open the gate"
+  }
+}

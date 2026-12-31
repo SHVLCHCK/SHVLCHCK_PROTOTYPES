@@ -1,0 +1,25 @@
+{
+  "$schema": "../../../../../schemas/music.schema.json",
+  "formatVersion": 1,
+  "song": "songs/call-a-spade.song",
+  "volume": 0.8,
+  "fadeInSeconds": 2,
+  "moods": [
+    { "name": "lastCards", "state": "last cards" },
+    { "name": "usual", "state": "villagers" }
+  ],
+  "places": {
+    "menus": { "state": "menus" },
+    "villagers": {},
+    "badger": { "states": { "lastCards": "badger last cards", "usual": "badger" } }
+  },
+  "tunes": [
+    { "name": "won", "tune": "victory" },
+    { "name": "lost", "tune": "gameOver" },
+    { "name": "knock", "tune": "bossAppears" },
+    { "name": "caveIn", "tune": "failure" },
+    { "name": "treasure", "tune": "itemGet" },
+    { "name": "otherTreasure", "tune": "discovery" },
+    { "name": "lastCard", "tune": "lowTime" }
+  ]
+}

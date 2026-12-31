@@ -1,0 +1,58 @@
+{
+  "$schema": "../../../../../schemas/figure-movement.schema.json",
+  "formatVersion": 1,
+  "secondsBehind": {
+    "eyes": 0.05,
+    "head": 0.17,
+    "body": 0.38,
+    "face": 0.1,
+    "arms": 0.24,
+    "ears": 0.2,
+    "walking": 0.42,
+    "light": 0.14
+  },
+  "turning": {
+    "head": 0.75,
+    "body": 0.35,
+    "bodyToMiddle": 0.35,
+    "eyes": 1.5,
+    "fullDistance": 420,
+    "fullHeight": 90
+  },
+  "walking": {
+    "fullSpeed": 160,
+    "stepHeight": 3,
+    "stepLength": 38,
+    "lean": 4,
+    "nearness": 0.8,
+    "margin": 110
+  },
+  "blinking": {
+    "leastSecondsBetween": 1.4,
+    "mostSecondsBetween": 5.5,
+    "secondsToClose": 0.09,
+    "secondsClosed": 0.04,
+    "secondsToOpen": 0.12,
+    "chanceOfTwo": 0.15
+  },
+  "waiting": {
+    "leastSecondsBetweenShifts": 5,
+    "mostSecondsBetweenShifts": 13,
+    "shift": 3,
+    "secondsBehindShift": 0.5,
+    "leastSecondsBetweenGlances": 5,
+    "mostSecondsBetweenGlances": 16,
+    "secondsOfGlance": 1.1
+  },
+  "speaking": {
+    "nod": 1.6,
+    "mouthWidth": 0.16,
+    "secondsOfFeeling": 2.5
+  },
+  "swinging": {
+    "secondsPerSwing": 0.75,
+    "friction": 0.32,
+    "fullSpeed": 170,
+    "pixelsPerTurn": 34
+  }
+}

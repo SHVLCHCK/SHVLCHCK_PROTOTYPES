@@ -1,0 +1,36 @@
+{
+  "$schema": "../schemas/camera.schema.json",
+  "formatVersion": 2,
+  "views": [
+    {
+      "distance": 6.5,
+      "distancePerSpeed": 0.035,
+      "height": 1.7,
+      "lookAbove": 1.1,
+      "degreesOfView": 60,
+      "secondsToTurn": 0.16,
+      "secondsToRise": 0.1,
+      "lookAlongWay": 0.35
+    },
+    {
+      "distance": 4,
+      "distancePerSpeed": 0.015,
+      "height": 0.8,
+      "lookAbove": 1.1,
+      "degreesOfView": 68,
+      "secondsToTurn": 0.09,
+      "secondsToRise": 0.05,
+      "lookAlongWay": 0.25
+    }
+  ],
+  "title": {
+    "distance": 7,
+    "height": 1.1,
+    "degrees": 32,
+    "swayDegrees": 14,
+    "swaySeconds": 40,
+    "degreesOfView": 45,
+    "lookBeside": 2.45,
+    "lookAbove": 0.9
+  }
+}

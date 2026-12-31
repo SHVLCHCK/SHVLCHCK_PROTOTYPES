@@ -1,0 +1,130 @@
+{
+  "$schema": "../schemas/reading.schema.json",
+  "formatVersion": 1,
+  "box": {
+    "font": "fonts/plain.json",
+    "designWidth": 1280,
+    "designHeight": 720,
+    "width": 960,
+    "spaceBelow": 60,
+    "margin": 20,
+    "visibleLines": 3,
+    "panel": "#14100ef0",
+    "name": { "lineHeight": 38, "color": "#ffd257" },
+    "text": { "lineHeight": 38, "color": "#ffffff" },
+    "choices": {
+      "width": 600,
+      "spaceBelow": 12,
+      "rowHeight": 46,
+      "text": { "lineHeight": 36, "color": "#e6dccf" },
+      "selectedColor": "#ffffff",
+      "selectedRowColor": "#8a5a34cc"
+    },
+    "goOnSign": { "width": 24, "color": "#ffd257", "secondsOfBlink": 0.4 },
+    "typing": {
+      "lettersPerSecond": 32,
+      "secondsAfterSentence": 0.25,
+      "secondsPerScrolledLine": 0.08,
+      "secondsBeforeChoosing": 0.25
+    }
+  },
+  "selfReading": { "secondsAfterLine": 0.9, "secondsPerSilentLetter": 0.03 },
+  "secondsPerSkippedLine": 0.12,
+  "buttons": {
+    "items": [
+      { "command": "goBack", "text": "Last choice (B)" },
+      { "command": "showSaid", "text": "Said so far (H)" },
+      { "command": "skip", "text": "Skip read (K)" },
+      { "command": "readBySelf", "text": "Read on (R)" }
+    ],
+    "x": 160,
+    "y": 672,
+    "width": 231,
+    "height": 36,
+    "space": 12,
+    "color": "#14100ec0",
+    "pointedColor": "#5a3e28e0",
+    "onColor": "#8a5a34f0",
+    "text": { "lineHeight": 26, "color": "#e6dccf" },
+    "uselessTextColor": "#e6dccf60"
+  },
+  "saidPage": {
+    "heading": "Said so far",
+    "help": "Up and Down to move, Enter to hear a line again, Escape or H to go back",
+    "shade": "#0f0c0af4",
+    "x": 160,
+    "headingTop": 20,
+    "helpTop": 668,
+    "listTop": 90,
+    "width": 960,
+    "textLines": 3,
+    "headingText": { "lineHeight": 54, "color": "#ffffff" },
+    "helpText": { "lineHeight": 26, "color": "#a89c8e" },
+    "words": { "lineHeight": 32, "color": "#e6dccf" },
+    "answerColor": "#ffd257",
+    "list": {
+      "visibleLines": 4,
+      "rowHeight": 142,
+      "rowMargin": 14,
+      "text": { "lineHeight": 32, "color": "#e6dccf" },
+      "selectedColor": "#ffffff",
+      "selectedRowColor": "#8a5a3460",
+      "barWidth": 12,
+      "barColor": "#ffffff20",
+      "barThumbColor": "#ffd257"
+    }
+  },
+  "largeBox": {
+    "font": "fonts/plain.json",
+    "designWidth": 1280,
+    "designHeight": 720,
+    "width": 1180,
+    "spaceBelow": 60,
+    "margin": 20,
+    "visibleLines": 3,
+    "panel": "#14100ef0",
+    "name": { "lineHeight": 48, "color": "#ffd257" },
+    "text": { "lineHeight": 48, "color": "#ffffff" },
+    "choices": {
+      "width": 840,
+      "spaceBelow": 12,
+      "rowHeight": 56,
+      "text": { "lineHeight": 45, "color": "#e6dccf" },
+      "selectedColor": "#ffffff",
+      "selectedRowColor": "#8a5a34cc"
+    },
+    "goOnSign": { "width": 24, "color": "#ffd257", "secondsOfBlink": 0.4 },
+    "typing": {
+      "lettersPerSecond": 32,
+      "secondsAfterSentence": 0.25,
+      "secondsPerScrolledLine": 0.08,
+      "secondsBeforeChoosing": 0.25
+    }
+  },
+  "largeSaidPage": {
+    "heading": "Said so far",
+    "help": "Up and Down to move, Enter to hear a line again, Escape or H to go back",
+    "shade": "#0f0c0af4",
+    "x": 80,
+    "headingTop": 20,
+    "helpTop": 668,
+    "listTop": 90,
+    "width": 1120,
+    "textLines": 3,
+    "headingText": { "lineHeight": 54, "color": "#ffffff" },
+    "helpText": { "lineHeight": 26, "color": "#a89c8e" },
+    "words": { "lineHeight": 40, "color": "#e6dccf" },
+    "answerColor": "#ffd257",
+    "list": {
+      "visibleLines": 3,
+      "rowHeight": 174,
+      "rowMargin": 14,
+      "text": { "lineHeight": 32, "color": "#e6dccf" },
+      "selectedColor": "#ffffff",
+      "selectedRowColor": "#8a5a3460",
+      "barWidth": 12,
+      "barColor": "#ffffff20",
+      "barThumbColor": "#ffd257"
+    }
+  }
+}

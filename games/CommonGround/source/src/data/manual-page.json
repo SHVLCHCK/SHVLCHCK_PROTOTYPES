@@ -1,0 +1,33 @@
+{
+  "$schema": "../../../../schemas/manual-page.schema.json",
+  "formatVersion": 1,
+  "heading": "How to play",
+  "font": "fonts/plain.json",
+  "left": 140,
+  "top": 40,
+  "width": 1000,
+  "height": 580,
+  "buttonsTop": 644,
+  "buttonsHeight": 52,
+  "title": { "lineHeight": 60, "color": "#ffffff" },
+  "smallHeading": { "lineHeight": 38, "color": "#ffffff" },
+  "text": { "lineHeight": 32, "color": "#c9d1e6" },
+  "colors": {
+    "bold": "#ffd257",
+    "code": "#9fe0c0",
+    "codeBack": "#ffffff14",
+    "link": "#8fc4ff",
+    "label": "#ffffff",
+    "line": "#ffffff30"
+  },
+  "texts": {
+    "back": "Back",
+    "previous": "< Previous",
+    "next": "Next >",
+    "contents": "All pages",
+    "yourKeys": "Your keys and buttons now",
+    "webQuestion": "Open this page in your browser?",
+    "openWeb": "Open it",
+    "stay": "Stay here"
+  }
+}

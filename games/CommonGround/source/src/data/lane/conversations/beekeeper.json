@@ -1,0 +1,30 @@
+{
+  "$schema": "../../../../../../schemas/conversation.schema.json",
+  "formatVersion": 1,
+  "beginnings": [
+    { "needs": ["shared-the-cake"], "goTo": "thanks" },
+    { "needs": ["found-honey-cake"], "goTo": "cake" },
+    { "goTo": "hello" }
+  ],
+  "parts": {
+    "hello": {
+      "lines": [
+        { "who": "Beekeeper", "says": "You found the key! The bees have missed visitors." }
+      ],
+      "goTo": "end"
+    },
+    "cake": {
+      "sets": ["shared-the-cake"],
+      "lines": [
+        { "who": "Beekeeper", "says": "Is that the baker's honey cake? Then I am coming to the feast." }
+      ],
+      "goTo": "end"
+    },
+    "thanks": {
+      "lines": [
+        { "who": "Beekeeper", "says": "I am only fetching a jar of honey. I will be along." }
+      ],
+      "goTo": "end"
+    }
+  }
+}

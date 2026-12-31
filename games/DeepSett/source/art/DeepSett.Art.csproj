@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Draws the pictures of Deep Sett. The game itself does not need it. docs/man/README.md says how to start it. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>Shvlchck.Games.DeepSett.Art</RootNamespace>
+    <!-- It draws thousands of pictures, so it is fast in debug builds and tests too. -->
+    <Optimize>true</Optimize>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- The icon needs the same drawing tools as the pictures of Marble Run. -->
+    <Compile Include="../../MarbleRun/art/Canvas.cs" Link="Canvas.cs" />
+    <Compile Include="../../MarbleRun/art/Shape.cs" Link="Shape.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../../../../src/Shvlchck.Graphics/Shvlchck.Graphics.csproj" />
+    <ProjectReference Include="../../../../tools/Shvlchck.PixelArt/Shvlchck.PixelArt.csproj" />
+    <Using Include="Shvlchck.PixelArt" />
+    <InternalsVisibleTo Include="Shvlchck.DeepSett.Tests" />
+  </ItemGroup>
+
+</Project>

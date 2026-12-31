@@ -1,0 +1,53 @@
+{
+  "$schema": "../../../../../schemas/side-ground.schema.json",
+  "formatVersion": 1,
+  "picture": "side/tiles.png",
+  "pixelsPerTile": 32,
+  "shapes": {
+    "solid": {
+      "body": { "x": 0, "y": 0, "width": 32, "height": 32, "left": 0, "top": 32, "columns": 4, "rows": 4 },
+      "top": { "x": 0, "y": 396, "width": 32, "height": 32, "left": 0, "top": 40, "columns": 4, "rows": 1 }
+    },
+    "steepUpRight": {
+      "body": { "x": 132, "y": 0, "width": 32, "height": 32, "left": 0, "top": 32, "columns": 4, "rows": 4 },
+      "top": { "x": 132, "y": 396, "width": 32, "height": 64, "left": 0, "top": 40, "columns": 4, "rows": 1 }
+    },
+    "steepUpLeft": {
+      "body": { "x": 264, "y": 0, "width": 32, "height": 32, "left": 0, "top": 32, "columns": 4, "rows": 4 },
+      "top": { "x": 264, "y": 396, "width": 32, "height": 64, "left": 0, "top": 40, "columns": 4, "rows": 1 }
+    },
+    "gentleUpRightLow": {
+      "body": { "x": 0, "y": 132, "width": 32, "height": 32, "left": 0, "top": 32, "columns": 4, "rows": 4 },
+      "top": { "x": 0, "y": 464, "width": 32, "height": 64, "left": 0, "top": 40, "columns": 4, "rows": 1 }
+    },
+    "gentleUpRightHigh": {
+      "body": { "x": 132, "y": 132, "width": 32, "height": 32, "left": 0, "top": 32, "columns": 4, "rows": 4 },
+      "top": { "x": 132, "y": 464, "width": 32, "height": 48, "left": 0, "top": 40, "columns": 4, "rows": 1 }
+    },
+    "gentleUpLeftLow": {
+      "body": { "x": 264, "y": 132, "width": 32, "height": 32, "left": 0, "top": 32, "columns": 4, "rows": 4 },
+      "top": { "x": 264, "y": 464, "width": 32, "height": 64, "left": 0, "top": 40, "columns": 4, "rows": 1 }
+    },
+    "gentleUpLeftHigh": {
+      "body": { "x": 0, "y": 264, "width": 32, "height": 32, "left": 0, "top": 32, "columns": 4, "rows": 4 },
+      "top": { "x": 0, "y": 532, "width": 32, "height": 48, "left": 0, "top": 40, "columns": 4, "rows": 1 }
+    },
+    "ledge": {
+      "body": { "x": 0, "y": 1064, "width": 32, "height": 32, "left": 0, "top": 32, "columns": 4, "rows": 4 }
+    }
+  },
+  "left": { "x": 0, "y": 620, "width": 8, "height": 32, "left": 0, "top": 32, "columns": 1, "rows": 4 },
+  "right": { "x": 12, "y": 620, "width": 8, "height": 32, "left": 24, "top": 32, "columns": 1, "rows": 4 },
+  "topLeftEnd": { "x": 24, "y": 620, "width": 8, "height": 24, "left": -4, "top": 32, "columns": 1, "rows": 1 },
+  "topRightEnd": { "x": 36, "y": 620, "width": 8, "height": 24, "left": 28, "top": 32, "columns": 1, "rows": 1 },
+  "things": {
+    "tree": { "x": 0, "y": 1328, "width": 92, "height": 116, "left": 2, "top": 112, "columns": 1, "rows": 1 },
+    "bush": { "x": 124, "y": 1328, "width": 56, "height": 34, "left": 4, "top": 30, "columns": 1, "rows": 1 },
+    "boulder": { "x": 212, "y": 1328, "width": 34, "height": 24, "left": 15, "top": 20, "columns": 1, "rows": 1 },
+    "stump": { "x": 250, "y": 1328, "width": 36, "height": 24, "left": 14, "top": 20, "columns": 1, "rows": 1 },
+    "fern": { "x": 338, "y": 1328, "width": 30, "height": 20, "left": 1, "top": 16, "columns": 1, "rows": 1 },
+    "daisies": { "x": 314, "y": 1328, "width": 20, "height": 20, "left": 6, "top": 16, "columns": 1, "rows": 1 },
+    "mushrooms": { "x": 396, "y": 1328, "width": 22, "height": 18, "left": 5, "top": 14, "columns": 1, "rows": 1 },
+    "tall-grass": { "x": 372, "y": 1328, "width": 20, "height": 20, "left": 6, "top": 16, "columns": 1, "rows": 1 }
+  }
+}

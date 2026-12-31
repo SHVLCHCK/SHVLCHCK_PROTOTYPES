@@ -1,0 +1,15 @@
+{
+  "$schema": "../../../../../schemas/sound.schema.json",
+  "formatVersion": 1,
+  "seconds": 2.4,
+  "loudness": 0.75,
+  "tones": [
+    { "kind": "triangle", "volume": 0.8, "seconds": 0.4, "notes": "C5 C5 C5 E5 - G5 E5 G5", "secondsPerNote": 0.14, "fadeIn": 0.005, "fadeOut": 0.33 },
+    { "kind": "sine", "volume": 0.6, "seconds": 0.4, "notes": "E5 E5 E5 G5 - C6 G5 C6", "secondsPerNote": 0.14, "fadeIn": 0.005, "fadeOut": 0.33 },
+    { "kind": "triangle", "volume": 0.55, "seconds": 1.2, "notes": "- - - - - - - - C5", "secondsPerNote": 0.14, "fadeIn": 0.01, "fadeOut": 1 },
+    { "kind": "triangle", "volume": 0.55, "seconds": 1.2, "notes": "- - - - - - - - E5", "secondsPerNote": 0.14, "fadeIn": 0.01, "fadeOut": 1 },
+    { "kind": "sine", "volume": 0.55, "seconds": 1.2, "notes": "- - - - - - - - G5", "secondsPerNote": 0.14, "fadeIn": 0.01, "fadeOut": 1 },
+    { "kind": "sine", "volume": 0.55, "seconds": 1.2, "notes": "- - - - - - - - C6", "secondsPerNote": 0.14, "fadeIn": 0.01, "fadeOut": 1 },
+    { "kind": "sine", "volume": 0.7, "seconds": 1.2, "notes": "- - - - - - - - C3", "secondsPerNote": 0.14, "fadeIn": 0.01, "fadeOut": 1 }
+  ]
+}

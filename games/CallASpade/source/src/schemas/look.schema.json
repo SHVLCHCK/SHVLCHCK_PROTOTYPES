@@ -1,0 +1,864 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "look",
+  "description": "The light, the colors and the pictures.",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "description": "The path from this file to its schema. The check command and code editors use it.",
+      "type": "string"
+    },
+    "formatVersion": {
+      "description": "The version of this file format. It changes only when older files stop working.",
+      "const": 1
+    },
+    "background": {
+      "description": "The color around the table.",
+      "type": "string",
+      "pattern": "^#([0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+      "patternErrorMessage": "a color such as \"#2b2b2b\", or \"#2b2b2b80\" for one that is half see-through",
+      "format": "color-hex"
+    },
+    "light": {
+      "description": "The one light over the table.",
+      "type": "object",
+      "properties": {
+        "right": {
+          "description": "How far the light comes from the right. Below 0 it comes from the left.",
+          "type": "number",
+          "minimum": -10,
+          "maximum": 10
+        },
+        "up": {
+          "description": "How far the light comes from above.",
+          "type": "number",
+          "minimum": 0.1,
+          "maximum": 10
+        },
+        "near": {
+          "description": "How far the light comes from the front. Below 0 it comes from the back.",
+          "type": "number",
+          "minimum": -10,
+          "maximum": 10
+        },
+        "color": {
+          "description": "Its color.",
+          "type": "string",
+          "pattern": "^#([0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+          "patternErrorMessage": "a color such as \"#2b2b2b\", or \"#2b2b2b80\" for one that is half see-through",
+          "format": "color-hex"
+        },
+        "strength": {
+          "description": "Its strength.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 5
+        },
+        "ambientColor": {
+          "description": "The color of the light that comes from everywhere.",
+          "type": "string",
+          "pattern": "^#([0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+          "patternErrorMessage": "a color such as \"#2b2b2b\", or \"#2b2b2b80\" for one that is half see-through",
+          "format": "color-hex"
+        },
+        "ambientStrength": {
+          "description": "The strength of the light that comes from everywhere.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 5
+        },
+        "shadowDistance": {
+          "description": "How far from the middle there are shadows.",
+          "type": "number",
+          "minimum": 1,
+          "maximum": 200
+        }
+      },
+      "required": [
+        "right",
+        "up",
+        "near",
+        "color",
+        "strength",
+        "ambientColor",
+        "ambientStrength",
+        "shadowDistance"
+      ],
+      "additionalProperties": false
+    },
+    "table": {
+      "description": "The pictures of the wood and the earth.",
+      "type": "object",
+      "properties": {
+        "picture": {
+          "description": "The picture with all parts of the table.",
+          "type": "string",
+          "x-dataFile": ".png"
+        },
+        "smallerCopies": {
+          "description": "How often the width and height are halved, for smaller copies of the picture. They keep the table calm far away.",
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 8
+        },
+        "pixelsPerUnit": {
+          "description": "How many pixels are as wide as one unit of the table.",
+          "type": "number",
+          "minimum": 1,
+          "maximum": 1000
+        },
+        "boards": {
+          "description": "The boards. They take turns. Each must be as high as a board of the table.",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "x": {
+                "description": "The left edge in pixels.",
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 16384
+              },
+              "y": {
+                "description": "The upper edge in pixels.",
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 16384
+              },
+              "width": {
+                "description": "The width in pixels.",
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 16384
+              },
+              "height": {
+                "description": "The height in pixels.",
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 16384
+              }
+            },
+            "required": [
+              "x",
+              "y",
+              "width",
+              "height"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "earth": {
+          "description": "The earth around one hole.",
+          "type": "object",
+          "properties": {
+            "x": {
+              "description": "The left edge in pixels.",
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 16384
+            },
+            "y": {
+              "description": "The upper edge in pixels.",
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 16384
+            },
+            "width": {
+              "description": "The width in pixels.",
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 16384
+            },
+            "height": {
+              "description": "The height in pixels.",
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 16384
+            }
+          },
+          "required": [
+            "x",
+            "y",
+            "width",
+            "height"
+          ],
+          "additionalProperties": false
+        },
+        "frame": {
+          "description": "The wood of the frame around the earth.",
+          "type": "object",
+          "properties": {
+            "x": {
+              "description": "The left edge in pixels.",
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 16384
+            },
+            "y": {
+              "description": "The upper edge in pixels.",
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 16384
+            },
+            "width": {
+              "description": "The width in pixels.",
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 16384
+            },
+            "height": {
+              "description": "The height in pixels.",
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 16384
+            }
+          },
+          "required": [
+            "x",
+            "y",
+            "width",
+            "height"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "picture",
+        "smallerCopies",
+        "pixelsPerUnit",
+        "boards",
+        "earth",
+        "frame"
+      ],
+      "additionalProperties": false
+    },
+    "holeWalls": {
+      "description": "The colors of the wall of a hole, one for each number from the top. After the last one, they begin again, so that one can count the depth.",
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^#([0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+        "patternErrorMessage": "a color such as \"#2b2b2b\", or \"#2b2b2b80\" for one that is half see-through",
+        "format": "color-hex"
+      }
+    },
+    "holeBottom": {
+      "description": "The color of the bottom of a hole.",
+      "type": "string",
+      "pattern": "^#([0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+      "patternErrorMessage": "a color such as \"#2b2b2b\", or \"#2b2b2b80\" for one that is half see-through",
+      "format": "color-hex"
+    },
+    "honey": {
+      "description": "The color of the honey.",
+      "type": "string",
+      "pattern": "^#([0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+      "patternErrorMessage": "a color such as \"#2b2b2b\", or \"#2b2b2b80\" for one that is half see-through",
+      "format": "color-hex"
+    },
+    "holeNumbers": {
+      "description": "The color of the numbers on the earth.",
+      "type": "string",
+      "pattern": "^#([0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+      "patternErrorMessage": "a color such as \"#2b2b2b\", or \"#2b2b2b80\" for one that is half see-through",
+      "format": "color-hex"
+    },
+    "treasureNumbers": {
+      "description": "The color of the numbers on a treasure card.",
+      "type": "string",
+      "pattern": "^#([0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+      "patternErrorMessage": "a color such as \"#2b2b2b\", or \"#2b2b2b80\" for one that is half see-through",
+      "format": "color-hex"
+    },
+    "cardEdge": {
+      "description": "The color of the edge of a card.",
+      "type": "string",
+      "pattern": "^#([0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+      "patternErrorMessage": "a color such as \"#2b2b2b\", or \"#2b2b2b80\" for one that is half see-through",
+      "format": "color-hex"
+    },
+    "waitingHand": {
+      "description": "What the hand that waits is multiplied by, so that one sees whose turn it is.",
+      "type": "string",
+      "pattern": "^#([0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+      "patternErrorMessage": "a color such as \"#2b2b2b\", or \"#2b2b2b80\" for one that is half see-through",
+      "format": "color-hex"
+    },
+    "numbers": {
+      "description": "Where the numbers and signs lie, and how large they are.",
+      "type": "object",
+      "properties": {
+        "depthSize": {
+          "description": "The height of the depth on a treasure card.",
+          "type": "number",
+          "minimum": 0.01,
+          "maximum": 5
+        },
+        "depthZ": {
+          "description": "Where the middle of the depth is on a treasure card, from the middle of the card to the front.",
+          "type": "number",
+          "minimum": -5,
+          "maximum": 5
+        },
+        "worthSize": {
+          "description": "The height of the worth on a treasure card.",
+          "type": "number",
+          "minimum": 0.01,
+          "maximum": 5
+        },
+        "worthX": {
+          "description": "Where the middle of the worth is on a treasure card, from the middle of the card to the right.",
+          "type": "number",
+          "minimum": -5,
+          "maximum": 5
+        },
+        "worthZ": {
+          "description": "Where the middle of the worth is on a treasure card, from the middle of the card to the front.",
+          "type": "number",
+          "minimum": -5,
+          "maximum": 5
+        },
+        "holeSize": {
+          "description": "The height of the numbers in front of a hole.",
+          "type": "number",
+          "minimum": 0.01,
+          "maximum": 5
+        },
+        "holeShift": {
+          "description": "How far the numbers in front of a hole go to the right when a tool stands before them.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 5
+        },
+        "toolSize": {
+          "description": "The size of the tool that was last in a hole.",
+          "type": "number",
+          "minimum": 0.01,
+          "maximum": 5
+        },
+        "toolLeft": {
+          "description": "Where the middle of the tool is, from the middle of the hole to the left.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 5
+        },
+        "beesSize": {
+          "description": "The size of the bees over a hole that is closed.",
+          "type": "number",
+          "minimum": 0.01,
+          "maximum": 5
+        }
+      },
+      "required": [
+        "depthSize",
+        "depthZ",
+        "worthSize",
+        "worthX",
+        "worthZ",
+        "holeSize",
+        "holeShift",
+        "toolSize",
+        "toolLeft",
+        "beesSize"
+      ],
+      "additionalProperties": false
+    },
+    "cards": {
+      "description": "The pictures of the cards.",
+      "type": "object",
+      "properties": {
+        "picture": {
+          "description": "The picture with all cards.",
+          "type": "string",
+          "x-dataFile": ".png"
+        },
+        "width": {
+          "description": "The width of one card in pixels.",
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4096
+        },
+        "height": {
+          "description": "The height of one card in pixels.",
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4096
+        },
+        "smallerCopies": {
+          "description": "How often the width and height of a card are halved, for smaller copies of the picture. They keep a small or tilted card calm.",
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 8
+        },
+        "shovel": {
+          "description": "The 1 of the shovel. The higher numbers follow to the right.",
+          "type": "object",
+          "properties": {
+            "column": {
+              "description": "The column, from 0.",
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1000
+            },
+            "row": {
+              "description": "The row, from 0.",
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1000
+            }
+          },
+          "required": [
+            "column",
+            "row"
+          ],
+          "additionalProperties": false
+        },
+        "pick": {
+          "description": "The 1 of the pick. The higher numbers follow to the right.",
+          "type": "object",
+          "properties": {
+            "column": {
+              "description": "The column, from 0.",
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1000
+            },
+            "row": {
+              "description": "The row, from 0.",
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1000
+            }
+          },
+          "required": [
+            "column",
+            "row"
+          ],
+          "additionalProperties": false
+        },
+        "hoe": {
+          "description": "The 1 of the hoe. The higher numbers follow to the right.",
+          "type": "object",
+          "properties": {
+            "column": {
+              "description": "The column, from 0.",
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1000
+            },
+            "row": {
+              "description": "The row, from 0.",
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1000
+            }
+          },
+          "required": [
+            "column",
+            "row"
+          ],
+          "additionalProperties": false
+        },
+        "heap": {
+          "description": "The heap.",
+          "type": "object",
+          "properties": {
+            "column": {
+              "description": "The column, from 0.",
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1000
+            },
+            "row": {
+              "description": "The row, from 0.",
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1000
+            }
+          },
+          "required": [
+            "column",
+            "row"
+          ],
+          "additionalProperties": false
+        },
+        "honeyCake": {
+          "description": "The honey cake.",
+          "type": "object",
+          "properties": {
+            "column": {
+              "description": "The column, from 0.",
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1000
+            },
+            "row": {
+              "description": "The row, from 0.",
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1000
+            }
+          },
+          "required": [
+            "column",
+            "row"
+          ],
+          "additionalProperties": false
+        },
+        "bees": {
+          "description": "The bees.",
+          "type": "object",
+          "properties": {
+            "column": {
+              "description": "The column, from 0.",
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1000
+            },
+            "row": {
+              "description": "The row, from 0.",
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1000
+            }
+          },
+          "required": [
+            "column",
+            "row"
+          ],
+          "additionalProperties": false
+        },
+        "hammer": {
+          "description": "The hammer.",
+          "type": "object",
+          "properties": {
+            "column": {
+              "description": "The column, from 0.",
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1000
+            },
+            "row": {
+              "description": "The row, from 0.",
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1000
+            }
+          },
+          "required": [
+            "column",
+            "row"
+          ],
+          "additionalProperties": false
+        },
+        "spectacles": {
+          "description": "The spectacles.",
+          "type": "object",
+          "properties": {
+            "column": {
+              "description": "The column, from 0.",
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1000
+            },
+            "row": {
+              "description": "The row, from 0.",
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1000
+            }
+          },
+          "required": [
+            "column",
+            "row"
+          ],
+          "additionalProperties": false
+        },
+        "claw": {
+          "description": "The claw.",
+          "type": "object",
+          "properties": {
+            "column": {
+              "description": "The column, from 0.",
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1000
+            },
+            "row": {
+              "description": "The row, from 0.",
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1000
+            }
+          },
+          "required": [
+            "column",
+            "row"
+          ],
+          "additionalProperties": false
+        },
+        "treasure": {
+          "description": "The card of a treasure, without its numbers.",
+          "type": "object",
+          "properties": {
+            "column": {
+              "description": "The column, from 0.",
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1000
+            },
+            "row": {
+              "description": "The row, from 0.",
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1000
+            }
+          },
+          "required": [
+            "column",
+            "row"
+          ],
+          "additionalProperties": false
+        },
+        "back": {
+          "description": "The back of all cards.",
+          "type": "object",
+          "properties": {
+            "column": {
+              "description": "The column, from 0.",
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1000
+            },
+            "row": {
+              "description": "The row, from 0.",
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1000
+            }
+          },
+          "required": [
+            "column",
+            "row"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "picture",
+        "width",
+        "height",
+        "smallerCopies",
+        "shovel",
+        "pick",
+        "hoe",
+        "heap",
+        "honeyCake",
+        "bees",
+        "hammer",
+        "spectacles",
+        "claw",
+        "treasure",
+        "back"
+      ],
+      "additionalProperties": false
+    },
+    "signs": {
+      "description": "The pictures of numbers and signs that lie on the table.",
+      "type": "object",
+      "properties": {
+        "picture": {
+          "description": "The picture with all signs.",
+          "type": "string",
+          "x-dataFile": ".png"
+        },
+        "size": {
+          "description": "The width and height of one sign in pixels.",
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4096
+        },
+        "smallerCopies": {
+          "description": "How often the width and height of a sign are halved, for smaller copies of the picture. They keep a small sign calm.",
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 8
+        },
+        "numberWidth": {
+          "description": "How wide a number is, compared with its height. The rest of its picture is empty.",
+          "type": "number",
+          "minimum": 0.1,
+          "maximum": 1
+        },
+        "zero": {
+          "description": "The 0. The other numbers follow to the right.",
+          "type": "object",
+          "properties": {
+            "column": {
+              "description": "The column, from 0.",
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1000
+            },
+            "row": {
+              "description": "The row, from 0.",
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1000
+            }
+          },
+          "required": [
+            "column",
+            "row"
+          ],
+          "additionalProperties": false
+        },
+        "slash": {
+          "description": "The line between two numbers.",
+          "type": "object",
+          "properties": {
+            "column": {
+              "description": "The column, from 0.",
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1000
+            },
+            "row": {
+              "description": "The row, from 0.",
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1000
+            }
+          },
+          "required": [
+            "column",
+            "row"
+          ],
+          "additionalProperties": false
+        },
+        "shovel": {
+          "description": "The shovel. It shows which tool was last in a hole.",
+          "type": "object",
+          "properties": {
+            "column": {
+              "description": "The column, from 0.",
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1000
+            },
+            "row": {
+              "description": "The row, from 0.",
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1000
+            }
+          },
+          "required": [
+            "column",
+            "row"
+          ],
+          "additionalProperties": false
+        },
+        "pick": {
+          "description": "The pick.",
+          "type": "object",
+          "properties": {
+            "column": {
+              "description": "The column, from 0.",
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1000
+            },
+            "row": {
+              "description": "The row, from 0.",
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1000
+            }
+          },
+          "required": [
+            "column",
+            "row"
+          ],
+          "additionalProperties": false
+        },
+        "hoe": {
+          "description": "The hoe.",
+          "type": "object",
+          "properties": {
+            "column": {
+              "description": "The column, from 0.",
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1000
+            },
+            "row": {
+              "description": "The row, from 0.",
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1000
+            }
+          },
+          "required": [
+            "column",
+            "row"
+          ],
+          "additionalProperties": false
+        },
+        "bees": {
+          "description": "The bees over a hole that is closed.",
+          "type": "object",
+          "properties": {
+            "column": {
+              "description": "The column, from 0.",
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1000
+            },
+            "row": {
+              "description": "The row, from 0.",
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1000
+            }
+          },
+          "required": [
+            "column",
+            "row"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "picture",
+        "size",
+        "smallerCopies",
+        "numberWidth",
+        "zero",
+        "slash",
+        "shovel",
+        "pick",
+        "hoe",
+        "bees"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "formatVersion",
+    "background",
+    "light",
+    "table",
+    "holeWalls",
+    "holeBottom",
+    "honey",
+    "holeNumbers",
+    "treasureNumbers",
+    "cardEdge",
+    "waitingHand",
+    "numbers",
+    "cards",
+    "signs"
+  ],
+  "additionalProperties": false
+}

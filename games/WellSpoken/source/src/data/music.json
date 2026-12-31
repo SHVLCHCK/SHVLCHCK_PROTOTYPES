@@ -1,0 +1,24 @@
+{
+  "$schema": "../../../../../schemas/music.schema.json",
+  "formatVersion": 1,
+  "song": "songs/well-spoken.song",
+  "volume": 0.95,
+  "fadeInSeconds": 2,
+  "moods": [
+    { "name": "openJar", "state": "jar", "lastsOnSeconds": 1.5 },
+    { "name": "usual", "state": "village" }
+  ],
+  "places": {
+    "menus": { "state": "menus" },
+    "village": {},
+    "well": { "states": { "usual": "well" } },
+    "badger": { "states": { "usual": "badger" } }
+  },
+  "tunes": [
+    { "name": "bossAppears", "tune": "bossAppears" },
+    { "name": "questComplete", "tune": "questComplete" },
+    { "name": "puzzleSolved", "tune": "puzzleSolved" },
+    { "name": "discovery", "tune": "discovery" },
+    { "name": "areaEntered", "tune": "areaEntered" }
+  ]
+}

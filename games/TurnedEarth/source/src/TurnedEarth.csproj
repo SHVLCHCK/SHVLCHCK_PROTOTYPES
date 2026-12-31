@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>Shvlchck.Games.TurnedEarth</RootNamespace>
+
+    <!-- The computer thinks about ten times slower without this, so that the picture would stutter while the game is developed. -->
+    <Optimize>true</Optimize>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../../../../src/Shvlchck.Animation/Shvlchck.Animation.csproj" />
+    <ProjectReference Include="../../../../src/Shvlchck.Audio/Shvlchck.Audio.csproj" />
+    <ProjectReference Include="../../../../src/Shvlchck.Conversations/Shvlchck.Conversations.csproj" />
+    <ProjectReference Include="../../../../src/Shvlchck.Engine/Shvlchck.Engine.csproj" />
+    <ProjectReference Include="../../../../src/Shvlchck.Grids/Shvlchck.Grids.csproj" />
+    <ProjectReference Include="../../../../src/Shvlchck.Menus/Shvlchck.Menus.csproj" />
+    <ProjectReference Include="../../../../src/Shvlchck.Music/Shvlchck.Music.csproj" />
+    <ProjectReference Include="../../../../src/Shvlchck.Particles/Shvlchck.Particles.csproj" />
+    <ProjectReference Include="../../../../src/Shvlchck.TileMaps/Shvlchck.TileMaps.csproj" />
+    <ProjectReference Include="../../../../src/Shvlchck.TurnPlanning/Shvlchck.TurnPlanning.csproj" />
+    <InternalsVisibleTo Include="Shvlchck.TurnedEarth.Tests" />
+    <InternalsVisibleTo Include="TurnedEarth.Balance" />
+  </ItemGroup>
+
+</Project>

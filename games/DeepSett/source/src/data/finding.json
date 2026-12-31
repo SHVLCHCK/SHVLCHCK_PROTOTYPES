@@ -1,0 +1,8 @@
+{
+  "$schema": "../schemas/finding.schema.json",
+  "formatVersion": 1,
+  "opensWithinTiles": 0.6,
+  "tilesAheadToDig": 0.75,
+  "secondsBeforeDug": 0.57,
+  "secondsAfterDug": 0.23
+}

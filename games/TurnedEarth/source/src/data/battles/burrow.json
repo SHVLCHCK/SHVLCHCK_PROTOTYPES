@@ -1,0 +1,46 @@
+{
+  "$schema": "../../schemas/battle.schema.json",
+  "formatVersion": 2,
+  "title": "The burrow",
+  "hidesAreas": true,
+  "goal": { "kind": "driveOffRaiders", "lastRound": 18, "protects": "heroine", "text": "Drive off the giant honey badger. The Heroine must stay in." },
+  "legend": {
+    "1": { "ground": "rough", "hole": "upper" },
+    "2": { "ground": "rough", "hole": "lower" },
+    "e": { "ground": "earth" },
+    "_": { "ground": "floor" },
+    ":": { "ground": "rough" },
+    "#": { "ground": "wall" },
+    "H": { "ground": "floor", "piece": "heroine", "side": "villagers" },
+    "S": { "ground": "floor", "piece": "smith", "side": "villagers" },
+    "K": { "ground": "floor", "piece": "beekeeper", "side": "villagers" },
+    "B": { "ground": "floor", "piece": "baker", "side": "villagers" },
+    "G": { "ground": "floor", "piece": "grandmother", "side": "villagers" },
+    "D": { "ground": "earth", "piece": "badger", "side": "raiders" },
+    "r": { "ground": "earth", "piece": "rat", "side": "raiders" },
+    "a": { "ground": "earth", "piece": "rat", "side": "raiders", "levels": ["normal", "hard"] },
+    "t": { "ground": "earth", "piece": "toad", "side": "raiders" },
+    "u": { "ground": "earth", "piece": "toad", "side": "raiders", "levels": ["normal", "hard"] },
+    "b": { "ground": "earth", "piece": "boar", "side": "raiders", "levels": ["hard"] }
+  },
+  "rows": [
+    "####################",
+    "##########eeeeeeee##",
+    "##________e1eeeeeee#",
+    "#___####__ee::eeeee#",
+    "#_S_#####_eeeeee#ee#",
+    "#___######rateeeeee#",
+    "#HK_______eee##eeee#",
+    "#__G_#####eue##eDee#",
+    "#_B_######ee__eeeee#",
+    "#___#####_eeeeee#ee#",
+    "#___####__er::eeeee#",
+    "##________e2eeebeee#",
+    "##########eeeeeeee##",
+    "####################"
+  ],
+  "arrivals": [
+    { "hole": "upper", "round": 4, "piece": "rat", "side": "raiders" },
+    { "hole": "lower", "round": 6, "piece": "rat", "side": "raiders", "levels": ["hard"] }
+  ]
+}

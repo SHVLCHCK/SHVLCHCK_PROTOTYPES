@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Draws the pieces of the fences and the gate from the side, and the plain pictures of the cellar. The game itself does not need it. docs/dev/DEVELOPMENT.md says how to start it. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>Shvlchck.Games.CommonGround.Art</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../../../src/Shvlchck.Graphics/Shvlchck.Graphics.csproj" />
+    <ProjectReference Include="../../../tools/Shvlchck.PixelArt/Shvlchck.PixelArt.csproj" />
+    <InternalsVisibleTo Include="Shvlchck.CommonGround.Tests" />
+  </ItemGroup>
+
+</Project>

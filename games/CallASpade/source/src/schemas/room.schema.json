@@ -1,0 +1,324 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "room",
+  "description": "The room behind the table, its fire and light, and the place of the guest. Places are in pixels of the art: X goes right from the middle of the table, and Y goes up from its far edge.",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "description": "The path from this file to its schema. The check command and code editors use it.",
+      "type": "string"
+    },
+    "formatVersion": {
+      "description": "The version of this file format. It changes only when older files stop working.",
+      "const": 1
+    },
+    "picture": {
+      "description": "The picture of the room.",
+      "type": "string",
+      "x-dataFile": ".png"
+    },
+    "originX": {
+      "description": "The pixel of the picture at the middle of the far edge of the table, from the left.",
+      "type": "number",
+      "minimum": 0,
+      "maximum": 16384
+    },
+    "originY": {
+      "description": "The pixel of the picture at the far edge of the table, from the top.",
+      "type": "number",
+      "minimum": 0,
+      "maximum": 16384
+    },
+    "pixelsInView": {
+      "description": "How many pixels of the art fit between the bottom and the top of a usual window. In a window with 720 rows, 360 draws each as 2 by 2.",
+      "type": "number",
+      "minimum": 50,
+      "maximum": 2160
+    },
+    "fire": {
+      "description": "The fire in the hearth. For players who chose calm movements, it stands still.",
+      "type": "object",
+      "properties": {
+        "animations": {
+          "description": "Its pictures.",
+          "type": "string",
+          "x-dataFile": ".json"
+        },
+        "x": {
+          "description": "Its place, from left to right.",
+          "type": "number",
+          "minimum": -2000,
+          "maximum": 2000
+        },
+        "y": {
+          "description": "Its place, from the edge of the table up.",
+          "type": "number",
+          "minimum": -2000,
+          "maximum": 2000
+        },
+        "halo": {
+          "description": "How strong the halo around it is, from 0 to 1.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      },
+      "required": [
+        "animations",
+        "x",
+        "y",
+        "halo"
+      ],
+      "additionalProperties": false
+    },
+    "candle": {
+      "description": "The flame of the candle. It stands still like the fire.",
+      "type": "object",
+      "properties": {
+        "animations": {
+          "description": "Its pictures.",
+          "type": "string",
+          "x-dataFile": ".json"
+        },
+        "x": {
+          "description": "Its place, from left to right.",
+          "type": "number",
+          "minimum": -2000,
+          "maximum": 2000
+        },
+        "y": {
+          "description": "Its place, from the edge of the table up.",
+          "type": "number",
+          "minimum": -2000,
+          "maximum": 2000
+        },
+        "halo": {
+          "description": "How strong the halo around it is, from 0 to 1.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      },
+      "required": [
+        "animations",
+        "x",
+        "y",
+        "halo"
+      ],
+      "additionalProperties": false
+    },
+    "snow": {
+      "description": "The snow behind the window.",
+      "type": "object",
+      "properties": {
+        "animations": {
+          "description": "Its pictures.",
+          "type": "string",
+          "x-dataFile": ".json"
+        },
+        "x": {
+          "description": "Its place, from left to right.",
+          "type": "number",
+          "minimum": -2000,
+          "maximum": 2000
+        },
+        "y": {
+          "description": "Its place, from the edge of the table up.",
+          "type": "number",
+          "minimum": -2000,
+          "maximum": 2000
+        },
+        "halo": {
+          "description": "How strong the halo around it is, from 0 to 1.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      },
+      "required": [
+        "animations",
+        "x",
+        "y",
+        "halo"
+      ],
+      "additionalProperties": false
+    },
+    "jars": {
+      "description": "The honey jars on the shelf. The player loses one for each game of the evening that is lost against a guest who takes jars.",
+      "type": "object",
+      "properties": {
+        "animations": {
+          "description": "The picture of one jar.",
+          "type": "string",
+          "x-dataFile": ".json"
+        },
+        "x": {
+          "description": "The first jar, from left to right.",
+          "type": "number",
+          "minimum": -2000,
+          "maximum": 2000
+        },
+        "y": {
+          "description": "The shelf, from the edge of the table up.",
+          "type": "number",
+          "minimum": -2000,
+          "maximum": 2000
+        },
+        "spacing": {
+          "description": "How far it is from one jar to the next.",
+          "type": "number",
+          "minimum": 1,
+          "maximum": 500
+        },
+        "count": {
+          "description": "How many jars there are at the beginning of an evening.",
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 20
+        },
+        "halo": {
+          "description": "How strong the halo around a jar is, from 0 to 1.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      },
+      "required": [
+        "animations",
+        "x",
+        "y",
+        "spacing",
+        "count",
+        "halo"
+      ],
+      "additionalProperties": false
+    },
+    "light": {
+      "description": "How the light changes with the fire.",
+      "type": "object",
+      "properties": {
+        "amount": {
+          "description": "How much of the light of the fire can go away, from 0 for a steady fire to 1.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "changesPerSecond": {
+          "description": "How often the fire heads for another brightness in one second.",
+          "type": "number",
+          "minimum": 0.1,
+          "maximum": 5
+        },
+        "roomShare": {
+          "description": "How much of the change is seen in the room, from 0 to 1.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "tableShare": {
+          "description": "How much of the change is seen on the table and the cards, from 0 to 1. A little is enough.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      },
+      "required": [
+        "amount",
+        "changesPerSecond",
+        "roomShare",
+        "tableShare"
+      ],
+      "additionalProperties": false
+    },
+    "evening": {
+      "description": "The colors of the evening.",
+      "type": "object",
+      "properties": {
+        "tint": {
+          "description": "What all colors are multiplied by.",
+          "type": "string",
+          "pattern": "^#([0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+          "patternErrorMessage": "a color such as \"#2b2b2b\", or \"#2b2b2b80\" for one that is half see-through",
+          "format": "color-hex"
+        },
+        "colorfulness": {
+          "description": "How colorful everything is. 1 changes nothing.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "contrast": {
+          "description": "How far bright and dark are from each other. 1 changes nothing.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "darkCorners": {
+          "description": "How much darker the corners of the picture are, from 0 to 1.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "haloStrength": {
+          "description": "How strong all halos are.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 5
+        },
+        "haloReach": {
+          "description": "How far a halo reaches, in units of the table.",
+          "type": "number",
+          "minimum": 0.1,
+          "maximum": 20
+        }
+      },
+      "required": [
+        "tint",
+        "colorfulness",
+        "contrast",
+        "darkCorners",
+        "haloStrength",
+        "haloReach"
+      ],
+      "additionalProperties": false
+    },
+    "guest": {
+      "description": "How the guest behind the table moves.",
+      "type": "object",
+      "properties": {
+        "y": {
+          "description": "How far the guest is moved up, so that the face is above the cards. The hands stay at the cards.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 200
+        },
+        "reactionSeconds": {
+          "description": "How long a guest is pleased or shocked after a card has hit the ground, in seconds.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 20
+        }
+      },
+      "required": [
+        "y",
+        "reactionSeconds"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "formatVersion",
+    "picture",
+    "originX",
+    "originY",
+    "pixelsInView",
+    "fire",
+    "candle",
+    "snow",
+    "jars",
+    "light",
+    "evening",
+    "guest"
+  ],
+  "additionalProperties": false
+}

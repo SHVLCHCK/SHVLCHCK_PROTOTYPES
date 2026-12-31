@@ -1,0 +1,9 @@
+{
+  "$schema": "../../../../schemas/screen-text.schema.json",
+  "formatVersion": 1,
+  "font": "fonts/plain.json",
+  "lineShare": 0.036,
+  "marginShare": 0.012,
+  "color": "#ffffff",
+  "panel": "#10141ea0"
+}

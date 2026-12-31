@@ -1,0 +1,58 @@
+{
+  "$schema": "../schemas/jars.schema.json",
+  "formatVersion": 1,
+  "opening": {
+    "dragging": { "clickDistance": 0.01 },
+    "nearness": 14,
+    "secondsToHold": 0.6,
+    "secondsBySelf": 1.5,
+    "lift": 12,
+    "secondsBehind": 0.14,
+    "crumbs": {
+      "color": "#e8cf6a",
+      "otherColor": "#c9a53e",
+      "count": 22,
+      "size": 3,
+      "endSize": 2,
+      "seconds": 0.9,
+      "spread": 2,
+      "speed": 60,
+      "upwardSpeed": 110,
+      "gravity": 380
+    },
+    "usualClosing": "the wax",
+    "help": "Pull off {closing} with the mouse, or hold Space",
+    "gamepadHelp": "Hold A to pull off {closing}",
+    "helpText": { "top": 560, "lineHeight": 36, "margin": 14, "color": "#ffffff", "panel": "#14100ef0" }
+  },
+  "voiceLight": {
+    "lamp": { "color": "#ffc070", "reach": 330, "strength": 1.1 },
+    "silent": 0.3,
+    "halo": 0.55,
+    "secondsBehind": 0.05,
+    "placeLightLeft": 0.55,
+    "darkerCorners": 0.25,
+    "secondsOfPlaceLight": 0.5
+  },
+  "breaking": {
+    "aside": 26,
+    "down": 20,
+    "secondsBehind": 0.16,
+    "secondsOfHalves": 1.6,
+    "shake": 2.5,
+    "secondsOfShake": 0.35,
+    "pieces": {
+      "color": "#b8683e",
+      "otherColor": "#7d4129",
+      "count": 34,
+      "size": 5,
+      "endSize": 3,
+      "seconds": 0.9,
+      "spread": 6,
+      "speed": 90,
+      "upwardSpeed": 120,
+      "gravity": 480,
+      "turnDegrees": 300
+    }
+  }
+}

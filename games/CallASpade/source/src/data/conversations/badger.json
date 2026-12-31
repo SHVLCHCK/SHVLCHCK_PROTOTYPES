@@ -1,0 +1,36 @@
+{
+  "$schema": "../../../../../../schemas/conversation.schema.json",
+  "formatVersion": 1,
+  "beginnings": [
+    { "needs": ["won"], "goTo": "won" },
+    { "needs": ["lost"], "goTo": "lost" },
+    { "goTo": "before" }
+  ],
+  "parts": {
+    "before": {
+      "lines": [
+        { "who": "Badger", "says": "At last, the little digger. I have been warming my claws." },
+        { "who": "Badger", "says": "Let your neighbor lend you cards. My claws dig as deep as I like." },
+        { "who": "Grandmother", "says": "Claws on the table. Paws to yourself." }
+      ],
+      "goTo": "end"
+    },
+    "won": {
+      "lines": [
+        { "who": "Badger", "says": "No. No! The table is crooked. The cards are crooked." },
+        { "who": "Badger", "says": "Your grandmother is crooked!" },
+        { "who": "Grandmother", "says": "Sore loser." },
+        { "who": "Badger", "says": "Keep your honey. I never liked it." }
+      ],
+      "goTo": "end"
+    },
+    "lost": {
+      "lines": [
+        { "who": "Badger", "says": "MINE. One jar, as agreed." },
+        { "who": "Badger", "says": "Do not look like that. You can lose again tonight." },
+        { "who": "Grandmother", "says": "Sit down, child. The night is long, and it has only one jar." }
+      ],
+      "goTo": "end"
+    }
+  }
+}
